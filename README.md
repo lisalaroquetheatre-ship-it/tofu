@@ -15,6 +15,12 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
+- **`Recueil_technique_complet.pdf`** — document complet de 51 pages A4 : pages 1–24 « Recueil technique —
+  formulaire d’ingénierie », pages 25–34 « Fiches de révision — chapitres 10 à 18 » avec numérotation continue
+  25–34 et rappels originaux 1/10 à 10/10, puis pages 35–51 : chapitre 19 (mouvement et cinématique),
+  chapitre 20 (fonctions binaires) et chapitre 21 (fonctions linéaires). Les pages sources sont conservées
+  à l’identique ; les nouveaux chapitres reprennent la charte du recueil (police Inter, cartes de formules,
+  tableaux, alertes et schémas vectoriels).
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
