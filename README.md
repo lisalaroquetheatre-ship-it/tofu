@@ -15,6 +15,9 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
+- **`Cinematique_du_point_plan.pdf`** — support de cours de 5 pages au format A4 (en français) :
+  « Cinématique du point : toutes les façons d'étudier un point dans le plan » (référentiel, coordonnées
+  cartésiennes, polaires, repère de Frenet, tableau comparatif et méthode du demi-tour).
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
@@ -42,3 +45,12 @@ python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.p
 ```
 
 Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
+
+Pour le support « Cinématique du point dans le plan » :
+
+```bash
+python3 pdfgen/figs_cinematique_plan.py      # schémas dans pdfgen/assets/
+python3 pdfgen/build_pdf_cinematique_plan.py # écrit Cinematique_du_point_plan.pdf à la racine
+```
+
+Sortie personnalisable avec `CINEMATIQUE_PLAN_OUT=/chemin/Cinematique_du_point_plan.pdf`.
