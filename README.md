@@ -9,7 +9,13 @@ Support de cours de **physique — mécanique du point matériel**.
   vectoriels, graphiques x(t), v(t), a(t) et formulaires encadrés), chapitre 20 (cinématique du
   point : vecteurs position, vitesse, accélération, repère de Frenet, dérivées et primitives,
   mouvement circulaire) et tableau récapitulatif.
-- **`pdfgen/`** — scripts Python qui génèrent ce document (figures et graphiques matplotlib,
+- **`Calcul_vectoriel_actions_mouvement.pdf`** — support de cours de 16 pages au format A4 (en français),
+  chapitres 19b et 20, dans le style des fiches de révision (cartes, encadrés de formules titrés avec leur
+  utilité, schémas vectoriels) :
+  produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
+  projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
+  cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
+- **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
 ## Régénérer le PDF
@@ -27,3 +33,12 @@ Pour choisir un autre emplacement de sortie :
 ```bash
 CINEMATIQUE_OUT=/chemin/Cinematique_du_point.pdf python3 pdfgen/build_pdf.py
 ```
+
+Pour le support des chapitres 19b et 20 :
+
+```bash
+python3 pdfgen/figs_19b20.py       # génère les schémas vectoriels dans pdfgen/assets/
+python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.pdf à la racine
+```
+
+Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
