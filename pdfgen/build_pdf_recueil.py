@@ -140,8 +140,8 @@ def parse_desc(desc):
     return title, units, d
 
 
-def chapter_band(num, title, subtitle=None):
-    left = Paragraph(num, S["bandNum"])
+def chapter_band(num, title, subtitle=None, num_color=MINT):
+    left = Paragraph(num, ParagraphStyle("bandNumX", parent=S["bandNum"], textColor=num_color))
     right = [Paragraph(title, S["bandTitle"])]
     if subtitle:
         right.append(Paragraph(subtitle, S["bandSub"]))
@@ -280,8 +280,8 @@ def render_block(story, b, sec_title):
         story.append(PageBreak())
 
 
-def render_chapter(story, ch, num):
-    story.append(chapter_band(num, ch["title"], ch.get("subtitle")))
+def render_chapter(story, ch, num, num_color=MINT):
+    story.append(chapter_band(num, ch["title"], ch.get("subtitle"), num_color))
     for p in ch.get("intro", []):
         story.append(Paragraph(p, S["body"]))
     prefix = str(int(num))
@@ -340,6 +340,9 @@ story.append(Paragraph("Sommaire", S["sommaireTitle"]))
 story.append(Spacer(1, 12))
 ACCENTS = ["#1F6B67", "#336B8C", "#5A5C99", "#8A5B38", "#A0613A", "#6B6A34",
            "#7B4B7A", "#3E6E50", "#8B5E3C", "#2E6261", "#9A5B34"]
+# Couleurs pastel des numéros de chapitre, reprises de la référence (roue de couleurs)
+PASTEL = ["#A5C4C2", "#ADC4D1", "#BDBED6", "#D0BDAF", "#D9C0B0",
+          "#C4C3AE", "#CAB7CA", "#B2C5B9", "#D1BFB1", "#B7C1C6"]
 rows = []
 for i, (ch, num) in enumerate(ORDERED):
     num_style = ParagraphStyle(f"sumNum{i}", parent=S["sumNum"], textColor=colors.HexColor(ACCENTS[i % len(ACCENTS)]))
@@ -361,8 +364,8 @@ story.append(Paragraph(
 story.append(PageBreak())
 
 # ===== Chapitres (ordre et numérotation définis ci-dessus) =====
-for ch, num in ORDERED:
-    render_chapter(story, ch, num)
+for i, (ch, num) in enumerate(ORDERED):
+    render_chapter(story, ch, num, colors.HexColor(PASTEL[i % len(PASTEL)]))
 
 story.append(Paragraph(f"Fin du recueil technique — chapitres 01 à {ORDERED[-1][1]}", S["end"]))
 
