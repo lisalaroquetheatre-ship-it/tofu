@@ -15,7 +15,7 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
-- **`Recueil_vectoriel_et_mecanique.pdf`** — recueil de 33 pages au format A4 (en français) :
+- **`pdfgen/Recueil_vectoriel_et_mecanique.pdf`** — recueil de 33 pages au format A4 (en français) :
   les 27 pages d'origine du formulaire (repères, calcul vectoriel, moments, torseurs, liaisons,
   forces, PFD, PFS) sont inchangées ; page de garde, sommaire et introduction sont régénérés pour
   mentionner le **thème F « Mémo méthode — vecteurs, forces, moments et PFS »**, chapitre autonome
@@ -91,7 +91,7 @@ unités, description).
 
 ## Recueil vectoriel et mécanique (thème F ajouté)
 
-`Recueil_vectoriel_et_mecanique.pdf` (33 pages) est assemblé à partir du PDF source d'origine
+`pdfgen/Recueil_vectoriel_et_mecanique.pdf` (33 pages) est assemblé à partir du PDF source d'origine
 de 27 pages : pages 4 à 27 insérées telles quelles, page de garde, sommaire (page 2) et introduction
 (page 3) régénérés, puis thème F (pages 28-33) ajouté en fin de document.
 
@@ -102,4 +102,5 @@ RECUEIL_VECT_SRC=/chemin/source.pdf python3 pdfgen/build_recueil_vectoriel.py
 ```
 
 Sortie personnalisable avec `RECUEIL_VECT_OUT=/chemin/sortie.pdf`
-(valeurs par défaut : `Recueil_vectoriel_et_mecanique.pdf` à la racine du dépôt).
+(valeur par défaut : `pdfgen/Recueil_vectoriel_et_mecanique.pdf`, qui remplace la version
+de 26 pages tidligere, conservée dans l'historique git).

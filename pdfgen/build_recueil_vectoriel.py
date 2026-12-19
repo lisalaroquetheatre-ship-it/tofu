@@ -13,7 +13,7 @@ Usage :
     RECUEIL_VECT_SRC=/chemin/source.pdf python3 pdfgen/build_recueil_vectoriel.py
 
 Sortie personnalizable avec RECUEIL_VECT_OUT=/chemin/sortie.pdf
-(defaut : Recueil_vectoriel_et_mecanique.pdf a la racine du depot).
+(defaut : pdfgen/Recueil_vectoriel_et_mecanique.pdf).
 """
 import io
 import os
@@ -34,10 +34,9 @@ from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, Pag
                                 PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RACINE = os.path.dirname(HERE)
 TMP = tempfile.mkdtemp(prefix="recueil_vectoriel_")
 ORIGINAL = os.environ.get("RECUEIL_VECT_SRC", "Recueil_vectoriel_et_mecanique.pdf")
-OUT = os.environ.get("RECUEIL_VECT_OUT", os.path.join(RACINE, "Recueil_vectoriel_et_mecanique.pdf"))
+OUT = os.environ.get("RECUEIL_VECT_OUT", os.path.join(HERE, "Recueil_vectoriel_et_mecanique.pdf"))
 
 # ---------- polices ----------
 FONT_DIR = os.path.join(HERE, "fonts")
