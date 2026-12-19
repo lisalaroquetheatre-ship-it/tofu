@@ -343,11 +343,31 @@ ACCENTS = ["#1F6B67", "#336B8C", "#5A5C99", "#8A5B38", "#A0613A", "#6B6A34",
 # Couleurs pastel des numéros de chapitre, reprises de la référence (roue de couleurs)
 PASTEL = ["#A5C4C2", "#ADC4D1", "#BDBED6", "#D0BDAF", "#D9C0B0",
           "#C4C3AE", "#CAB7CA", "#B2C5B9", "#D1BFB1", "#B7C1C6"]
+GROUPS = [
+    ("ÉLECTRICITÉ ET COMPOSANTS", range(1, 8)),
+    ("MÉCANIQUE, THERMIQUE ET GÉOMÉTRIE", range(8, 11)),
+    ("SIGNAUX, OUTILS ET CONVERSIONS", range(11, 15)),
+    ("MÉTHODES ET ANALYSE", range(15, 23)),
+    ("CINÉMATIQUE, LOGIQUE ET LOIS DE NEWTON", range(23, 27)),
+]
+group_style = ParagraphStyle("groupHead", fontName="Inter-Bold", fontSize=8, leading=10,
+                             textColor=TEAL, spaceBefore=4, spaceAfter=2)
 rows = []
-for i, (ch, num) in enumerate(ORDERED):
-    num_style = ParagraphStyle(f"sumNum{i}", parent=S["sumNum"], textColor=colors.HexColor(ACCENTS[i % len(ACCENTS)]))
-    rows.append([Paragraph(num, num_style), Paragraph(ch["title"], S["sumTitle"]),
-                 Paragraph(ch.get("subtitle", ""), S["sumDesc"])])
+extra_style = []
+r = 0
+for gtitle, nums in GROUPS:
+    rows.append([Paragraph(gtitle, group_style), "", ""])
+    extra_style.append(("SPAN", (0, r), (-1, r)))
+    extra_style.append(("BACKGROUND", (0, r), (-1, r), colors.HexColor("#EAF1F1")))
+    extra_style.append(("TOPPADDING", (0, r), (-1, r), 7))
+    extra_style.append(("BOTTOMPADDING", (0, r), (-1, r), 3))
+    r += 1
+    for i, (ch, num) in enumerate(ORDERED):
+        if int(num) in nums:
+            num_style = ParagraphStyle(f"sumNum{i}", parent=S["sumNum"], textColor=colors.HexColor(ACCENTS[i % len(ACCENTS)]))
+            rows.append([Paragraph(num, num_style), Paragraph(ch["title"], S["sumTitle"]),
+                         Paragraph(ch.get("subtitle", ""), S["sumDesc"])])
+            r += 1
 t = Table(rows, colWidths=[30, 190, CW - 220])
 t.setStyle(TableStyle([
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -355,7 +375,7 @@ t.setStyle(TableStyle([
     ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ("TOPPADDING", (0, 0), (-1, -1), 5),
     ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-]))
+] + extra_style))
 story.append(t)
 story.append(Spacer(1, 10))
 story.append(Paragraph(
