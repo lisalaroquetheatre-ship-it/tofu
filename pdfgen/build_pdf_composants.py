@@ -63,7 +63,7 @@ S = {
     "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=16, leading=22,
                     textColor=WHITE, spaceAfter=0),
     "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"),
-                  leftIndent=25.3, spaceAfter=0),
+                  leftIndent=12.7, spaceAfter=0),
     "secTitle": st("secTitle", fontName="Inter-Bold", fontSize=12, leading=15,
                    textColor=BLUE, spaceBefore=10, spaceAfter=6),
     "cardTitle": st("cardTitle", fontName="Inter-Bold", fontSize=9.5, leading=12,
@@ -94,7 +94,7 @@ def formula_image(tex, fs=12, color=FORMULA_HEX):
 def chapter_band(num, title, subtitle=None):
     heading = Paragraph(
         f'<font name="Inter-Bold" size="16" color="#A5C4C2">{num}</font>'
-        f'<font name="Inter-Bold" size="16" color="#FFFFFF">&nbsp;&nbsp;{title}</font>',
+        f'<font name="Inter-Bold" size="16" color="#FFFFFF">&nbsp;{title}</font>',
         S["bandTitle"],
     )
     content = [heading]
@@ -112,7 +112,7 @@ def chapter_band(num, title, subtitle=None):
     return KeepTogether([t, Spacer(1, 12)])
 
 
-def formula_card(title, tex, units, desc, fs=12):
+def formula_card(title, tex, units, desc, fs=10):
     """Encadré non sécable à 4 éléments : titre, formule, unités SI, phrase d'utilité."""
     content = [Paragraph(title, S["cardTitle"]), formula_image(tex, fs=fs)]
     if units:
@@ -154,7 +154,7 @@ def on_page(canvas, doc):
 story = []
 
 # ============================ 1. CONDENSATEUR ============================
-story.append(chapter_band("01", "Condensateur",
+story.append(chapter_band("1", "Condensateur",
                           "Composant isolé, géométrie, associations et régimes transitoires"))
 
 story.append(section("Formules de base (composant isolé)"))
@@ -203,7 +203,7 @@ story.append(formula_card("Charge et décharge d'un condensateur",
 story.append(PageBreak())
 
 # ============================ 2. BOBINE ============================
-story.append(chapter_band("02", "Bobine / Inductance",
+story.append(chapter_band("2", "Bobine / Inductance",
                           "Composant isolé, associations et régimes transitoires"))
 
 story.append(section("Formules de base (composant isolé)"))
@@ -248,7 +248,7 @@ story.append(formula_card("Établissement et coupure du courant",
 story.append(PageBreak())
 
 # ============================ 3. DIODE ============================
-story.append(chapter_band("03", "Diode",
+story.append(chapter_band("3", "Diode",
                           "Sens de conduction, modèles et diode Zener"))
 
 story.append(section("Sens de conduction"))
@@ -277,7 +277,7 @@ story.append(formula_card("Tension stabilisée et résistance de limitation",
 story.append(PageBreak())
 
 # ============================ 4. TRANSISTOR ============================
-story.append(chapter_band("04", "Transistor bipolaire — NPN et PNP",
+story.append(chapter_band("4", "Transistor bipolaire — NPN et PNP",
                           "Sens de courant, régime actif et commutation"))
 
 story.append(section("Sens de courant et de tension"))
