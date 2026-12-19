@@ -24,6 +24,12 @@ Support de cours de **physique — mécanique du point matériel**.
   quatre cadrans avec les parenthèses des F et du P selon leur place, poids, centre de gravité,
   moments 2D/3D, torseurs entre parenthèses, PFS et exemple résolu complet), générées dans la même
   charte (bandeau teal, formules Computer Modern).
+- **`pdfgen/recueil_technique_complet.pdf`** — recueil de 6 pages au format A4 (en français),
+  reconstruction du document `recueil_technique_complet.html` avec son style : bandeaux bleus
+  `#1E3A5F`, cartouches `#EEF3F8` avec liseré gauche, formules serif centrées, vecteurs et torseurs
+  en vraies matrices entre parenthèses verticales, tableaux à en-tête bleu. Chapitres 1 (repères,
+  vecteurs, produits), 2 (moments, poids, 4 cadrans), 3 (torseurs et PFS), 8 (réseaux), 20
+  (fonctions binaires) et 21 (chaîne d'information, CAN).
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
@@ -91,6 +97,21 @@ Le générateur reprend la **charte graphique du document source** : police Inte
 `pdfgen/fonts/`), palette vert `#1F6B67` / foncé `#12383D` / or `#D9A33A`, bandeau de chapitre avec
 numéro géant, page de titre sombre à liserés, et **une carte blanche par formule** (titre, formule,
 unités, description).
+
+## Recueil technique complet (depuis recueil_technique_complet.html)
+
+`pdfgen/recueil_technique_complet.pdf` (6 pages) est généré par `pdfgen/build_recueil_complet.py`,
+qui reconstruct le contenu du document `recueil_technique_complet.html` avec le même style :
+bandeaux bleus `#1E3A5F`, cartouches `#EEF3F8` avec liseré gauche `#1E3A5F`, formules serif
+centrées, vecteurs et torseurs en vraies matrices entre parenthèses verticales dessinées,
+tableaux à en-tête bleu avec lignes alternées. Les polices DejaVu (Sans et Serif) sont fournies
+dans `pdfgen/fonts/` pour couvrir tous les symboles mathématiques.
+
+```bash
+python3 pdfgen/build_recueil_complet.py
+```
+
+Sortie personnalisable avec `RECUEIL_COMPLET_OUT=/chemin/sortie.pdf`.
 
 ## Recueil vectoriel et mécanique (thème F sur une page, au début, charte d'origine)
 
