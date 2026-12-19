@@ -2,11 +2,16 @@
 """Régénère pdfgen/Recueil_vectoriel_et_mecanique.pdf dans la charte exacte de
 l'original : même format, même style, même design.
 
-Seuls le sommaire (mis à jour) et le chapitre F « Mémo méthode » (placé au
-début, pages 2-7) sont nouveaux. La page de garde (page 1), l'introduction
-(page 9) et les pages 4 à 27 du PDF source (pages 10-33) sont reprises telles
-quelles ; seul le numéro de page imprimé en pied de page est recouvert puis
-renuméroté (+6 pour les pages 4-27, +6 pour l'introduction qui passe de 3 à 9).
+Le chapitre F « Mémo méthode » est condensé sur UNE SEULE page (page 2), au
+début du document, avec toutes les formules du cours : vecteurs, produit
+vectoriel, angles, quatre cadrans avec les parenthèses des F et du P selon
+leur place, poids, centre de gravité, moments 2D/3D, torseurs entre
+parenthèses, PFS et exemple résolu complet.
+
+Seuls le sommaire (page 3, mis à jour) et ce chapitre (page 2) sont nouveaux.
+La page de garde (page 1), l'introduction (page 4) et les pages 4 à 27 du PDF
+source (pages 5-28) sont reprises telles quelles ; seul le numéro de page
+imprimé en pied de page est recouvert puis renuméroté (+1).
 
 Le PDF source n'est pas versionné : fournir son chemin via RECUEIL_VECT_SRC.
 
@@ -30,16 +35,11 @@ from PIL import Image as PILImage
 
 from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.pdfgen import canvas as pdfcanvas
-from reportlab.platypus import (BaseDocTemplate, Frame, Image as RLImage, KeepTogether,
-                                PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="recueil_vectoriel_")
@@ -68,8 +68,6 @@ GRAY = colors.HexColor("#6D6A61")
 GRAY_LIGHT = colors.HexColor("#A8A59D")
 MINT = colors.HexColor("#A5C4C2")
 CARD_BORDER = colors.HexColor("#E5E0D5")
-NOTE_BG = colors.HexColor("#EAF1F1")
-CREAM = colors.HexColor("#FBF9F3")
 WHITE = colors.white
 FORMULA_HEX = "#24221D"
 
@@ -83,45 +81,17 @@ ACCENT = {
 # ------------------------------------------------------------------ géométrie (marges 46 pt comme l'original)
 PAGE_W, PAGE_H = A4
 ML = MR = 46
-MT = 46
-MB = 42
 CW = PAGE_W - ML - MR
 HEADER = ("Recueil technique — formulaire d'ingénierie — Calcul vectoriel, torseurs "
           "et mécanique du solide")
 
-# ------------------------------------------------------------------ styles (charte d'origine)
-def st(name, **kw):
-    base = dict(fontName="Inter", fontSize=9.1, leading=12.5, textColor=GRAY,
-                alignment=TA_LEFT, spaceAfter=5)
-    base.update(kw)
-    return ParagraphStyle(name, **base)
+DPI = 300
+FS_FORMULE = 9.5   # taille des formules sur la page unique du mémo
+FS_NOTE = 8      # taille des indications
 
-S = {
-    "bandNum": st("bandNum", fontName="Inter-Bold", fontSize=31, leading=34, textColor=MINT, spaceAfter=0),
-    "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=18.6, leading=22, textColor=WHITE, spaceAfter=0),
-    "bandSub": st("bandSub", fontSize=8.5, leading=11, textColor=colors.HexColor("#E4EDED"), spaceAfter=0),
-    "secLabel": st("secLabel", fontName="Inter-Bold", fontSize=8, leading=10, textColor=TEAL,
-                   spaceBefore=10, spaceAfter=1),
-    "secTitle": st("secTitle", fontName="Inter-Bold", fontSize=12, leading=15, textColor=INK,
-                   spaceBefore=0, spaceAfter=7),
-    "subhead": st("subhead", fontName="Inter-SemiBold", fontSize=9.2, leading=12, textColor=INK,
-                  spaceBefore=8, spaceAfter=5),
-    "cardTitle": st("cardTitle", fontName="Inter-SemiBold", fontSize=9.2, leading=12, textColor=INK, spaceAfter=3),
-    "units": st("units", fontSize=7.7, leading=10, textColor=GRAY, spaceAfter=2),
-    "desc": st("desc", fontSize=8.2, leading=11, textColor=INK, spaceAfter=0),
-    "noteTitle": st("noteTitle", fontName="Inter-Bold", fontSize=7.4, leading=9.5, textColor=TEAL, spaceAfter=3),
-    "noteText": st("noteText", fontSize=9, leading=12.5, textColor=INK, spaceAfter=0),
-    "body": st("body"),
-    "bullet": st("bullet", leftIndent=14, bulletIndent=2, spaceAfter=2),
-    "cellHead": st("cellHead", fontName="Inter-SemiBold", fontSize=9, leading=11.5, textColor=WHITE, spaceAfter=0),
-    "cell": st("cell", fontSize=8.6, leading=11, textColor=INK, spaceAfter=0),
-}
 
 # ------------------------------------------------------------------ formules (LaTeX -> PNG, Computer Modern)
-DPI = 300
-
-
-def formula_image(tex, fs=11, color=FORMULA_HEX, max_width=CW - 18):
+def formula_image(tex, fs=FS_FORMULE, color=FORMULA_HEX):
     if not tex.strip().startswith("$"):
         tex = f"${tex}$"
     key = hashlib.md5(f"cm|{tex}|{fs}|{color}".encode()).hexdigest()[:12]
@@ -133,326 +103,10 @@ def formula_image(tex, fs=11, color=FORMULA_HEX, max_width=CW - 18):
         plt.close(fig)
     with PILImage.open(path) as im:
         w, h = im.size
-    width = w * 72.0 / DPI
-    height = h * 72.0 / DPI
-    echelle = min(1.0, max_width / width)  # aucune formule ne déborde de sa carte
-    if echelle < 1.0:
-        print(f"  formule réduite à {echelle:.0%} pour tenir dans la carte : {tex[:60]}")
-    return RLImage(path, width=width * echelle, height=height * echelle)
-
-
-# ------------------------------------------------------------------ cartes (charte d'origine)
-def _card(content, background=WHITE, border=CARD_BORDER, gap=5):
-    t = Table([[content]], colWidths=[CW])
-    t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), background),
-        ("BOX", (0, 0), (-1, -1), 0.55, border),
-        ("LEFTPADDING", (0, 0), (-1, -1), 9),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-    ]))
-    return KeepTogether([t, Spacer(1, gap)])
-
-
-def entry_card(title, texs, units=None, desc=None):
-    """Carte de formule de l'original : titre, une ou plusieurs formules, unités, description."""
-    content = []
-    if title:
-        content.append(Paragraph(title, S["cardTitle"]))
-    for tex in texs:
-        content.append(Spacer(1, 2))
-        content.append(formula_image(tex))
-    if units:
-        content.append(Spacer(1, 3))
-        content.append(Paragraph(units, S["units"]))
-    if desc:
-        content.append(Spacer(1, 3))
-        content.append(Paragraph(desc, S["desc"]))
-    return _card(content)
-
-
-def note_card(title, text):
-    inner = [Paragraph(title, S["noteTitle"]), Paragraph(text, S["noteText"])]
-    return _card(inner, background=NOTE_BG, border=colors.HexColor("#D5E4E0"), gap=8)
-
-
-def data_table(head, rows, widths=None):
-    if widths is None:
-        widths = [1.0 / len(head)] * len(head)
-    widths = [w * CW for w in widths]
-    head_cells = [Paragraph(h, S["cellHead"]) for h in head]
-    body = [[Paragraph(str(c), S["cell"]) for c in row] for row in rows]
-    t = Table([head_cells] + body, colWidths=widths, repeatRows=1)
-    t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), TEAL_DARK),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [WHITE, CREAM]),
-        ("GRID", (0, 0), (-1, -1), 0.4, CARD_BORDER),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
-    return KeepTogether([t, Spacer(1, 10)])
-
-
-def chapter_band(num, title, subtitle=None, num_color=MINT):
-    left = Paragraph(num, ParagraphStyle("bandNumX", parent=S["bandNum"], textColor=num_color))
-    right = [Paragraph(title, S["bandTitle"])]
-    if subtitle:
-        right.append(Paragraph(subtitle, S["bandSub"]))
-    t = Table([[left, right]], colWidths=[50, CW - 50])
-    t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), TEAL),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (0, 0), 16),
-        ("LEFTPADDING", (1, 0), (1, 0), 12),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 14),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 14),
-    ]))
-    return KeepTogether([t, Spacer(1, 12)])
-
-
-def bullets(items):
-    return [Paragraph(x, S["bullet"], bulletText="•") for x in items]
-
-
-# ------------------------------------------------------------------ en-têtes / pieds de page (mesures de l'original)
-class RecueilDoc(BaseDocTemplate):
-    def __init__(self, path, offset=0, **kw):
-        super().__init__(path, pagesize=A4, leftMargin=ML, rightMargin=MR,
-                         topMargin=MT, bottomMargin=MB, **kw)
-        self.offset = offset
-        frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id="normal")
-        self.addPageTemplates([PageTemplate(id="page", frames=[frame], onPage=self._deco)])
-
-    def _deco(self, canvas, doc):
-        canvas.saveState()
-        canvas.setFont("Inter", 7.2)
-        canvas.setFillColor(GRAY)
-        canvas.drawString(ML, PAGE_H - 29, HEADER)
-        canvas.setStrokeColor(CARD_BORDER)
-        canvas.setLineWidth(0.55)
-        canvas.line(ML, PAGE_H - 35, PAGE_W - MR, PAGE_H - 35)
-        canvas.setFont("Inter", 7.5)
-        canvas.setFillColor(GRAY_LIGHT)
-        canvas.drawCentredString(PAGE_W / 2, 21, str(doc.page + self.offset))
-        canvas.restoreState()
-
-
-def construire(path, story, offset=0):
-    doc = RecueilDoc(path, offset=offset)
-    doc.build(story)
-
-
-# ================================================================== 1. chapitre F (pages 2-7)
-F = []
-F.append(chapter_band("F", "Mémo méthode — vecteurs, forces, moments et PFS",
-                      "Repères · produit vectoriel · angles · quatre cadrans · poids · moments 2D/3D · torseurs · PFS · exemple résolu"))
-F.append(Paragraph("Ce chapitre est autonome et bien séparé des autres : il regroupe la méthode de cours pas à pas, "
-                   "avec les signes, les unités et un exemple entièrement résolu. Chaque carte donne la formule, "
-                   "son unité et son utilisation.", S["body"]))
-
-# ---- F1 : repères, vecteur AB, angles et opérations
-F.append(Paragraph("F1", S["secLabel"]))
-F.append(Paragraph("Repères, vecteur AB, angles et opérations", S["secTitle"]))
-F.append(entry_card("Caractéristiques du vecteur AB : direction, sens, norme", [],
-                    desc="Un vecteur AB→ est défini par sa direction (la droite (AB)), son sens (de A vers B) et sa norme ‖AB→‖."))
-F.append(entry_card("Vecteur AB dans un repère orthonormé (O, i, j, k)",
-                    [r"\vec{AB} = (x_B - x_A)\,\vec{i} + (y_B - y_A)\,\vec{j} + (z_B - z_A)\,\vec{k}"],
-                    units="m si les coordonnées sont en mètres",
-                    desc="Sous forme de vecteur colonne : composantes (x_B − x_A ; y_B − y_A ; z_B − z_A)."))
-F.append(entry_card("Norme (longueur) du vecteur AB",
-                    [r"\|\vec{AB}\| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}"],
-                    units="m", desc="La norme se calcule à partir des trois composantes du vecteur."))
-F.append(entry_card("Relation de Chasles (somme de vecteurs)",
-                    [r"\vec{u} + \vec{v} = (x + x')\,\vec{i} + (y + y')\,\vec{j} + (z + z')\,\vec{k}"]
-                    ,
-                    units="m", desc="On additionne composante par composante : AB→ + BC→ = AC→."))
-F.append(entry_card("Test d'orthogonalité (produit scalaire nul)",
-                    [r"\vec{u} \cdot \vec{v} = x\,x' + y\,y' + z\,z' = 0 \;\Longrightarrow\; \vec{u} \perp \vec{v}"],
-                    units="sans unité", desc="Deux vecteurs dont le produit scalaire est nul sont perpendiculaires."))
-F.append(PageBreak())
-
-# ---- F2 : produit vectoriel, angles et parallélisme
-F.append(Paragraph("F2", S["secLabel"]))
-F.append(Paragraph("Produit vectoriel, angles et parallélisme", S["secTitle"]))
-F.append(entry_card("Formule du produit vectoriel",
-                    [r"\vec{AB} \wedge \vec{AC} = (y z' - z y')\,\vec{i} + (z x' - x z')\,\vec{j} + (x y' - y x')\,\vec{k}"],
-                    units="au carré des unités des facteurs",
-                    desc="Avec AB = (x ; y ; z) et AC = (x' ; y' ; z') : le résultat est un vecteur orthogonal au plan (AB, AC)."))
-F.append(entry_card("Produit vectoriel position × force : le moment",
-                    [r"\vec{r} \wedge \vec{F} = (y z' - z y')\,\vec{i} + (z x' - x z')\,\vec{j} + (x y' - y x')\,\vec{k}"],
-                    units="N·m si r est en m et F en N",
-                    desc="Le résultat est un vecteur moment M exprimé sur la base (i, j, k)."))
-F.append(entry_card("Angle θ avec le cosinus (produit scalaire)",
-                    [r"\cos(\theta) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \, \|\vec{v}\|}",
-                     r"\;\Longrightarrow\; \theta = \arccos(\dots)"],
-                    units="sans unité ; θ en degrés ou en radians",
-                    desc="Le cosinus de l'angle entre deux vecteurs s'obtient par le produit scalaire divisé par le produit de leurs normes."))
-F.append(entry_card("Norme du produit vectoriel (avec le sinus)",
-                    [r"\|\vec{AB} \wedge \vec{AC}\| = \|\vec{AB}\| \times \|\vec{AC}\| \times \sin(\theta)"],
-                    units="au carré des unités des facteurs",
-                    desc="La norme du produit vectoriel mesure aussi l'aire du parallélogramme construit sur AB et AC."))
-F.append(entry_card("Test de parallélisme",
-                    [r"\vec{AB} \wedge \vec{AC} = \vec{0} \quad \text{et} \quad \sin(\theta) = 0 \;\Longrightarrow\; \vec{AB} \parallel \vec{AC}"],
-                    units="sans unité",
-                    desc="Angle de 0° ou de 180° ; le produit vectoriel est aussi nul si l'un des vecteurs est nul."))
-F.append(entry_card("Rappels complémentaires",
-                    [r"\text{Produit mixte : } \vec{u} \cdot (\vec{v} \wedge \vec{w})",
-                     r"\text{Double produit vectoriel : } \vec{u} \wedge (\vec{v} \wedge \vec{w}) = (\vec{u} \cdot \vec{w})\,\vec{v} - (\vec{u} \cdot \vec{v})\,\vec{w}"],
-                    desc="Le produit mixte donne un nombre (test de coplanarité) ; le double produit vectoriel se développe en deux termes."))
-F.append(PageBreak())
-
-# ---- F3 : repérage d'une force F (quatre cadrans) et du poids P
-F.append(Paragraph("F3", S["secLabel"]))
-F.append(Paragraph("Repérage d'une force F (les quatre cadrans) et du poids P", S["secTitle"]))
-F.append(entry_card("Formule générale de projection de F",
-                    [r"\vec{F} = \|\vec{F}\| \times \cos(\theta) \times \vec{i} + \|\vec{F}\| \times \sin(\theta) \times \vec{j}"],
-                    units="F en N",
-                    desc="Le résultat donne les composantes (F_x ; F_y) en newtons ; les signes dépendent du cadran dans lequel se trouve la force."))
-cadran = [
-    ["Cadran", "Position", "Angle", "F_x", "F_y", "Vecteur F (en N)"],
-    ["1", "droite / haut", "n°", "+F cos θ", "+F sin θ", "(+F cos θ ; +F sin θ ; 0)"],
-    ["2", "gauche / haut", "(180 − n)°", "−F cos θ", "+F sin θ", "(−F cos θ ; +F sin θ ; 0)"],
-    ["3", "gauche / bas", "(180 + n)°", "−F cos θ", "−F sin θ", "(−F cos θ ; −F sin θ ; 0)"],
-    ["4", "droite / bas", "(360 − n)°", "+F cos θ", "−F sin θ", "(+F cos θ ; −F sin θ ; 0)"],
-]
-F.append(data_table(cadran[0], cadran[1:], widths=[0.09, 0.20, 0.15, 0.15, 0.15, 0.26]))
-F.append(Paragraph("Règle des signes : au cadran 1, cos et sin sont positifs ; au cadran 2, cos est négatif et sin positif ; "
-                   "au cadran 3, les deux sont négatifs ; au cadran 4, cos est positif et sin négatif.", S["body"]))
-F.append(entry_card("Centre de gravité G",
-                    [r"x_G = \frac{m_1 \times x_A + m_2 \times x_B}{m_1 + m_2}"],
-                    units="masses en kg, positions en m",
-                    desc="Le centre de gravité est le barycentre des masses ; la même formule vaut pour y_G."))
-F.append(entry_card("Poids total P",
-                    [r"P = m_{\mathrm{total}} \times g, \qquad g = 9{,}81\ \mathrm{m/s}^2 \ \mathrm{ou}\ 10\ \mathrm{N/kg}"],
-                    units="P en N, masses en kg",
-                    desc="Si les masses sont données en grammes, diviser par 1 000 avant de calculer."))
-F.append(entry_card("Écriture vectorielle du poids",
-                    [r"\vec{P} = (0\,;\,-P\,;\,0)"],
-                    units="N",
-                    desc="Le poids est toujours vertical vers le bas : il s'écrit en y avec un signe moins devant P. "
-                         "Si la force P est appliquée horizontalement sur un schéma tourné : P = (−P ; 0 ; 0)."))
-F.append(entry_card("Comparaison : la masse monte ou descend", [],
-                    desc="• Si F &lt; P : la masse descend.<br/>• Si F &gt; P : la masse monte.<br/>• Si F = P : la masse ne bouge pas."))
-F.append(PageBreak())
-
-# ---- F4 : moments d'une force en 2D et en 3D
-F.append(Paragraph("F4", S["secLabel"]))
-F.append(Paragraph("Moments d'une force (en 2D et en 3D)", S["secTitle"]))
-F.append(entry_card("Moment en 2D (bras de levier)",
-                    [r"\|\vec{M}_A(\vec{F})\| = F \times d"],
-                    units="F en N, d en m (si d est en cm, diviser par 100), M en N·m",
-                    desc="Capacité d'une force à faire tourner un objet autour d'un point A ; au point d'application de la force, le moment vaut 0."))
-F.append(entry_card("Bras de levier non donné directement",
-                    [r"HI = HB \times \sin(\theta) \;\Longrightarrow\; \|\vec{M}_I(\vec{F})\| = \|\vec{F}\| \times \|HI\|"],
-                    units="longueurs en m, moment en N·m",
-                    desc="Le bras de levier est la distance du point de calcul à la ligne d'action de la force."))
-F.append(entry_card("Moment vectoriel en 3D (aussi valable en 2D)",
-                    [r"\vec{M}_I(\vec{F}) = \overrightarrow{BI} \wedge \vec{F}",
-                     r"\mathrm{si}\ \overrightarrow{BI} = (x\,;\,y\,;\,z)\ \mathrm{et}\ \vec{F} = (x'\,;\,y'\,;\,z')\ :",
-                     r"\vec{M}_I(\vec{F}) = (y z' - z y'\,;\; z x' - x z'\,;\; x y' - y x')"],
-                    units="N·m",
-                    desc="Pour un point I et une force F appliquée en B, le moment se calcule avec le vecteur BI et la force F."))
-F.append(entry_card("Moment en 2D : composante sur k",
-                    [r"M_z = x \times F_y - y \times F_x"],
-                    units="N·m, avec AB en m et F en N",
-                    desc="C'est la composante z de AB∧F, avec AB = (x ; y) et F = (x' ; y') = (F_x ; F_y). "
-                         "Si l'on écrit F∧AB à la place, on obtient l'opposé : y F_x − x F_y."))
-F.append(note_card("POINT DE VIGILANCE",
-                   "Ne pas mélanger les conventions de signe dans un même calcul. Dans tout le recueil, "
-                   "M_z = x F_y − y F_x pour le produit vectoriel AB∧F, avec le vecteur k sortant du plan ; "
-                   "en inversant l'ordre du produit vectoriel, le signe du moment change."))
-F.append(PageBreak())
-
-# ---- F5 : torseurs et PFS
-F.append(Paragraph("F5", S["secLabel"]))
-F.append(Paragraph("Torseurs et PFS : résolution complète des équations", S["secTitle"]))
-F.append(entry_card("Préparer les données avant d'écrire les torseurs", [],
-                    desc="• Barre AB horizontale (suspendue en B) : AB = (AB ; 0 ; 0).<br/>"
-                         "• Barre AB inclinée d'un angle θ : x_B = AB × cos(θ) et y_B = AB × sin(θ).<br/>"
-                         "• Tension du câble : T = ‖T‖ × (AB / ‖AB‖), ou T = T (cos θ ; sin θ ; 0)."))
-F.append(entry_card("Calculer chaque moment au même point A",
-                    [r"\vec{M}_A(\vec{P}) = \overrightarrow{AB} \wedge \vec{P} \quad (\mathrm{ou}\ \overrightarrow{AG} \wedge \vec{P})",
-                     r"\vec{M}_A(\vec{F}) = \overrightarrow{AB} \wedge \vec{F} \qquad \vec{M}_A(\vec{T}) = \overrightarrow{AB} \wedge \vec{T}"],
-                    units="N·m",
-                    desc="Tous les moments doivent être calculés au même point A avant d'être additionnés."))
-F.append(entry_card("Somme des torseurs au point A",
-                    [r"\{F_{\mathrm{ext}}\}_A = \{0\} \;\Longleftrightarrow\; \vec{R} = \vec{0} \ \mathrm{et}\ \vec{M}_A = \vec{0}"],
-                    desc="On additionne les torseurs de la force F, du poids P, de la tension T et de la liaison en A "
-                         "(composantes X_A et Y_A, moment nul en A pour une rotule)."))
-F.append(entry_card("Les trois équations du PFS (chaque ligne égale à 0)",
-                    [r"1^{re}\ \mathrm{ligne\ (sur\ } x) : \quad F_x + T_x + X_A = 0",
-                     r"2^{e}\ \mathrm{ligne\ (sur\ } y) : \quad F_y - P + T_y + Y_A = 0",
-                     r"3^{e}\ \mathrm{ligne\ (moments\ sur\ } z) : \quad M_A(\vec{F}) + M_A(\vec{P}) + M_A(\vec{T}) = 0"],
-                    units="forces en N, moments en N·m"))
-F.append(entry_card("Résolution dans l'ordre", [],
-                    desc="1. La troisième équation (moments) donne la tension T en newtons.<br/>"
-                         "2. On remplace ensuite T dans les équations 1 et 2 pour trouver X_A et Y_A en newtons."))
-F.append(entry_card("Norme et angle de la réaction en A",
-                    [r"\|\vec{R}_A\| = \sqrt{X_A^2 + Y_A^2} \qquad \theta = \arctan\!\left(\frac{Y_A}{X_A}\right)"],
-                    units="N et radians ou degrés"))
-F.append(PageBreak())
-
-# ---- F6 : exemple résolu
-F.append(Paragraph("F6", S["secLabel"]))
-F.append(Paragraph("Exemple résolu : barre AB, câble à 30° et masse de 1 000 kg", S["secTitle"]))
-F.append(entry_card("Données",
-                    [r"L = AB = 4\ \mathrm{m} \;\Rightarrow\; \overrightarrow{AB} = (4\,;\,0\,;\,0), \qquad \alpha = 30^\circ, \qquad m = 1\,000\ \mathrm{kg}, \qquad g = 10\ \mathrm{N/kg}"]))
-F.append(entry_card("Poids",
-                    [r"P = m \times g = 1\,000 \times 10 = 10\,000\ \mathrm{N} \;\Rightarrow\; \vec{P} = (0\,;\,-10\,000\,;\,0)"],
-                    units="N"))
-F.append(entry_card("Tension du câble (vers la gauche et le haut : cadran 2)",
-                    [r"\cos 30^\circ = 0{,}8660 \qquad \sin 30^\circ = 0{,}5 \qquad \vec{T} = T\,(-0{,}8660\,;\,0{,}5\,;\,0)"],
-                    units="T en N"))
-F.append(entry_card("Moments en A",
-                    [r"\vec{M}_A(\vec{T}) = \overrightarrow{AB} \wedge \vec{T} = (0\,;\,0\,;\,4 \times 0{,}5\,T) = (0\,;\,0\,;\,2\,T)",
-                     r"\vec{M}_A(\vec{P}) = \overrightarrow{AB} \wedge \vec{P} = (0\,;\,0\,;\,4 \times (-10\,000)) = (0\,;\,0\,;\,-40\,000)"],
-                    units="N·m"))
-F.append(entry_card("Équation des moments : trouver T",
-                    [r"2\,T + (-40\,000) + 0 = 0 \;\Longrightarrow\; T = \frac{40\,000}{2} = 20\,000\ \mathrm{N}"],
-                    units="N"))
-F.append(entry_card("Équations sur x et y : trouver X_A et Y_A",
-                    [r"-0{,}8660\,T + X_A = 0 \;\Longrightarrow\; X_A = 0{,}8660 \times 20\,000 = 17\,320\ \mathrm{N}",
-                     r"0{,}5\,T - 10\,000 + Y_A = 0 \;\Longrightarrow\; Y_A = 10\,000 - 10\,000 = 0\ \mathrm{N}"],
-                    units="N"))
-F.append(entry_card("Réaction en A : norme et angle",
-                    [r"\|\vec{R}_A\| = \sqrt{17\,320^2 + 0^2} = 17\,320\ \mathrm{N} \qquad \theta = \arctan\!\left(\frac{0}{17\,320}\right) = 0^\circ"],
-                    desc="La réaction en A est horizontale, dirigée vers la droite : le câble équilibre à lui seul la verticale du poids."))
-F.append(note_card("VÉRIFICATION",
-                   "0,5 × 20 000 − 10 000 = 0, donc la réaction verticale Y_A vaut bien 0 N. L'appui en A ne reprend "
-                   "que l'effort horizontal, et tous les moments ont été calculés au même point A avant d'être additionnés."))
-
-construire(os.path.join(TMP, "themeF.pdf"), F, offset=1)  # pages 2-7
-
-# ================================================================== 2. sommaire (page 8), design de l'original
-SUMMARY_ROWS = [
-    ("F", "Mémo méthode : vecteurs, forces, moments et PFS",
-     "Chapitre autonome placé au début : repère et vecteur AB, produit vectoriel, angles, quatre cadrans, poids, moments 2D et 3D, torseurs, PFS et exemple résolu", "2"),
-    ("→", "Introduction", "Objectifs, organisation en deux parties et conventions de lecture", "9"),
-    ("1", "Repères, bases et projections", "Repère orthonormé et base mobile, Chasles, norme, cosinus directeurs, projections, colinéarité et orthogonalité", "10"),
-    ("2", "Calcul vectoriel complet", "Addition et scalaire, produits scalaire, vectoriel, mixte et double produit vectoriel, dérivation et formule de Bour", "13"),
-    ("3", "Moments et liens vectoriels", "Moment en un point et sur un axe, composantes, bras de levier, Varignon, cas parallèle et orthogonal", "17"),
-    ("4", "Torseurs : définitions et propriétés", "Définition, transport, champ des moments, invariants, axe central, somme et égalité", "19"),
-    ("5", "Torseurs usuels et torseurs des liaisons", "Glisseur, couple, torseurs dynamique, cinématique et statique, tableau complet des liaisons", "21"),
-    ("A", "Bases, repères et calcul de F", "Repère orthonormé, projections, force horizontale, verticale et inclinée, vocabulaire de la force", "23"),
-    ("B", "Moments des actions", "Moment en un point et sur un axe, bras de levier, poids, tirures, Varignon, cas parallèle et orthogonal", "26"),
-    ("C", "Algèbre vectorielle et torseurs", "Produits scalaire, vectoriel, mixte, définition, transport, torseurs usuels, liaisons et invariants", "28"),
-    ("D", "PFD — du dynamique au statique", "Résultante dynamique, torseur dynamique, théorèmes du moment, passage à l'équilibre", "31"),
-    ("E", "PFS appliqué", "Condition nécessaire et suffisante d'équilibre, équations scalaires, méthode en six étapes", "33"),
-]
-SUMMARY_NOTES = [
-    "Le thème F, chapitre autonome et bien séparé, est placé au début du document (pages 2 à 7). La première partie (titres 1 à 5)",
-    "et la deuxième partie (thèmes A à E) se suivent dans une pagination continue. Chaque encadré est titré : la ou les formules",
-    "sur leur ligne, les unités du Système international, puis l'utilité concrète.",
-]
+    return path, w * 72.0 / DPI, h * 72.0 / DPI
 
 
 def wrap_text(text, font, size, max_width):
-    """Retourne la liste des lignes pour tenir dans max_width."""
     words = text.split()
     lines, current = [], ""
     for w in words:
@@ -468,10 +122,42 @@ def wrap_text(text, font, size, max_width):
     return lines
 
 
-def build_sommaire():
-    path = os.path.join(TMP, "sommaire.pdf")
-    c = pdfcanvas.Canvas(path, pagesize=A4)
-    # en-tête et pied (mesures de l'original)
+# ------------------------------------------------------------------ helpers de dessin (page unique)
+def draw_formula(c, tex, x, y, max_w):
+    """Formule CM dont le haut est à y ; retourne le y du bas (avec espace)."""
+    path, w_pt, h_pt = formula_image(tex)
+    echelle = min(1.0, max_w / w_pt)
+    w, h = w_pt * echelle, h_pt * echelle
+    if echelle < 0.75:
+        print(f"  ! formule fortement réduite ({echelle:.0%}) : {tex[:60]}")
+    c.drawImage(path, x, y - h, width=w, height=h, mask="auto")
+    return y - h - 3
+
+
+def draw_note(c, text, x, y, max_w, size=FS_NOTE, color=GRAY, font="Inter"):
+    """Indications wrapées dont le haut est à y ; retourne le y du bas."""
+    c.setFont(font, size)
+    c.setFillColor(color)
+    for line in wrap_text(text, font, size, max_w):
+        y -= size + 2.2
+        c.drawString(x, y, line)
+    return y - 3
+
+
+def draw_section(c, title, x, y, max_w):
+    """Titre de section teal avec filet, comme les titres de l'original."""
+    y -= 13
+    c.setFont("Inter-Bold", 9.2)
+    c.setFillColor(TEAL)
+    c.drawString(x, y, title)
+    y -= 4
+    c.setStrokeColor(CARD_BORDER)
+    c.setLineWidth(0.55)
+    c.line(x, y, x + max_w, y)
+    return y - 7
+
+
+def draw_entete_pied(c, numero):
     c.setFont("Inter", 7.2)
     c.setFillColor(GRAY)
     c.drawString(ML, PAGE_H - 29, HEADER)
@@ -480,15 +166,151 @@ def build_sommaire():
     c.line(ML, PAGE_H - 35, PAGE_W - MR, PAGE_H - 35)
     c.setFont("Inter", 7.5)
     c.setFillColor(GRAY_LIGHT)
-    c.drawCentredString(PAGE_W / 2, 21, "8")
-    # titre
+    c.drawCentredString(PAGE_W / 2, 21, str(numero))
+
+
+# ================================================================== 1. chapitre F : UNE page (page 2)
+COL_G = 46
+COL_W = 240
+COL_D = PAGE_W - MR - COL_W  # colonne droite alignée sur la marge droite (549 pt)
+Y_TOP = PAGE_H - 148
+Y_BAS = 34
+
+
+def build_chapitre_F():
+    path = os.path.join(TMP, "themeF.pdf")
+    c = pdfcanvas.Canvas(path, pagesize=A4)
+    draw_entete_pied(c, 2)
+
+    # bandeau de chapitre (charte de l'original)
+    c.setFillColor(TEAL)
+    c.rect(ML, PAGE_H - 124, CW, 78, stroke=0, fill=1)
+    c.setFillColor(MINT)
+    c.setFont("Inter-Bold", 31)
+    c.drawString(ML + 16, PAGE_H - 104, "F")
+    c.setFillColor(WHITE)
+    c.setFont("Inter-Bold", 18.6)
+    c.drawString(ML + 66, PAGE_H - 86, "Mémo méthode — toutes les formules du cours")
+    c.setFont("Inter", 8.5)
+    c.setFillColor(colors.HexColor("#E4EDED"))
+    c.drawString(ML + 66, PAGE_H - 104,
+                 "Vecteurs · produit vectoriel · cadrans · poids · moments · torseurs · PFS · exemple résolu")
+    for txt, fs in [("Vecteurs · produit vectoriel · cadrans · poids · moments · torseurs · PFS · exemple résolu", 8.5),
+                    ("Formulaire express sur une page : parenthèses des torseurs et des P et F, toutes les indications.", 8.5),
+                    ("Mémo méthode — toutes les formules du cours", 18.6)]:
+        if pdfmetrics.stringWidth(txt, "Inter-Bold" if fs > 10 else "Inter", fs) > PAGE_W - MR - (ML + 66):
+            print(f"  ! sous-titre du bandeau trop large : {txt[:50]}")
+    c.setFont("Inter", 8.5)
+    c.drawString(ML + 66, PAGE_H - 116,
+                 "Formulaire express sur une page : parenthèses des torseurs et des P et F, toutes les indications.")
+
+    # ---------- COLONNE GAUCHE ----------
+    x, w = COL_G, COL_W
+    y = Y_TOP
+    y = draw_section(c, "1. Vecteurs et repères", x, y, w)
+    y = draw_formula(c, r"\vec{AB} = (x_B - x_A \,;\, y_B - y_A \,;\, z_B - z_A)", x, y, w)
+    y = draw_formula(c, r"\|\vec{AB}\| = \sqrt{x^2 + y^2 + z^2}", x, y, w)
+    y = draw_formula(c, r"\vec{AB} + \vec{BC} = \vec{AC} \quad \text{(Chasles)}", x, y, w)
+    y = draw_formula(c, r"\vec{u}\cdot\vec{v} = x x' + y y' + z z' = 0 \Rightarrow \vec{u} \perp \vec{v}", x, y, w)
+    y = draw_note(c, "Vecteur AB→ : direction (droite (AB)), sens (de A vers B), norme. Repère orthonormé (O, i, j, k) ; "
+                     "deux vecteurs de produit scalaire nul sont perpendiculaires.", x, y, w)
+
+    y = draw_section(c, "2. Produit vectoriel, angles, parallélisme", x, y, w)
+    y = draw_formula(c, r"\vec{AB}\wedge\vec{AC} = (yz'-zy')\vec{i} + (zx'-xz')\vec{j} + (xy'-yx')\vec{k}", x, y, w)
+    y = draw_formula(c, r"\vec{r}\wedge\vec{F} = \vec{M} \quad (r\ \mathrm{en}\ m,\ F\ \mathrm{en}\ N \Rightarrow M\ \mathrm{en}\ N\cdot m)", x, y, w)
+    y = draw_formula(c, r"\cos\theta = \frac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\,\|\vec{v}\|} \Rightarrow \theta = \arccos(\dots)", x, y, w)
+    y = draw_formula(c, r"\|\vec{u}\wedge\vec{v}\| = \|\vec{u}\|\,\|\vec{v}\|\sin\theta", x, y, w)
+    y = draw_formula(c, r"\vec{u}\wedge\vec{v} = \vec{0} \Leftrightarrow \vec{u} \parallel \vec{v}", x, y, w)
+    y = draw_note(c, "Parallèles si produit vectoriel nul et sin θ = 0 (angle de 0° ou 180°). Produit mixte : u·(v∧w) "
+                     "(coplanarité si = 0). Double produit vectoriel : u∧(v∧w) = (u·w)v − (u·v)w.", x, y, w)
+
+    y = draw_section(c, "3. Force F (les 4 cadrans) et poids P", x, y, w)
+    y = draw_formula(c, r"\vec{F} = \|\vec{F}\|\cos\theta\,\vec{i} + \|\vec{F}\|\sin\theta\,\vec{j}", x, y, w)
+    y = draw_note(c, "Composantes (F_x ; F_y) en N ; les signes entre parenthèses selon le cadran :", x, y, w)
+    y = draw_formula(c, r"\text{Cadran 1 : }(+F\cos\theta\,;\,+F\sin\theta\,;\,0)\quad \text{Cadran 2 : }(-F\cos\theta\,;\,+F\sin\theta\,;\,0)", x, y, w)
+    y = draw_formula(c, r"\text{Cadran 3 : }(-F\cos\theta\,;\,-F\sin\theta\,;\,0)\quad \text{Cadran 4 : }(+F\cos\theta\,;\,-F\sin\theta\,;\,0)", x, y, w)
+    y = draw_formula(c, r"x_G = \frac{m_1 x_A + m_2 x_B}{m_1 + m_2}", x, y, w)
+    y = draw_formula(c, r"P = m_{\mathrm{total}}\times g \quad (g = 9{,}81\ \mathrm{ou}\ 10\ \mathrm{N/kg})", x, y, w)
+    y = draw_formula(c, r"\vec{P} = (0\,;\,-P\,;\,0)", x, y, w)
+    y = draw_note(c, "Poids vertical vers le bas : signe − en y ; si P est horizontal sur un schéma tourné : (−P ; 0 ; 0). "
+                     "Masses en kg (si en g : ÷ 1000). Si F < P : la masse descend ; F > P : elle monte ; F = P : immobile.", x, y, w)
+
+    # ---------- COLONNE DROITE ----------
+    x, w = COL_D, COL_W
+    y = Y_TOP
+    y = draw_section(c, "4. Moments d'une force (2D et 3D)", x, y, w)
+    y = draw_formula(c, r"\|\vec{M}_A(\vec{F})\| = F \times d", x, y, w)
+    y = draw_note(c, "F en N, d en m (cm ÷ 100), M en N·m ; moment nul au point d'application de la force. "
+                     "Si le bras de levier n'est pas donné : HI = HB × sin θ.", x, y, w)
+    y = draw_formula(c, r"\vec{M}_I(\vec{F}) = \overrightarrow{BI}\wedge\vec{F}", x, y, w)
+    y = draw_formula(c, r"\vec{M}_I = (y_I z_F - z_I y_F \,;\, z_I x_F - x_I z_F \,;\, x_I y_F - y_I x_F)", x, y, w)
+    y = draw_formula(c, r"M_{2D} = y \times x' - x \times y'", x, y, w)
+    y = draw_note(c, "AB en m, F en N ; en 2D le signe dépend de l'ordre du produit vectoriel (k sortant du plan).", x, y, w)
+
+    y = draw_section(c, "5. Torseurs et PFS (résolution au point A)", x, y, w)
+    y = draw_note(c, "Barre horizontale : AB→ = (AB ; 0 ; 0). Barre inclinée θ : xB = AB·cos θ, yB = AB·sin θ. "
+                     "Tension : T→ = ‖T‖ × AB→/‖AB→‖, ou T→ = T(cos θ ; sin θ ; 0).", x, y, w)
+    y = draw_formula(c, r"\vec{M}_A(\vec{P}) = \overrightarrow{AB}\wedge\vec{P}\quad \vec{M}_A(\vec{F}) = \overrightarrow{AB}\wedge\vec{F}\quad \vec{M}_A(\vec{T}) = \overrightarrow{AB}\wedge\vec{T}", x, y, w)
+    y = draw_note(c, "Tous les moments sont calculés au même point A. Somme des torseurs au point A, entre parenthèses :", x, y, w)
+    y = draw_formula(c, r"(F_x\,;\,F_y\,;\,0\,;\,M_A(\vec{F}))_A + (0\,;\,-P\,;\,0\,;\,M_A(\vec{P}))_A", x, y, w)
+    y = draw_formula(c, r"+ (T_x\,;\,T_y\,;\,0\,;\,M_A(\vec{T}))_A + (X_A\,;\,Y_A\,;\,0\,;\,0)_A = (0\,;\,0\,;\,0\,;\,0)", x, y, w)
+    y = draw_formula(c, r"F_x + T_x + X_A = 0 \qquad F_y - P + T_y + Y_A = 0", x, y, w)
+    y = draw_formula(c, r"M_A(\vec{F}) + M_A(\vec{P}) + M_A(\vec{T}) = 0", x, y, w)
+    y = draw_note(c, "La 3e équation (moments) donne T ; on remplace ensuite T dans les équations 1 et 2 pour trouver X_A et Y_A.", x, y, w)
+    y = draw_formula(c, r"\|\vec{R}_A\| = \sqrt{X_A^2 + Y_A^2} \qquad \theta = \arctan\!\left(\frac{Y_A}{X_A}\right)", x, y, w)
+
+    y = draw_section(c, "6. Exemple résolu", x, y, w)
+    y = draw_note(c, "Données : barre AB horizontale de 4 m, câble incliné à α = 30°, masse m = 1 000 kg suspendue en B, g = 10 N/kg.", x, y, w)
+    y = draw_formula(c, r"P = 1\,000 \times 10 = 10\,000\ \mathrm{N} \qquad \vec{P} = (0\,;\,-10\,000\,;\,0)", x, y, w)
+    y = draw_formula(c, r"\vec{T} = T(-0{,}8660\,;\,+0{,}5\,;\,0)", x, y, w)
+    y = draw_formula(c, r"\vec{M}_A(\vec{T}) = (0\,;\,0\,;\,2T) \qquad \vec{M}_A(\vec{P}) = (0\,;\,0\,;\,-40\,000)", x, y, w)
+    y = draw_formula(c, r"2T - 40\,000 = 0 \Rightarrow T = 20\,000\ \mathrm{N}", x, y, w)
+    y = draw_formula(c, r"X_A = 0{,}8660 \times 20\,000 = 17\,320\ \mathrm{N} \qquad Y_A = 0\ \mathrm{N}", x, y, w)
+    y = draw_note(c, "Vérification : 0,5 × 20 000 − 10 000 = 0, donc la réaction verticale Y_A vaut bien 0 N. "
+                     "La réaction en A est horizontale : ‖R_A‖ = 17 320 N, θ = 0°.", x, y, w)
+
+    if y < Y_BAS:
+        print(f"  ! ATTENTION : la colonne droite déborde (y final = {y:.0f}, limite {Y_BAS})")
+    c.showPage()
+    c.save()
+    return path
+
+
+chapitre_F_path = build_chapitre_F()
+
+# ================================================================== 2. sommaire (page 3), design de l'original
+SUMMARY_ROWS = [
+    ("F", "Mémo méthode : toutes les formules du cours",
+     "Chapitre autonome sur une page, placé au début : vecteurs, produit vectoriel, angles, quatre cadrans avec les parenthèses des F et du P, poids, moments 2D et 3D, torseurs entre parenthèses, PFS et exemple résolu", "2"),
+    ("→", "Introduction", "Objectifs, organisation en deux parties et conventions de lecture", "4"),
+    ("1", "Repères, bases et projections", "Repère orthonormé et base mobile, Chasles, norme, cosinus directeurs, projections, colinéarité et orthogonalité", "5"),
+    ("2", "Calcul vectoriel complet", "Addition et scalaire, produits scalaire, vectoriel, mixte et double produit vectoriel, dérivation et formule de Bour", "8"),
+    ("3", "Moments et liens vectoriels", "Moment en un point et sur un axe, composantes, bras de levier, Varignon, cas parallèle et orthogonal", "12"),
+    ("4", "Torseurs : définitions et propriétés", "Définition, transport, champ des moments, invariants, axe central, somme et égalité", "14"),
+    ("5", "Torseurs usuels et torseurs des liaisons", "Glisseur, couple, torseurs dynamique, cinématique et statique, tableau complet des liaisons", "16"),
+    ("A", "Bases, repères et calcul de F", "Repère orthonormé, projections, force horizontale, verticale et inclinée, vocabulaire de la force", "18"),
+    ("B", "Moments des actions", "Moment en un point et sur un axe, bras de levier, poids, tirures, Varignon, cas parallèle et orthogonal", "21"),
+    ("C", "Algèbre vectorielle et torseurs", "Produits scalaire, vectoriel, mixte, définition, transport, torseurs usuels, liaisons et invariants", "23"),
+    ("D", "PFD — du dynamique au statique", "Résultante dynamique, torseur dynamique, théorèmes du moment, passage à l'équilibre", "26"),
+    ("E", "PFS appliqué", "Condition nécessaire et suffisante d'équilibre, équations scalaires, méthode en six étapes", "28"),
+]
+SUMMARY_NOTES = [
+    "Le thème F, chapitre autonome et bien séparé, est placé au début du document (page 2) et condense toutes les formules du cours sur une page.",
+    "La première partie (titres 1 à 5) et la deuxième partie (thèmes A à E) se suivent dans une pagination continue. Chaque encadré est titré :",
+    "la ou les formules sur leur ligne, les unités du Système international, puis l'utilité concrète.",
+]
+
+
+def build_sommaire():
+    path = os.path.join(TMP, "sommaire.pdf")
+    c = pdfcanvas.Canvas(path, pagesize=A4)
+    draw_entete_pied(c, 3)
     c.setFont("Inter-Bold", 24)
     c.setFillColor(INK)
     c.drawString(ML, PAGE_H - 70, "Sommaire")
-    # entrées : positions mesurées sur l'original (première entrée à 102,2 pt du haut, pas de 37 pt)
     y0 = 102.2
     for i, (num, title, desc, page) in enumerate(SUMMARY_ROWS):
-        y = y0 + 37 * i                      # baseline du titre, depuis le haut
+        y = y0 + 37 * i
         accent = colors.HexColor(ACCENT[num])
         c.setFont("Inter-Bold", 11)
         c.setFillColor(accent)
@@ -504,7 +326,6 @@ def build_sommaire():
         c.setFont("Inter-SemiBold", 9.5)
         c.setFillColor(accent)
         c.drawRightString(PAGE_W - MR, PAGE_H - y, page)
-    # notes de bas de sommaire
     c.setFont("Inter", 9.1)
     c.setFillColor(GRAY)
     ynote = y0 + 37 * len(SUMMARY_ROWS) + 24
@@ -519,7 +340,7 @@ def build_sommaire():
 sommaire_path = build_sommaire()
 
 # ================================================================== 3. assemblage
-DECALAGE = 6  # le chapitre F (6 pages) est inséré après la garde : les pages source glissent de +6
+DECALAGE = 1  # le chapitre F (1 page) est inséré après la garde : les pages source glissent de +1
 
 
 def renumerotee(writer, page_index, nouveau_numero):
@@ -539,28 +360,23 @@ def renumerotee(writer, page_index, nouveau_numero):
 
 
 orig = PdfReader(ORIGINAL)
-garde = orig.pages[0]          # page 1 : page de garde d'origine, inchangée
-intro = orig.pages[2]          # page 3 du source : introduction, reprise telle quelle (renumérotée 9)
-
 writer = PdfWriter()
-writer.add_page(garde)                                   # page 1 : garde d'origine
-themeF_pdf = PdfReader(os.path.join(TMP, "themeF.pdf"))
-for p in themeF_pdf.pages:                               # pages 2-7 : chapitre F
-    writer.add_page(p)
-writer.add_page(PdfReader(sommaire_path).pages[0])       # page 8 : sommaire à jour
-writer.add_page(intro)                                   # page 9 : introduction d'origine
+writer.add_page(orig.pages[0])                           # page 1 : garde d'origine, inchangée
+writer.add_page(PdfReader(chapitre_F_path).pages[0])     # page 2 : chapitre F sur une page
+writer.add_page(PdfReader(sommaire_path).pages[0])       # page 3 : sommaire à jour
+writer.add_page(orig.pages[2])                           # page 4 : introduction d'origine
 renumerotee(writer, len(writer.pages) - 1, 3 + DECALAGE)
-for i in range(3, len(orig.pages)):                      # pages 10-33 : source pages 4-27
+for i in range(3, len(orig.pages)):                      # pages 5-28 : source pages 4-27
     writer.add_page(orig.pages[i])
     renumerotee(writer, len(writer.pages) - 1, i + 1 + DECALAGE)
 
 writer.add_metadata({
-    "/Title": "Recueil technique — formulaire d'ingénierie (mémo méthode F au début)",
+    "/Title": "Recueil technique — formulaire d'ingénierie (mémo méthode F sur une page, au début)",
     "/Subject": "Calcul vectoriel, repères, torseurs et mécanique du solide",
 })
 with open(OUT, "wb") as fh:
     writer.write(fh)
 
-print("Chapitre F pages 2-7, sommaire page 8, introduction page 9, pages source renumérotées +", DECALAGE)
+print("Chapitre F page 2 (une page), sommaire page 3, introduction page 4, pages source renumérotées +", DECALAGE)
 print("Total pages :", len(writer.pages))
 print("Sortie :", OUT)
