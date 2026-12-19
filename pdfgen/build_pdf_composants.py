@@ -60,11 +60,10 @@ def st(name, **kw):
     return ParagraphStyle(name, **base)
 
 S = {
-    "bandNum": st("bandNum", fontName="Inter-Bold", fontSize=30, leading=33,
-                  textColor=colors.HexColor("#A5C4C2"), spaceAfter=0),
-    "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=18, leading=22,
+    "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=18, leading=24,
                     textColor=WHITE, spaceAfter=0),
-    "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"), spaceAfter=0),
+    "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"),
+                  leftIndent=30.6, spaceAfter=0),
     "secTitle": st("secTitle", fontName="Inter-Bold", fontSize=12, leading=15,
                    textColor=BLUE, spaceBefore=10, spaceAfter=6),
     "cardTitle": st("cardTitle", fontName="Inter-Bold", fontSize=9.5, leading=12,
@@ -93,19 +92,22 @@ def formula_image(tex, fs=12, color=FORMULA_HEX):
 
 # ------------------------------------------------------------------ helpers
 def chapter_band(num, title, subtitle=None):
-    left = Paragraph(num, S["bandNum"])
-    right = [Paragraph(title, S["bandTitle"])]
+    heading = Paragraph(
+        f'<font name="Inter-Bold" size="20" color="#A5C4C2">{num}</font>'
+        f'<font name="Inter-Bold" size="18" color="#FFFFFF">&nbsp;&nbsp;{title}</font>',
+        S["bandTitle"],
+    )
+    content = [heading]
     if subtitle:
-        right.append(Paragraph(subtitle, S["bandSub"]))
-    t = Table([[left, right]], colWidths=[52, CW - 52])
+        content.append(Paragraph(subtitle, S["bandSub"]))
+    t = Table([[content]], colWidths=[CW])
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), TEAL_DARK),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (0, 0), 16),
-        ("LEFTPADDING", (1, 0), (1, 0), 12),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 14),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 14),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 16),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 16),
+        ("TOPPADDING", (0, 0), (-1, -1), 12),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 12),
     ]))
     return KeepTogether([t, Spacer(1, 12)])
 
