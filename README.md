@@ -57,7 +57,11 @@ Sortie personnalisable avec `RECUEIL_OUT=/chemin/Recueil_technique.pdf`.
 Le recueil couvre les **22 chapitres** : circuits, composants, associations, mécanique, thermique,
 géométrie, signaux, outils, innovation, conversions, mesures/incertitudes, carte heuristique, Agile,
 6-3-5, storyboard, conception universelle, ergonomie IHM, SysML, cinématique, binaire, fonctions
-linéaires et lois de Newton. La structure est **pilotée par les données** : les chapitres 01 à 21 sont
-définis dans `pdfgen/recueil_data_a.py` à `recueil_data_d.py` (blocs `fbox`, `ctable`, `note`, `table`,
-`fig`, `ol`, `ul`) et rendus par `build_pdf_recueil.py` ; le chapitre 22 est construit en dur dans le
-script comme exemple complet.
+linéaires et lois de Newton. La structure est **pilotée par les données** : les chapitres 01 à 22 sont
+définis dans `pdfgen/recueil_data_a.py` à `recueil_data_e.py` (blocs `fbox`, `note`, `table`, `fig`,
+`ol`, `ul`, `h3`) et rendus par `build_pdf_recueil.py`.
+
+Le générateur reprend la **charte graphique du document source** : police Inter (fournies dans
+`pdfgen/fonts/`), palette vert `#1F6B67` / foncé `#12383D` / or `#D9A33A`, bandeau de chapitre avec
+numéro géant, page de titre sombre à liserés, et **une carte blanche par formule** (titre, formule,
+unités, description).
