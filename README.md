@@ -15,6 +15,10 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
+- **`Chapitre_19_Le_mouvement_et_la_cinematique.odt`** — source éditable du chapitre 19, avec texte,
+  tableaux et six schémas intégrés.
+- **`Chapitre_19_Le_mouvement_et_la_cinematique.pdf`** — chapitre 19 de 6 pages (pages 35 à 40) :
+  repérage cartésien, MRU, MRUV, MRUA, grandeurs globales, freinage et lien avec la rotation.
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
@@ -42,3 +46,13 @@ python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.p
 ```
 
 Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
+
+Pour le chapitre 19 :
+
+La source éditable est `Chapitre_19_Le_mouvement_et_la_cinematique.odt` (LibreOffice Writer).
+
+```bash
+python3 pdfgen/build_pdf_19.py  # écrit Chapitre_19_Le_mouvement_et_la_cinematique.pdf à la racine
+```
+
+Sortie personnalisable avec `PDF_19_OUT=/chemin/Chapitre_19_Le_mouvement_et_la_cinematique.pdf`.
