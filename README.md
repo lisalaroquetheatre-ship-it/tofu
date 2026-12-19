@@ -29,6 +29,15 @@ python3 pdfgen/figs.py       # génère les schémas et graphiques dans pdfgen/a
 python3 pdfgen/build_pdf.py  # écrit pdfgen/Cinematique_du_point.pdf
 ```
 
+Pour régénérer le recueil technique de 19 chapitres (reportlab + mathtext + schémas SVG) :
+
+```bash
+pip install -r pdfgen/requirements.txt
+python3 pdfgen/build_recueil.py  # écrit Recueil_technique_Formulaire_ingenierie.pdf à la racine
+```
+
+Sortie personnalisable avec `RECUEIL_OUT=/chemin/Recueil.pdf`.
+
 Pour choisir un autre emplacement de sortie :
 
 ```bash

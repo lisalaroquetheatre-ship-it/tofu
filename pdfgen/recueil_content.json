@@ -1,0 +1,4628 @@
+{
+ "parts": [
+  {
+   "num": "I",
+   "title": "ÉLECTRICITÉ, COMPOSANTS ET CIRCUITS"
+  },
+  {
+   "num": "II",
+   "title": "MÉCANIQUE, DYNAMIQUE ET CINÉMATIQUE"
+  },
+  {
+   "num": "III",
+   "title": "THERMIQUE, HYDRAULIQUE ET RENDEMENTS"
+  },
+  {
+   "num": "IV",
+   "title": "SIGNAUX, FONCTIONS, OUTILS ET CONVERSIONS"
+  }
+ ],
+ "sommaire": [
+  {
+   "num": "01",
+   "title": "Circuits électriques généraux",
+   "content": "Charge, courant, Ohm, puissances, énergies, générateurs réels, Kirchhoff, Thévenin, Norton, Millman, alternatif sinusoïdal"
+  },
+  {
+   "num": "02",
+   "title": "Les résistances",
+   "content": "R = ρL/S et formes isolées, conductance, dépendance thermique, chutes de tension, pertes Joule, résistivités"
+  },
+  {
+   "num": "03",
+   "title": "Les condensateurs",
+   "content": "Q = CU, capacité plane, relation i–u, énergie stockée, réactance et impédance, régimes BF/HF"
+  },
+  {
+   "num": "04",
+   "title": "Les bobines / inductances",
+   "content": "Flux et inductance, u = L di/dt, énergie magnétique, réactance inductive, comportement BF/HF"
+  },
+  {
+   "num": "05",
+   "title": "Les diodes",
+   "content": "Modèles idéal, seuil et exponentiel, puissance dissipée, diode Zener, redressement"
+  },
+  {
+   "num": "06",
+   "title": "Les transistors",
+   "content": "Bipolaire NPN/PNP, saturation, MOSFET, résistances à l'état passant, puissances dissipées"
+  },
+  {
+   "num": "07",
+   "title": "Circuits mélangés et associations",
+   "content": "Associations R, C, L, diviseurs, transitoires RC et RL, résonance LC et RLC, méthode de réduction"
+  },
+  {
+   "num": "08",
+   "title": "Mécanique",
+   "content": "Forces, travail, énergies, moments, rotation, passerelle électromécanique, calcul vectoriel et torseurs"
+  },
+  {
+   "num": "09",
+   "title": "Lois de Newton",
+   "content": "Principe d'inertie, PFD, actions réciproques, lien forces–accélération–équations horaires"
+  },
+  {
+   "num": "10",
+   "title": "Géométrie, mouvements et cinématique du point",
+   "content": "Distance, trigonométrie, repères cartésien/polaire/Frenet, MRU, MRUV, freinage, circulaire"
+  },
+  {
+   "num": "11",
+   "title": "Thermique",
+   "content": "Chaleur sensible et latente, capacité thermique, puissance thermique, conduction, rendement"
+  },
+  {
+   "num": "12",
+   "title": "Hydraulique",
+   "content": "Pression, hydrostatique, débits volumique et massique, puissance hydraulique et absorbée"
+  },
+  {
+   "num": "13",
+   "title": "Rendements et bilans en cascade",
+   "content": "Rendement unitaire, pertes, rendement global en cascade, puissance utile globale"
+  },
+  {
+   "num": "14",
+   "title": "Signaux, échantillonnage et fonctions binaires",
+   "content": "Échantillonnage, codage binaire, SNR, algèbre booléenne, De Morgan, niveaux électriques d'interface"
+  },
+  {
+   "num": "15",
+   "title": "Fonctions linéaires et affines",
+   "content": "f(x) = ax, y = ax + b, seuil, image, antécédent, coefficient directeur, exemples corrigés"
+  },
+  {
+   "num": "16",
+   "title": "Outils : organigramme, SysML, algorithme et Python",
+   "content": "Formes et règles, diagrammes SysML, correspondance pseudo-code / Python"
+  },
+  {
+   "num": "17",
+   "title": "Innovation et analyse fonctionnelle",
+   "content": "Définitions normalisées, distinctions, lecture d'un besoin, fonctions de service"
+  },
+  {
+   "num": "18",
+   "title": "Mesures, incertitudes et démarche expérimentale",
+   "content": "Moyenne, écart-type, incertitudes type A/B, composée, élargie, score z, arrondis"
+  },
+  {
+   "num": "19",
+   "title": "Conversions exhaustives",
+   "content": "Préfixes SI, longueurs, surfaces, volumes, angles, masses, temps, énergies, puissances, pressions, débits, températures"
+  }
+ ],
+ "chapters": [
+  {
+   "num": "01",
+   "title": "Circuits électriques généraux",
+   "subtitle": "Bases, électrons, puissances et énergies — de la charge élémentaire au régime sinusoïdal",
+   "blocks": [
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "01A",
+     "title": "Structure de l'atome, charge et courant"
+    },
+    {
+     "t": "formula",
+     "title": "Charge élémentaire et quantification de la charge",
+     "items": [
+      {
+       "math": "Q = N \\cdot e"
+      },
+      {
+       "math": "N = \\frac{Q}{e}"
+      },
+      {
+       "math": "e = \\mathrm{1,602} \\cdot 10^{-19} \\mathrm{C}"
+      }
+     ],
+     "units": "Q : C (coulomb) ; N : sans unité (nombre entier de porteurs) ; e : C",
+     "usage": "La charge totale est un multiple entier de la charge élémentaire. N compte les électrons (ou les porteurs) transportés."
+    },
+    {
+     "t": "formula",
+     "title": "Relation charge — courant — temps (régime constant)",
+     "items": [
+      {
+       "math": "Q = I \\cdot t"
+      },
+      {
+       "math": "I = \\frac{Q}{t}"
+      },
+      {
+       "math": "t = \\frac{Q}{I}"
+      }
+     ],
+     "units": "Q : C ; I : A (ampère) ; t : s (seconde)",
+     "usage": "Valable à intensité constante uniquement : l'intensité est la charge traversant une section par seconde. 1 A = 1 C/s."
+    },
+    {
+     "t": "formula",
+     "title": "Courant instantané et charge cumulée (écritures différentielles)",
+     "items": [
+      {
+       "math": "i = \\frac{d q}{d t}"
+      },
+      {
+       "math": "q(t) = \\int_{t_{0}}^{t} i (\\tau) d \\tau"
+      }
+     ],
+     "units": "i : A ; q : C ; t : s",
+     "usage": "Généralise la relation Q = I·t aux régimes variables : le courant est la dérivée de la charge, la charge est la primitive de l'intensité."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Le sens conventionnel du courant (du + vers le − à l'extérieur d'un générateur) est opposé au sens de déplacement des électrons, qui se déplacent du − vers le +. Ne jamais confondre les deux conventions dans un bilan de nœuds."
+    },
+    {
+     "t": "section",
+     "code": "01B",
+     "title": "Loi d'Ohm, conductance et puissances"
+    },
+    {
+     "t": "formula",
+     "title": "Loi d'Ohm locale et formes isolées",
+     "items": [
+      {
+       "math": "U = R \\cdot I"
+      },
+      {
+       "math": "I = \\frac{U}{R}"
+      },
+      {
+       "math": "R = \\frac{U}{I}"
+      }
+     ],
+     "units": "U : V (volt) ; I : A ; R : Ω (ohm)",
+     "usage": "Relie la tension aux bornes d'un conducteur ohmique, l'intensité qui le traverse et sa résistance. Les trois écritures sont équivalentes."
+    },
+    {
+     "t": "formula",
+     "title": "Conductance",
+     "items": [
+      {
+       "math": "G = \\frac{1}{R}"
+      },
+      {
+       "math": "R = \\frac{1}{G}"
+      },
+      {
+       "math": "I = G \\cdot U"
+      },
+      {
+       "math": "U = \\frac{I}{G}"
+      }
+     ],
+     "units": "G : S (siemens) ; R : Ω",
+     "usage": "Inverse de la résistance ; elle mesure la facilité du passage du courant. Utile pour additionner les conductances en parallèle."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance électrique générale et formes isolées",
+     "items": [
+      {
+       "math": "P = U \\cdot I"
+      },
+      {
+       "math": "U = \\frac{P}{I}"
+      },
+      {
+       "math": "I = \\frac{P}{U}"
+      }
+     ],
+     "units": "P : W (watt) ; U : V ; I : A",
+     "usage": "Puissance absorbée ou fournie par un dipôle. La puissance est positive si le dipôle absorbe, négative s'il fournit."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance instantanée et énergie instantanée",
+     "items": [
+      {
+       "math": "p = u \\cdot i"
+      },
+      {
+       "math": "w (t) = \\int_{t_{0}}^{t} p (\\tau) d \\tau"
+      }
+     ],
+     "units": "p : W ; u : V ; i : A ; w : J (joule)",
+     "usage": "Valable aussi lorsque tension et courant varient : la puissance instantanée est le produit des valeurs instantanées."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance ohmique (effet Joule) — écritures équivalentes",
+     "items": [
+      {
+       "math": "P_{J} = R \\cdot I^{2}"
+      },
+      {
+       "math": "P_{J} = \\frac{U^{2}}{R}"
+      },
+      {
+       "math": "P_{J} = U \\cdot I"
+      }
+     ],
+     "units": "P<sub>J</sub> : W ; R : Ω ; I : A ; U : V",
+     "usage": "Les deux premières formes supposent un conducteur ohmique : elles calculent les pertes à partir du seul courant ou de la seule tension."
+    },
+    {
+     "t": "section",
+     "code": "01C",
+     "title": "Énergies, puissances nommées et rendement"
+    },
+    {
+     "t": "formula",
+     "title": "Énergie électrique générale",
+     "items": [
+      {
+       "math": "W = P \\cdot t"
+      },
+      {
+       "math": "E = P \\cdot t"
+      },
+      {
+       "math": "t = \\frac{W}{P}"
+      },
+      {
+       "math": "P = \\frac{W}{t}"
+      }
+     ],
+     "units": "W, E : J ; P : W ; t : s",
+     "usage": "Énergie transférée pendant une durée. Pour les factures : 1 kWh = 3,6 × 10⁶ J."
+    },
+    {
+     "t": "formula",
+     "title": "Conversion joule ↔ kilowattheure",
+     "items": [
+      {
+       "math": "1 \\mathrm{kWh} = \\mathrm{3,6} \\cdot 10^{6} \\mathrm{J}"
+      },
+      {
+       "math": "1 \\mathrm{J} = \\frac{1}{\\mathrm{3,6} \\cdot 10^{6}} \\mathrm{kWh}"
+      },
+      {
+       "math": "W (\\mathrm{kWh}) = P (\\mathrm{kW}) \\cdot t (\\mathrm{h})"
+      }
+     ],
+     "units": "W : kWh ou J ; P : kW ou W ; t : h ou s",
+     "usage": "Passe des pertes Joule calculées en joules à la facture en kilowattheures et inversement."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance et énergie Joule (pertes thermique du conducteur)",
+     "items": [
+      {
+       "math": "P_{J} = R \\cdot I^{2}"
+      },
+      {
+       "math": "Q_{J} = R \\cdot I^{2} \\cdot t"
+      },
+      {
+       "math": "Q_{J} = P_{J} \\cdot t"
+      }
+     ],
+     "units": "P<sub>J</sub> : W ; Q<sub>J</sub> : J ; R : Ω ; I : A ; t : s",
+     "usage": "Énergie dissipée par effet Joule dans une résistance pendant la durée t. C'est la chaleur produite, pas le travail utile."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance chimique ou thermique et énergie associée",
+     "items": [
+      {
+       "math": "P_{\\mathrm{ch}}"
+      },
+      {
+       "math": "Q = P_{\\mathrm{ch}} \\cdot t"
+      },
+      {
+       "math": "E_{\\mathrm{ch}} = P_{\\mathrm{ch}} \\cdot t"
+      }
+     ],
+     "units": "P<sub>ch</sub> : W ; Q, E<sub>ch</sub> : J ; t : s",
+     "usage": "Puissance convertie depuis une source chimique (batterie, pile) ou thermique (chauffe-eau, résistance chauffante)."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance utile, puissance absorbée et pertes",
+     "items": [
+      {
+       "math": "P_{u} = \\eta \\cdot P_{\\mathrm{abs}}"
+      },
+      {
+       "math": "P_{\\mathrm{abs}} = P_{u} + P_{\\mathrm{pertes}}"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = P_{\\mathrm{abs}} - P_{u}"
+      }
+     ],
+     "units": "P<sub>u</sub>, P<sub>abs</sub>, P<sub>pertes</sub> : W ; η : sans unité",
+     "usage": "Un récepteur ne convertit jamais toute la puissance absorbée en puissance utile : le solde est dissipé en pertes (chaleur, frottements, rayonnement)."
+    },
+    {
+     "t": "formula",
+     "title": "Rendement",
+     "items": [
+      {
+       "math": "\\eta = \\frac{P_{u}}{P_{\\mathrm{abs}}}"
+      },
+      {
+       "math": "\\eta = \\frac{P_{u}}{P_{u} + P_{\\mathrm{pertes}}}"
+      },
+      {
+       "math": "P_{\\mathrm{abs}} = \\frac{P_{u}}{\\eta}"
+      }
+     ],
+     "units": "η : sans unité (en % : η % = 100·η) ; puissances en W",
+     "usage": "Compare la puissance utile à la puissance absorbée. η est toujours inférieur à 1 pour un système passif réel."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "Ne pas mélanger les unités dans une même relation : P en watts avec t en heures donne des Wh, pas des joules. Convertir systématiquement en unités SI (W, s, J) avant de calculer, puis convertir le résultat si nécessaire."
+    },
+    {
+     "t": "section",
+     "code": "01D",
+     "title": "Tension entre deux points, dipôles réels et réseaux"
+    },
+    {
+     "t": "formula",
+     "title": "Tension entre deux points A et B",
+     "items": [
+      {
+       "math": "U_{\\mathrm{AB}} = V_{A} - V_{B}"
+      },
+      {
+       "math": "U_{\\mathrm{BA}} = -U_{\\mathrm{AB}}"
+      },
+      {
+       "math": "V_{A} = V_{B} + U_{\\mathrm{AB}}"
+      }
+     ],
+     "units": "U<sub>AB</sub> : V ; V<sub>A</sub>, V<sub>B</sub> : V (potentiels)",
+     "usage": "La tension est la différence de potentiel entre deux points A et B. U<sub>BA</sub> est son opposée."
+    },
+    {
+     "t": "formula",
+     "title": "Générateur réel (force électromotrice E et résistance interne r)",
+     "items": [
+      {
+       "math": "U = E - r \\cdot I"
+      },
+      {
+       "math": "E = U + r \\cdot I"
+      },
+      {
+       "math": "I = \\frac{E - U}{r}"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = r \\cdot I^{2}"
+      }
+     ],
+     "units": "U, E : V ; r : Ω ; I : A ; puissances en W",
+     "usage": "Modèle d'une source réelle : la tension aux bornes diminue quand le courant débité augmente, à cause de la chute de tension interne r·I."
+    },
+    {
+     "t": "formula",
+     "title": "Récepteur réel (force contre-électromotrice E' et résistance r)",
+     "items": [
+      {
+       "math": "U = E' + r \\cdot I"
+      },
+      {
+       "math": "I = \\frac{U - E'}{r}"
+      },
+      {
+       "math": "P_{u} = E' \\cdot I"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = r \\cdot I^{2}"
+      }
+     ],
+     "units": "U, E' : V ; r : Ω ; I : A",
+     "usage": "Modèle d'un récepteur réel (moteur, batterie en charge) : une partie de la tension équilibre la force contre-électromotrice E', le reste est dissipé en Joule dans r."
+    },
+    {
+     "t": "figure",
+     "file": "gen_reel.svg",
+     "caption": "Schéma 01.1 — Générateur réel (E, r en série) alimentant un récepteur ohmique R. La tension U aux bornes du récepteur est inférieure à E de la chute interne r·I."
+    },
+    {
+     "t": "formula",
+     "title": "Loi des nœuds (première loi de Kirchhoff)",
+     "items": [
+      {
+       "math": "\\sum_{k} I_{k} = 0"
+      },
+      {
+       "math": "I_{\\mathrm{entrant}} = I_{\\mathrm{sortant}}"
+      }
+     ],
+     "units": "I<sub>k</sub> : A",
+     "usage": "En tout nœud, la somme algébrique des intensités est nulle : la charge ne s'accumule pas dans un nœud (conservation de la charge)."
+    },
+    {
+     "t": "formula",
+     "title": "Loi des mailles (deuxième loi de Kirchhoff)",
+     "items": [
+      {
+       "math": "\\sum_{k} U_{k} = 0"
+      },
+      {
+       "math": "\\sum E = \\sum (R \\cdot I)"
+      }
+     ],
+     "units": "U<sub>k</sub>, E : V ; R : Ω ; I : A",
+     "usage": "En toute maille fermée, la somme algébrique des tensions est nulle : le potentiel retrouve sa valeur de départ. Choisir un sens de parcours et affecter chaque tension de son signe."
+    },
+    {
+     "t": "formula",
+     "title": "Théorème de Thévenin (générateur équivalent de tension)",
+     "items": [
+      {
+       "math": "U_{\\mathrm{th}} = U_{\\mathrm{ab}} \\mathrm{à vide}"
+      },
+      {
+       "math": "R_{\\mathrm{th}} = R_{\\mathrm{eq}} \\mathrm{sources éteintes}"
+      },
+      {
+       "math": "U_{\\mathrm{ab}} = U_{\\mathrm{th}} - R_{\\mathrm{th}} \\cdot I"
+      }
+     ],
+     "units": "U<sub>th</sub> : V ; R<sub>th</sub> : Ω ; U<sub>ab</sub> : V ; I : A",
+     "usage": "Tout réseau linéaire de générateurs et résistances se comporte, vus de deux bornes, comme un générateur réel de f.é.m. U<sub>th</sub> et de résistance interne R<sub>th</sub>."
+    },
+    {
+     "t": "formula",
+     "title": "Théorème de Norton (générateur équivalent de courant)",
+     "items": [
+      {
+       "math": "I_{N} = I_{\\mathrm{cc}}"
+      },
+      {
+       "math": "R_{N} = R_{\\mathrm{th}}"
+      },
+      {
+       "math": "U_{\\mathrm{th}} = R_{\\mathrm{th}} \\cdot I_{N}"
+      },
+      {
+       "math": "I = I_{N} - \\frac{U_{\\mathrm{ab}}}{R_{N}}"
+      }
+     ],
+     "units": "I<sub>N</sub> : A (courant de court-circuit) ; R<sub>N</sub> : Ω ; U<sub>th</sub> : V",
+     "usage": "Équivalent de Thévenin sous forme de source de courant : utile quand le réseau est vu à travers plusieurs branches en parallèle. Les deux équivalents sont interchangeables."
+    },
+    {
+     "t": "formula",
+     "title": "Théorème de Millman (tension d'un nœud alimenté par n branches)",
+     "items": [
+      {
+       "math": "U = \\frac{\\sum_{k} \\frac{E_{k}}{r_{k}}}{\\sum_{k} \\frac{1}{r_{k}}}"
+      },
+      {
+       "math": "U = \\frac{\\sum_{k} G_{k} \\cdot E_{k}}{\\sum_{k} G_{k}}"
+      }
+     ],
+     "units": "U, E<sub>k</sub> : V ; r<sub>k</sub> : Ω ; G<sub>k</sub> : S",
+     "usage": "Calcule directement la tension commune à plusieurs branches de générateurs réels en parallèle, sans écrire de lois de mailles."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Pour R<sub>th</sub>, sources éteintes : une source de tension idéale est remplacée par un fil (court-circuit), une source de courant idéale par un interrupteur ouvert. Ne pas laisser E ou I dans le calcul de R<sub>th</sub>."
+    },
+    {
+     "t": "section",
+     "code": "01E",
+     "title": "Régime sinusoïdal et alternatif"
+    },
+    {
+     "t": "formula",
+     "title": "Période, fréquence et pulsation",
+     "items": [
+      {
+       "math": "T = \\frac{1}{f}"
+      },
+      {
+       "math": "f = \\frac{1}{T}"
+      },
+      {
+       "math": "\\omega = 2 \\pi f = \\frac{2 \\pi}{T}"
+      }
+     ],
+     "units": "T : s ; f : Hz (hertz) ; ω : rad/s",
+     "usage": "Caractérisent un signal périodique ; la pulsation est la vitesse angulaire équivalente, utilisée dans le calcul des impédances."
+    },
+    {
+     "t": "figure",
+     "file": "sinusoide.svg",
+     "caption": "Schéma 01.2 — Tension sinusoïdale u(t) : crêtes ±U<sub>max</sub>, valeurs efficaces ±U<sub>eff</sub> = ±U<sub>max</sub>/√2, période T."
+    },
+    {
+     "t": "formula",
+     "title": "Expression instantanée d'une grandeur sinusoïdale",
+     "items": [
+      {
+       "math": "u (t) = U_{\\mathrm{max}} \\cdot \\sin (\\omega t + \\phi)"
+      },
+      {
+       "math": "i (t) = I_{\\mathrm{max}} \\cdot \\sin (\\omega t + \\phi_{i})"
+      }
+     ],
+     "units": "u, i : V, A ; U<sub>max</sub>, I<sub>max</sub> : V, A (valeurs maximales) ; t : s ; ω : rad/s ; φ : rad",
+     "usage": "Décrit une grandeur alternative de pulsation ω et de déphasage φ à l'origine des temps. φ est le déphasage initial."
+    },
+    {
+     "t": "formula",
+     "title": "Valeurs efficace, maximale et crête à crête",
+     "items": [
+      {
+       "math": "U_{\\mathrm{eff}} = \\frac{U_{\\mathrm{max}}}{\\sqrt{2}}"
+      },
+      {
+       "math": "U_{\\mathrm{max}} = \\sqrt{2} \\cdot U_{\\mathrm{eff}}"
+      },
+      {
+       "math": "U_{\\mathrm{crc}} = 2 \\cdot U_{\\mathrm{max}}"
+      },
+      {
+       "math": "I_{\\mathrm{eff}} = \\frac{I_{\\mathrm{max}}}{\\sqrt{2}}"
+      }
+     ],
+     "units": "U<sub>eff</sub>, U<sub>max</sub>, U<sub>crc</sub> : V ; I<sub>eff</sub>, I<sub>max</sub> : A",
+     "usage": "La valeur efficace est la valeur continue qui dissipe la même puissance ohmique. La crête à crête mesure l'amplitude totale. Réseau français : 230 V efficace ↔ 325 V max."
+    },
+    {
+     "t": "formula",
+     "title": "Puissances en alternatif sinusoïdal et facteur de puissance",
+     "items": [
+      {
+       "math": "S = U_{\\mathrm{eff}} \\cdot I_{\\mathrm{eff}}"
+      },
+      {
+       "math": "P = U_{\\mathrm{eff}} \\cdot I_{\\mathrm{eff}} \\cdot \\cos \\phi"
+      },
+      {
+       "math": "Q = U_{\\mathrm{eff}} \\cdot I_{\\mathrm{eff}} \\cdot \\sin \\phi"
+      },
+      {
+       "math": "S = \\sqrt{P^{2} + Q^{2}}"
+      },
+      {
+       "math": "\\cos \\phi = \\frac{P}{S}"
+      }
+     ],
+     "units": "S : VA ; P : W ; Q : var ; U, I efficaces ; φ : rad",
+     "usage": "S est la puissance apparente, P la puissance active, Q la puissance réactive (échanges d'énergie avec les éléments stockants). cos φ est le facteur de puissance."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Ne pas additionner algébriquement P et Q : ce sont des puissances de natures différentes. La puissance apparente se calcule par S = √(P² + Q²). U<sub>eff</sub> et U<sub>max</sub> ne s'interchangent pas sans le facteur √2."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Circuit mixte : 1) simplifier les associations série/parallèle de proche en proche ; 2) appliquer Thévenin ou Norton pour réduire le réseau vu par un dipôle ; 3) utiliser Millman pour un nœud alimenté par plusieurs branches ; 4) vérifier par la loi des nœuds que les intensités se conservent."
+    }
+   ]
+  },
+  {
+   "num": "02",
+   "title": "Les résistances",
+   "subtitle": "Composant isolé — géométrie, conductance, température, chutes de tension et pertes Joule",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "02A",
+     "title": "Résistance d'un conducteur et formes isolées"
+    },
+    {
+     "t": "formula",
+     "title": "Résistance d'un conducteur ohmique",
+     "items": [
+      {
+       "math": "R = \\rho \\cdot \\frac{L}{S}"
+      },
+      {
+       "math": "\\rho = \\frac{R \\cdot S}{L}"
+      },
+      {
+       "math": "L = \\frac{R \\cdot S}{\\rho}"
+      },
+      {
+       "math": "S = \\frac{\\rho \\cdot L}{R}"
+      }
+     ],
+     "units": "R : Ω ; ρ : Ω·m (ohm-mètre) ; L : m ; S : m²",
+     "usage": "La résistance dépend de la matière (ρ), de la longueur L et de la section S. Isoler chaque grandeur permet de dimensionner un conducteur."
+    },
+    {
+     "t": "formula",
+     "title": "Conductance d'un conducteur",
+     "items": [
+      {
+       "math": "G = \\frac{1}{R}"
+      },
+      {
+       "math": "G = \\frac{S}{\\rho \\cdot L}"
+      },
+      {
+       "math": "R = \\frac{1}{G}"
+      }
+     ],
+     "units": "G : S ; R : Ω ; S : m² ; L : m ; ρ : Ω·m",
+     "usage": "La conductance croît avec la section et diminue avec la longueur et la résistivité. Utile pour les réseaux à branches parallèles."
+    },
+    {
+     "t": "figure",
+     "file": "conducteur.svg",
+     "caption": "Schéma 02.1 — Conducteur cylindrique de longueur L et de section S, de résistivité ρ. R = ρ·L·S⁻¹."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "La section S doit être en m² dans R = ρ·L/S : 1 mm² = 10⁻⁶ m². Une section de 2,5 mm² s'écrit donc 2,5 × 10⁻⁶ m², jamais 2,5 m²."
+    },
+    {
+     "t": "section",
+     "code": "02B",
+     "title": "Dépendance thermique de la résistance"
+    },
+    {
+     "t": "formula",
+     "title": "Loi linéaire de dépendance thermique",
+     "items": [
+      {
+       "math": "R(T) = R_{0} \\cdot (1 + \\alpha \\cdot (T - T_{0}))"
+      },
+      {
+       "math": "\\alpha = \\frac{R(T) - R_{0}}{R_{0} \\cdot (T - T_{0})}"
+      },
+      {
+       "math": "R_{0} = \\frac{R(T)}{1 + \\alpha \\cdot (T - T_{0})}"
+      }
+     ],
+     "units": "R, R<sub>0</sub> : Ω ; T, T<sub>0</sub> : K ou °C (écarts identiques) ; α : K⁻¹ (sans unité si écarts en °C)",
+     "usage": "R<sub>0</sub> est la résistance à la température de référence T<sub>0</sub>. Le coefficient α caractérise la variation relative de R par kelvin."
+    },
+    {
+     "t": "formula",
+     "title": "Formes isolées de la loi thermique",
+     "items": [
+      {
+       "math": "T = T_{0} + \\frac{\\frac{R(T)}{R_{0}} - 1}{\\alpha}"
+      },
+      {
+       "math": "R(T) - R_{0} = R_{0} \\cdot \\alpha \\cdot (T - T_{0})"
+      }
+     ],
+     "units": "R : Ω ; T : K ; α : K⁻¹",
+     "usage": "Permet de retrouver la température à partir d'une mesure de résistance (capteur RTD, sonde Pt100)."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Pour un thermistor NTC, α est négatif : la résistance diminue quand la température augmente. Pour un conducteur métallique comme le cuivre, α est positif. Ne pas appliquer la même loi sans vérifier le signe de α."
+    },
+    {
+     "t": "section",
+     "code": "02C",
+     "title": "Chutes de tension"
+    },
+    {
+     "t": "formula",
+     "title": "Chute de tension aux bornes d'une résistance",
+     "items": [
+      {
+       "math": "\\Delta U = R \\cdot I"
+      },
+      {
+       "math": "I = \\frac{\\Delta U}{R}"
+      },
+      {
+       "math": "R = \\frac{\\Delta U}{I}"
+      }
+     ],
+     "units": "ΔU : V ; R : Ω ; I : A",
+     "usage": "La chute de tension est la tension aux bornes du dipôle résistant, dans le sens du courant conventionnel."
+    },
+    {
+     "t": "formula",
+     "title": "Chute de tension aller-retour d'une ligne",
+     "items": [
+      {
+       "math": "\\Delta U_{\\mathrm{ligne}} = 2 \\cdot R \\cdot I"
+      },
+      {
+       "math": "R = \\rho \\cdot \\frac{2 \\cdot L}{S}"
+      },
+      {
+       "math": "\\Delta U_{\\mathrm{ligne}} = 2 \\rho \\cdot \\frac{L}{S} \\cdot I"
+      }
+     ],
+     "units": "ΔU<sub>ligne</sub> : V ; R : Ω (résistance d'un conducteur) ; L : m (longueur aller simple) ; I : A",
+     "usage": "Une ligne comporte un conducteur aller et un conducteur retour : la résistance totale vaut 2·R et la chute de tension double."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Dans une ligne aller-retour, ne pas oublier le facteur 2 : la longueur du circuit est 2·L et les pertes Joule de la ligne valent 2·R·I²."
+    },
+    {
+     "t": "section",
+     "code": "02D",
+     "title": "Pertes Joule et énergie dissipée"
+    },
+    {
+     "t": "formula",
+     "title": "Puissance perdue par effet Joule",
+     "items": [
+      {
+       "math": "P_{J} = R \\cdot I^{2}"
+      },
+      {
+       "math": "P_{J} = \\frac{U^{2}}{R}"
+      },
+      {
+       "math": "P_{J} = U \\cdot I"
+      }
+     ],
+     "units": "P<sub>J</sub> : W ; R : Ω ; I : A ; U : V",
+     "usage": "Puissance convertie en chaleur dans le conducteur. La forme en I² montre que les pertes sont quadratiques avec le courant."
+    },
+    {
+     "t": "formula",
+     "title": "Pertes Joule d'une ligne aller-retour",
+     "items": [
+      {
+       "math": "P_{\\mathrm{ligne}} = 2 \\cdot R \\cdot I^{2}"
+      },
+      {
+       "math": "P_{\\mathrm{ligne}} = 2 \\rho \\cdot \\frac{L}{S} \\cdot I^{2}"
+      }
+     ],
+     "units": "P<sub>ligne</sub> : W ; R : Ω ; ρ : Ω·m ; L : m ; S : m² ; I : A",
+     "usage": "Pertes totales dans les deux conducteurs de la ligne. Réduit la section ou la longueur pour les diminuer."
+    },
+    {
+     "t": "formula",
+     "title": "Énergie dissipée par effet Joule",
+     "items": [
+      {
+       "math": "Q_{J} = R \\cdot I^{2} \\cdot t"
+      },
+      {
+       "math": "Q_{J} = P_{J} \\cdot t"
+      },
+      {
+       "math": "Q_{J} = \\frac{U^{2} \\cdot t}{R}"
+      }
+     ],
+     "units": "Q<sub>J</sub> : J ; P<sub>J</sub> : W ; R : Ω ; I : A ; t : s",
+     "usage": "Chaleur produite pendant la durée t. Diviser par 3,6 × 10⁶ pour obtenir des kWh (facture d'électricité)."
+    },
+    {
+     "t": "section",
+     "code": "02E",
+     "title": "Résistivités des matériaux"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Matériau",
+      "ρ à 20 °C (Ω·m)",
+      "α (K⁻¹)"
+     ],
+     "rows": [
+      [
+       "Cuivre",
+       "1,68 × 10⁻⁸",
+       "3,9 × 10⁻³"
+      ],
+      [
+       "Aluminium",
+       "2,65 × 10⁻⁸",
+       "4,0 × 10⁻³"
+      ],
+      [
+       "Argent",
+       "1,59 × 10⁻⁸",
+       "4,1 × 10⁻³"
+      ],
+      [
+       "Or",
+       "2,44 × 10⁻⁸",
+       "3,7 × 10⁻³"
+      ],
+      [
+       "Constantan",
+       "4,9 × 10⁻⁷",
+       "≈ 10⁻⁵"
+      ],
+      [
+       "Nichrome",
+       "1,10 × 10⁻⁶",
+       "≈ 10⁻⁴"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "para",
+     "text": "Le cuivre et l'aluminium sont les conducteurs de puissance usuels ; le constantan et le nichrome, très résistifs et à α faible, sont utilisés pour les shunts de mesure et les résistances chauffantes."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Pour comparer deux conducteurs de même matière et même résistance : S₂ = S₁ × (L₂·L₁⁻¹). Pour minimiser les pertes à longueur et courant imposés, augmenter S : P<sub>J</sub> est inversement proportionnel à S."
+    }
+   ]
+  },
+  {
+   "num": "03",
+   "title": "Les condensateurs",
+   "subtitle": "Composant isolé — charge, capacité, énergie stockée et comportement fréquentiel",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "03A",
+     "title": "Charge et capacité"
+    },
+    {
+     "t": "formula",
+     "title": "Relation fondamentale charge — capacité — tension",
+     "items": [
+      {
+       "math": "Q = C \\cdot U"
+      },
+      {
+       "math": "C = \\frac{Q}{U}"
+      },
+      {
+       "math": "U = \\frac{Q}{C}"
+      }
+     ],
+     "units": "Q : C ; C : F (farad) ; U : V",
+     "usage": "Un condensateur stocke une charge Q proportionnelle à la tension à ses bornes. C est la capacité, constante pour un dipôle donné."
+    },
+    {
+     "t": "formula",
+     "title": "Formes isolées de la capacité plane",
+     "items": [
+      {
+       "math": "C = \\epsilon \\cdot \\frac{S}{e}"
+      },
+      {
+       "math": "\\epsilon = \\frac{C \\cdot e}{S}"
+      },
+      {
+       "math": "S = \\frac{C \\cdot e}{\\epsilon}"
+      },
+      {
+       "math": "e = \\frac{\\epsilon \\cdot S}{C}"
+      }
+     ],
+     "units": "C : F ; ε : F/m ; S : m² ; e : m",
+     "usage": "Le condensateur plan est constitué de deux armatures de surface S séparées par un diélectrique d'épaisseur e de permittivité ε."
+    },
+    {
+     "t": "formula",
+     "title": "Permittivité du diélectrique",
+     "items": [
+      {
+       "math": "\\epsilon = \\epsilon_{0} \\cdot \\epsilon_{r}"
+      },
+      {
+       "math": "\\epsilon_{0} = \\mathrm{8,854} \\cdot 10^{-12} \\mathrm{F/m}"
+      },
+      {
+       "math": "\\epsilon_{r} = \\frac{\\epsilon}{\\epsilon_{0}}"
+      }
+     ],
+     "units": "ε : F/m ; ε<sub>0</sub> : F/m (permittivité du vide) ; ε<sub>r</sub> : sans unité",
+     "usage": "ε<sub>r</sub> caractérise le diélectrique (air ≈ 1, papier ≈ 3,7, céramique ≈ 1000 à 10000). Augmenter ε<sub>r</sub> augmente C à géométrie identique."
+    },
+    {
+     "t": "figure",
+     "file": "condo_plan.svg",
+     "caption": "Schéma 03.1 — Condensateur plan : armatures de surface S séparées par le diélectrique d'épaisseur e. C = ε·S·e⁻¹."
+    },
+    {
+     "t": "section",
+     "code": "03B",
+     "title": "Relations dynamiques courant — tension"
+    },
+    {
+     "t": "formula",
+     "title": "Courant dans un condensateur (régime variable)",
+     "items": [
+      {
+       "math": "i = C \\cdot \\frac{d u}{d t}"
+      },
+      {
+       "math": "u = \\frac{1}{C} \\cdot \\frac{d q}{d t}"
+      },
+      {
+       "math": "q = C \\cdot u"
+      }
+     ],
+     "units": "i : A ; C : F ; u : V ; t : s ; q : C",
+     "usage": "Le courant est proportionnel à la dérivée de la tension : un condensateur chargé à tension constante est traversé par un courant nul en régime continu établi."
+    },
+    {
+     "t": "formula",
+     "title": "Tension en fonction du courant (primitive)",
+     "items": [
+      {
+       "math": "u (t) = u (t_{0}) + \\frac{1}{C} \\cdot \\int_{t_{0}}^{t} i (\\tau) d \\tau"
+      },
+      {
+       "math": "\\int i d t = C \\cdot u"
+      }
+     ],
+     "units": "u : V ; i : A ; C : F ; t : s",
+     "usage": "La tension aux bornes du condensateur est l'intégrale du courant : elle ne peut pas varier instantanément, ce qui garantit la continuité de u(t)."
+    },
+    {
+     "t": "formula",
+     "title": "Charge cumulée et courant instantané",
+     "items": [
+      {
+       "math": "q (t) = \\int_{t_{0}}^{t} i (\\tau) d \\tau"
+      },
+      {
+       "math": "i = \\frac{d q}{d t}"
+      },
+      {
+       "math": "Q = C \\cdot U"
+      }
+     ],
+     "units": "q : C ; i : A ; t : s",
+     "usage": "En régime variable, la charge stockée est la primitive de l'intensité ; en régime constant, on retrouve Q = C·U."
+    },
+    {
+     "t": "section",
+     "code": "03C",
+     "title": "Énergie stockée dans le champ électrique"
+    },
+    {
+     "t": "formula",
+     "title": "Énergie stockée dans un condensateur",
+     "items": [
+      {
+       "math": "E = \\frac{1}{2} \\cdot C \\cdot U^{2}"
+      },
+      {
+       "math": "E = \\frac{Q^{2}}{2 \\cdot C}"
+      },
+      {
+       "math": "E = \\frac{1}{2} \\cdot Q \\cdot U"
+      }
+     ],
+     "units": "E : J ; C : F ; U : V ; Q : C",
+     "usage": "L'énergie stockée est quadratique en tension : doubler U quadruple l'énergie. C'est l'énergie restituable au circuit."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance instantanée reçue par le condensateur",
+     "items": [
+      {
+       "math": "p = u \\cdot i = C \\cdot u \\cdot \\frac{d u}{d t}"
+      },
+      {
+       "math": "p = \\frac{d E}{d t}"
+      }
+     ],
+     "units": "p : W ; u : V ; i : A ; E : J",
+     "usage": "En régime alternatif sinusoïdal, cette puissance oscille : le condensateur échange de l'énergie avec le circuit sans la dissiper (puissance réactive)."
+    },
+    {
+     "t": "note",
+     "kind": "info",
+     "title": "POINT DE VIGILANCE",
+     "text": "Un condensateur reste chargé après déconnexion : avant intervention, le décharger par une résistance de décharge. L'énergie E = ½·C·U² peut être dangereuse pour de fortes capacités et tensions."
+    },
+    {
+     "t": "section",
+     "code": "03D",
+     "title": "Réactance et impédance en régime sinusoïdal"
+    },
+    {
+     "t": "formula",
+     "title": "Réactance capacitive",
+     "items": [
+      {
+       "math": "X_{C} = \\frac{1}{C \\cdot \\omega}"
+      },
+      {
+       "math": "X_{C} = \\frac{1}{2 \\pi f \\cdot C}"
+      },
+      {
+       "math": "I = \\frac{U}{X_{C}} = U \\cdot C \\cdot \\omega"
+      }
+     ],
+     "units": "X<sub>C</sub> : Ω ; C : F ; ω : rad/s ; f : Hz ; I : A ; U : V",
+     "usage": "L'opposition du condensateur au courant alternatif diminue quand la fréquence ou la capacité augmentent."
+    },
+    {
+     "t": "formula",
+     "title": "Impédance complexe du condensateur idéal",
+     "items": [
+      {
+       "math": "Z_{C} = \\frac{1}{j \\cdot C \\cdot \\omega}"
+      },
+      {
+       "math": "Z_{C} = - j \\cdot X_{C}"
+      },
+      {
+       "math": "\\phi = - \\frac{\\pi}{2}"
+      }
+     ],
+     "units": "Z<sub>C</sub> : Ω (complexe) ; X<sub>C</sub> : Ω ; φ : rad",
+     "usage": "Le courant est en avance de 90° sur la tension (φ = −π/2 pour la tension par rapport au courant). Le condensateur idéal ne dissipe pas de puissance active."
+    },
+    {
+     "t": "formula",
+     "title": "Limites basse et haute fréquence",
+     "items": [
+      {
+       "text": "En continu :"
+      },
+      {
+       "math": "X_{C} = \\infty"
+      },
+      {
+       "text": "(circuit ouvert)   aux hautes fréquences :"
+      },
+      {
+       "math": "X_{C} = 0"
+      },
+      {
+       "text": "(court-circuit)"
+      }
+     ],
+     "units": "X<sub>C</sub> : Ω ; f : Hz",
+     "usage": "En continu (f = 0), X<sub>C</sub> est infinie : le condensateur se comporte comme un circuit ouvert. Aux hautes fréquences, il se comporte comme un fil."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Ne pas confondre X<sub>C</sub> (réactance, en Ω, grandeur positive) et Z<sub>C</sub> (impédance complexe, avec la partie imaginaire −j·X<sub>C</sub>). En continu, un condensateur est un circuit ouvert ; en alternatif, il consomme de la puissance réactive Q = U²·C·ω."
+    }
+   ]
+  },
+  {
+   "num": "04",
+   "title": "Les bobines / inductances",
+   "subtitle": "Composant isolé — flux magnétique, inductance, énergie du champ et comportement fréquentiel",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "04A",
+     "title": "Flux magnétique et inductance"
+    },
+    {
+     "t": "formula",
+     "title": "Relation flux — inductance — courant",
+     "items": [
+      {
+       "math": "\\Phi = L \\cdot I"
+      },
+      {
+       "math": "L = \\frac{\\Phi}{I}"
+      },
+      {
+       "math": "I = \\frac{\\Phi}{L}"
+      }
+     ],
+     "units": "Φ : Wb (weber) ; L : H (henry) ; I : A",
+     "usage": "Le flux magnétique total embrassé par la bobine est proportionnel au courant qui la traverse. L est l'inductance du dipôle."
+    },
+    {
+     "t": "formula",
+     "title": "Inductance d'une bobine à N spires",
+     "items": [
+      {
+       "math": "L = \\frac{N^{2} \\cdot \\mu \\cdot S}{l}"
+      },
+      {
+       "math": "\\mu = \\mu_{0} \\cdot \\mu_{r}"
+      },
+      {
+       "math": "\\mu_{0} = \\mathrm{4} \\cdot \\pi \\cdot 10^{-7} \\mathrm{H/m}"
+      }
+     ],
+     "units": "L : H ; N : sans unité ; μ : H/m ; S : m² ; l : m",
+     "usage": "Pour une bobine longue de section S, de longueur l et de circuit magnétique de perméabilité μ. N est le nombre de spires."
+    },
+    {
+     "t": "figure",
+     "file": "bobine.svg",
+     "caption": "Schéma 04.1 — Bobine d'inductance L parcourue par le courant i. Le flux Φ = L·I est proportionnel à i."
+    },
+    {
+     "t": "section",
+     "code": "04B",
+     "title": "Relation dynamique tension — courant"
+    },
+    {
+     "t": "formula",
+     "title": "Tension aux bornes d'une bobine (régime variable)",
+     "items": [
+      {
+       "math": "u = L \\cdot \\frac{d i}{d t}"
+      },
+      {
+       "math": "u = \\frac{d \\Phi}{d t}"
+      },
+      {
+       "math": "\\Phi = L \\cdot i"
+      }
+     ],
+     "units": "u : V ; L : H ; i : A ; t : s ; Φ : Wb",
+     "usage": "La tension est proportionnelle à la dérivée du courant : en continu établi (di/dt = 0), la bobine idéal se comporte comme un fil."
+    },
+    {
+     "t": "formula",
+     "title": "Courant en fonction de la tension (primitive)",
+     "items": [
+      {
+       "math": "i (t) = i (t_{0}) + \\frac{1}{L} \\cdot \\int_{t_{0}}^{t} u (\\tau) d \\tau"
+      },
+      {
+       "math": "\\int u d t = L \\cdot i"
+      }
+     ],
+     "units": "i : A ; u : V ; L : H ; t : s",
+     "usage": "Le courant dans une bobine est l'intégrale de la tension : il ne peut pas varier instantanément, d'où la continuité de i(t)."
+    },
+    {
+     "t": "formula",
+     "title": "Énergie stockée dans le champ magnétique",
+     "items": [
+      {
+       "math": "E = \\frac{1}{2} \\cdot L \\cdot i^{2}"
+      },
+      {
+       "math": "i = \\sqrt{\\frac{2 \\cdot E}{L}}"
+      },
+      {
+       "math": "L = \\frac{2 \\cdot E}{i^{2}}"
+      }
+     ],
+     "units": "E : J ; L : H ; i : A",
+     "usage": "L'énergie est quadratique en courant : c'est l'énergie restituable au circuit lors de la coupure."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance instantanée reçue par la bobine",
+     "items": [
+      {
+       "math": "p = u \\cdot i = L \\cdot i \\cdot \\frac{d i}{d t}"
+      },
+      {
+       "math": "p = \\frac{d E}{d t}"
+      }
+     ],
+     "units": "p : W ; u : V ; i : A ; E : J",
+     "usage": "En alternatif sinusoïdal, cette puissance oscille : la bobine échange de l'énergie avec le circuit sans la dissiper (puissance réactive)."
+    },
+    {
+     "t": "note",
+     "kind": "info",
+     "title": "POINT DE VIGILANCE",
+     "text": "À la coupure d'un circuit inductif, la tension peut devenir très élevée (u = L·di/dt avec di/dt très grand) : d'où la nécessité d'une diode de roue libre ou d'un circuit de décharge."
+    },
+    {
+     "t": "section",
+     "code": "04C",
+     "title": "Réactance et impédance en régime sinusoïdal"
+    },
+    {
+     "t": "formula",
+     "title": "Réactance inductive",
+     "items": [
+      {
+       "math": "X_{L} = L \\cdot \\omega"
+      },
+      {
+       "math": "X_{L} = 2 \\pi f \\cdot L"
+      },
+      {
+       "math": "U = X_{L} \\cdot I"
+      },
+      {
+       "math": "I = \\frac{U}{X_{L}}"
+      }
+     ],
+     "units": "X<sub>L</sub> : Ω ; L : H ; ω : rad/s ; f : Hz ; U : V ; I : A",
+     "usage": "L'opposition de la bobine au courant alternatif croît avec la fréquence et l'inductance."
+    },
+    {
+     "t": "formula",
+     "title": "Impédance complexe de la bobine idéale",
+     "items": [
+      {
+       "math": "Z_{L} = j \\cdot L \\cdot \\omega"
+      },
+      {
+       "math": "Z_{L} = j \\cdot X_{L}"
+      },
+      {
+       "math": "\\phi = + \\frac{\\pi}{2}"
+      }
+     ],
+     "units": "Z<sub>L</sub> : Ω (complexe) ; X<sub>L</sub> : Ω ; φ : rad",
+     "usage": "La tension est en avance de 90° sur le courant (φ = +π/2 pour la tension). La bobine idéale ne dissipe pas de puissance active."
+    },
+    {
+     "t": "formula",
+     "title": "Limites basse et haute fréquence",
+     "items": [
+      {
+       "text": "En continu :"
+      },
+      {
+       "math": "X_{L} = 0"
+      },
+      {
+       "text": "(fil)   aux hautes fréquences :"
+      },
+      {
+       "math": "X_{L} = \\infty"
+      },
+      {
+       "text": "(circuit ouvert)"
+      }
+     ],
+     "units": "X<sub>L</sub> : Ω ; f : Hz ; L : H",
+     "usage": "En continu (f = 0), la bobine idéale est un fil ; aux hautes fréquences, son impédance devient très grande et elle se comporte comme un circuit ouvert."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Ne pas confondre X<sub>L</sub> (réactance inductive, en Ω) et Z<sub>L</sub> (impédance complexe j·X<sub>L</sub>). À l'inverse du condensateur, la bobine est un fil en continu et un circuit ouvert aux hautes fréquences. La puissance réactive vaut Q = U²·ω·L."
+    }
+   ]
+  },
+  {
+   "num": "05",
+   "title": "Les diodes",
+   "subtitle": "Composant isolé — modèles idéal, à seuil et exponentiel, puissance dissipée et diode Zener",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "05A",
+     "title": "Modèles de comportement"
+    },
+    {
+     "t": "formula",
+     "title": "Modèle idéal de la diode",
+     "items": [
+      {
+       "text": "Conduction :"
+      },
+      {
+       "math": "U = 0"
+      },
+      {
+       "text": "si"
+      },
+      {
+       "math": "I > 0"
+      },
+      {
+       "text": "blocage :"
+      },
+      {
+       "math": "I = 0"
+      },
+      {
+       "text": "si"
+      },
+      {
+       "math": "U < 0"
+      }
+     ],
+     "units": "U : V ; I : A",
+     "usage": "La diode idéale conduit sans chute de tension dans le sens passant et bloque parfaitement dans le sens inverse. C'est le modèle de référence pour l'analyse de circuits."
+    },
+    {
+     "t": "formula",
+     "title": "Modèle à seuil simplifié",
+     "items": [
+      {
+       "math": "U \\approx U_{D}"
+      },
+      {
+       "math": "U_{D} \\approx \\mathrm{0,7 V} \\mathrm{ (Si)}"
+      },
+      {
+       "math": "U_{D} \\approx \\mathrm{0,3 V} \\mathrm{ (Ge)}"
+      },
+      {
+       "math": "I = 0 \\mathrm{si} U < U_{D}"
+      }
+     ],
+     "units": "U, U<sub>D</sub> : V ; I : A",
+     "usage": "La diode ne conduit que si la tension dépasse le seuil U<sub>D</sub> ; ensuite U reste approximativement égal à U<sub>D</sub>. Utilisé pour les calculs rapides de redressement."
+    },
+    {
+     "t": "formula",
+     "title": "Modèle exponentiel (loi de Shockley)",
+     "items": [
+      {
+       "math": "I = I_{S} \\cdot (e^{\\frac{U}{n \\cdot U_{T}}} - 1)"
+      },
+      {
+       "math": "U_{T} = \\frac{k \\cdot T}{q}"
+      },
+      {
+       "math": "U_{T} \\approx \\mathrm{26 mV} \\mathrm{ à 300 K}"
+      }
+     ],
+     "units": "I, I<sub>S</sub> : A ; U : V ; n : sans unité (entre 1 et 2) ; U<sub>T</sub> : V ; T : K",
+     "usage": "Décrit précisément la caractéristique I = f(U) : le courant double approximativement tous les 60 mV à température ambiante."
+    },
+    {
+     "t": "figure",
+     "file": "diode.svg",
+     "caption": "Schéma 05.1 — Caractéristique I = f(U) : modèle idéal (trait teal), modèle à seuil (brun), modèle exponentiel (prune) et diode Zener en polarisation inverse (ocre)."
+    },
+    {
+     "t": "section",
+     "code": "05B",
+     "title": "Puissance dissipée et pertes"
+    },
+    {
+     "t": "formula",
+     "title": "Puissance dissipée dans une diode conductrice",
+     "items": [
+      {
+       "math": "P_{D} = U_{D} \\cdot I"
+      },
+      {
+       "math": "P_{D} = U \\cdot I"
+      },
+      {
+       "math": "E_{D} = P_{D} \\cdot t"
+      }
+     ],
+     "units": "P<sub>D</sub> : W ; U, U<sub>D</sub> : V ; I : A ; E<sub>D</sub> : J",
+     "usage": "Puissance convertie en chaleur dans la diode quand elle conduit. C'est la perte de conduction, à minimiser pour fiabiliser le composant."
+    },
+    {
+     "t": "formula",
+     "title": "Pertes de commutation (régime dynamique)",
+     "items": [
+      {
+       "math": "P_{\\mathrm{comm}} = \\frac{1}{2} \\cdot U \\cdot I \\cdot (t_{r} + t_{f}) \\cdot f"
+      }
+     ],
+     "units": "P<sub>comm</sub> : W ; U : V ; I : A ; t<sub>r</sub>, t<sub>f</sub> : s ; f : Hz",
+     "usage": "Évalue les pertes dues aux temps de montée et de descente du courant en commutation haute fréquence. S'ajoute aux pertes de conduction."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "Le seuil U<sub>D</sub> s'exprime en volts et le courant de saturation I<sub>S</sub> en ampères ou picoampères selon la technologie. Ne pas mélanger mV et V dans l'exponentielle : U et U<sub>T</sub> doivent être dans la même unité."
+    },
+    {
+     "t": "section",
+     "code": "05C",
+     "title": "Diode Zener et redressement"
+    },
+    {
+     "t": "formula",
+     "title": "Diode Zener en stabilisation",
+     "items": [
+      {
+       "math": "U \\approx U_{Z}"
+      },
+      {
+       "math": "I_{Z} \\mathrm{comprise entre} I_{\\mathrm{Z min}} \\mathrm{et} I_{\\mathrm{Z max}}"
+      },
+      {
+       "math": "P_{Z} = U_{Z} \\cdot I_{Z}"
+      }
+     ],
+     "units": "U, U<sub>Z</sub> : V ; I<sub>Z</sub> : A ; P<sub>Z</sub> : W",
+     "usage": "En polarisation inverse, la Zener maintient une tension presque constante U<sub>Z</sub> si le courant reste dans la zone autorisée. Base des régulateurs de tension."
+    },
+    {
+     "t": "formula",
+     "title": "Résistance de limitation d'une Zener",
+     "items": [
+      {
+       "math": "R = \\frac{U_{S} - U_{Z}}{I_{Z}}"
+      },
+      {
+       "math": "I_{Z} = \\frac{U_{S} - U_{Z}}{R}"
+      },
+      {
+       "math": "U_{S} = U_{Z} + R \\cdot I_{Z}"
+      }
+     ],
+     "units": "R : Ω ; U<sub>S</sub>, U<sub>Z</sub> : V ; I<sub>Z</sub> : A",
+     "usage": "Calcule la résistance qui limite le courant de la Zener depuis une source U<sub>S</sub>. Il doit vérifier I<sub>Z min</sub> ≤ I<sub>Z</sub> ≤ I<sub>Z max</sub>."
+    },
+    {
+     "t": "formula",
+     "title": "Redressement monophasé (valeurs moyennes)",
+     "items": [
+      {
+       "math": "U_{\\mathrm{moy}} = \\frac{U_{\\mathrm{max}}}{\\pi} \\mathrm{ (demi-onde)}"
+      },
+      {
+       "math": "U_{\\mathrm{moy}} = \\frac{2 \\cdot U_{\\mathrm{max}}}{\\pi} \\mathrm{ (double alternance)}"
+      }
+     ],
+     "units": "U<sub>moy</sub> : V ; U<sub>max</sub> : V",
+     "usage": "Tension continue moyenne aux bornes de la charge après redressement, pour une charge résistive. La double alternance double la valeur moyenne."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Une diode polarisée en inverse bloque, sauf effet Zener ou claquage avalanche : ne pas appliquer le modèle passant à une tension négative. Pour la Zener, rester dans la zone de stabilisation : ni courant nul, ni courant excessif (P<sub>Z</sub> maximum)."
+    }
+   ]
+  },
+  {
+   "num": "06",
+   "title": "Les transistors",
+   "subtitle": "Bipolaire NPN/PNP et MOSFET — amplification, commutation et puissances dissipées",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "06A",
+     "title": "Transistor bipolaire (NPN / PNP)"
+    },
+    {
+     "t": "formula",
+     "title": "Régime actif : relation des courants",
+     "items": [
+      {
+       "math": "I_{C} = \\beta \\cdot I_{B}"
+      },
+      {
+       "math": "I_{E} = I_{C} + I_{B}"
+      },
+      {
+       "math": "\\beta = \\frac{I_{C}}{I_{B}}"
+      },
+      {
+       "math": "I_{B} = \\frac{I_{C}}{\\beta}"
+      }
+     ],
+     "units": "I<sub>B</sub>, I<sub>C</sub>, I<sub>E</sub> : A ; β : sans unité",
+     "usage": "En régime actif, le courant de collecteur est β fois le courant de base. La loi des nœuds donne I<sub>E</sub> = I<sub>C</sub> + I<sub>B</sub>."
+    },
+    {
+     "t": "formula",
+     "title": "Gain en courant et relation alpha — beta",
+     "items": [
+      {
+       "math": "\\alpha = \\frac{I_{C}}{I_{E}}"
+      },
+      {
+       "math": "\\alpha = \\frac{\\beta}{\\beta + 1}"
+      },
+      {
+       "math": "\\beta = \\frac{\\alpha}{1 - \\alpha}"
+      }
+     ],
+     "units": "α, β : sans unité ; courants en A",
+     "usage": "Le gain alpha rapporte le courant de collecteur à l'émetteur ; il est toujours inférieur à 1 et lié à β par la relation donnée."
+    },
+    {
+     "t": "formula",
+     "title": "Condition de saturation (commutation)",
+     "items": [
+      {
+       "math": "I_{B} > \\frac{I_{C}}{\\beta_{\\mathrm{min}}}"
+      },
+      {
+       "math": "U_{\\mathrm{CE}} \\approx \\mathrm{0,2 V} \\mathrm{ (saturation)}"
+      },
+      {
+       "math": "I_{\\mathrm{sat}} \\approx \\frac{U_{\\mathrm{CC}} - U_{\\mathrm{CE(sat)}}}{R_{C}}"
+      }
+     ],
+     "units": "I<sub>B</sub>, I<sub>C</sub> : A ; β<sub>min</sub> : sans unité ; U<sub>CE</sub>, U<sub>CC</sub> : V ; R<sub>C</sub> : Ω",
+     "usage": "Pour commuter le transistor comme un interrupteur fermé, injecter assez de courant de base pour forcer la saturation. U<sub>CE</sub> devient très faible."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance dissipée dans le transistor bipolaire",
+     "items": [
+      {
+       "math": "P_{C} = U_{\\mathrm{CE}} \\cdot I_{C}"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = U_{\\mathrm{CE}} \\cdot I_{C}"
+      },
+      {
+       "math": "E_{C} = P_{C} \\cdot t"
+      }
+     ],
+     "units": "P<sub>C</sub> : W ; U<sub>CE</sub> : V ; I<sub>C</sub> : A ; E<sub>C</sub> : J",
+     "usage": "En amplification comme en commutation, le transistor dissipe la puissance U<sub>CE</sub>·I<sub>C</sub>. En saturation, les pertes sont faibles ; en amplification linéaire, elles peuvent être importantes."
+    },
+    {
+     "t": "figure",
+     "file": "transistors.svg",
+     "caption": "Schéma 06.1 — Transistor bipolaire NPN (base, collecteur, émetteur) et MOSFET (grille–source, drain). Le bipolaire est commandé en courant, le MOSFET en tension."
+    },
+    {
+     "t": "section",
+     "code": "06B",
+     "title": "Transistor MOSFET"
+    },
+    {
+     "t": "formula",
+     "title": "Commande en tension et condition de conduction",
+     "items": [
+      {
+       "math": "V_{\\mathrm{GS}}"
+      },
+      {
+       "math": "V_{\\mathrm{GS(th)}}"
+      },
+      {
+       "text": "Conduction :"
+      },
+      {
+       "math": "I_{D} > 0"
+      },
+      {
+       "text": "si"
+      },
+      {
+       "math": "V_{\\mathrm{GS}} > V_{\\mathrm{GS(th)}}"
+      },
+      {
+       "text": "blocage :"
+      },
+      {
+       "math": "I_{D} = 0"
+      },
+      {
+       "text": "si"
+      },
+      {
+       "math": "V_{\\mathrm{GS}} < V_{\\mathrm{GS(th)}}"
+      }
+     ],
+     "units": "V<sub>GS</sub> : V ; V<sub>GS(th)</sub> : V (tension de seuil) ; I<sub>D</sub> : A",
+     "usage": "Le MOSFET est commandé par la tension grille–source. Il conduit si V<sub>GS</sub> dépasse la tension de seuil V<sub>GS(th)</sub>, et bloque sinon."
+    },
+    {
+     "t": "formula",
+     "title": "Courant de drain en saturation (modèle simple)",
+     "items": [
+      {
+       "math": "I_{D} = K \\cdot (V_{\\mathrm{GS}} - V_{\\mathrm{GS(th)}})^{2}"
+      },
+      {
+       "math": "K = \\frac{1}{2} \\cdot \\mu \\cdot C_{\\mathrm{ox}} \\cdot \\frac{W}{L}"
+      }
+     ],
+     "units": "I<sub>D</sub> : A ; V<sub>GS</sub>, V<sub>GS(th)</sub> : V ; K : A/V² ; W, L : m",
+     "usage": "Modèle quadratique simplifié en régime saturé : le courant de drain dépend du carré de la surtension de grille."
+    },
+    {
+     "t": "formula",
+     "title": "Résistance à l'état passant et pertes de conduction",
+     "items": [
+      {
+       "math": "R_{\\mathrm{DS(on)}}"
+      },
+      {
+       "math": "P_{\\mathrm{conduction}} = R_{\\mathrm{DS(on)}} \\cdot I_{D}^{2}"
+      },
+      {
+       "math": "I_{D} = \\sqrt{\\frac{P_{\\mathrm{conduction}}}{R_{\\mathrm{DS(on)}}}}"
+      }
+     ],
+     "units": "R<sub>DS(on)</sub> : Ω ; P<sub>conduction</sub> : W ; I<sub>D</sub> : A",
+     "usage": "À l'état passant (MOSFET complètement ouvert), le drain–source se comporte comme une résistance R<sub>DS(on)</sub> très faible. Les pertes de conduction sont quadratiques en courant."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance dissipée totale dans le MOSFET",
+     "items": [
+      {
+       "math": "P_{D} = R_{\\mathrm{DS(on)}} \\cdot I_{D}^{2}"
+      },
+      {
+       "math": "P_{D} = U_{\\mathrm{DS}} \\cdot I_{D}"
+      },
+      {
+       "math": "P_{\\mathrm{comm}} \\approx \\frac{1}{2} \\cdot U_{\\mathrm{DS}} \\cdot I_{D} \\cdot (t_{r} + t_{f}) \\cdot f"
+      }
+     ],
+     "units": "P<sub>D</sub> : W ; R<sub>DS(on)</sub> : Ω ; I<sub>D</sub> : A ; U<sub>DS</sub> : V ; f : Hz",
+     "usage": "Additionne les pertes de conduction et les pertes de commutation pour dimensionner le dissipateur thermique du transistor."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Le bipolaire est commandé en courant (I<sub>B</sub>) et le MOSFET en tension (V<sub>GS</sub>) : le MOSFET ne consomme quasiment pas de courant de commande en régime établi. Ne pas appliquer I<sub>C</sub> = β·I<sub>B</sub> à un MOSFET."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Pour dimensionner un étage de commutation : 1) choisir le transistor pour U et I maximaux ; 2) vérifier la saturation (bipolaire) ou V<sub>GS</sub> suffisante (MOSFET) ; 3) calculer P<sub>D</sub> et le dissipateur ; 4) vérifier les fréquences de commutation pour les pertes dynamiques."
+    }
+   ]
+  },
+  {
+   "num": "07",
+   "title": "Circuits mélangés et associations",
+   "subtitle": "Associations R, C, L — diviseurs — transitoires RC et RL — résonance LC et RLC",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "07A",
+     "title": "Associations de résistances"
+    },
+    {
+     "t": "formula",
+     "title": "Résistances en série",
+     "items": [
+      {
+       "math": "R_{\\mathrm{eq}} = R_{1} + R_{2} + \\dots + R_{n}"
+      },
+      {
+       "math": "U = U_{1} + U_{2} + \\dots + U_{n}"
+      },
+      {
+       "math": "I = I_{1} = I_{2} = \\dots = I_{n}"
+      }
+     ],
+     "units": "R<sub>eq</sub> : Ω ; R<sub>k</sub> : Ω ; U<sub>k</sub> : V ; I : A",
+     "usage": "En série, les résistances s'additionnent et le même courant traverse toutes les branches. La tension se répartit proportionnellement aux résistances."
+    },
+    {
+     "t": "formula",
+     "title": "Résistances en parallèle",
+     "items": [
+      {
+       "math": "\\frac{1}{R_{\\mathrm{eq}}} = \\frac{1}{R_{1}} + \\frac{1}{R_{2}} + \\dots"
+      },
+      {
+       "math": "G_{\\mathrm{eq}} = G_{1} + G_{2} + \\dots"
+      },
+      {
+       "math": "R_{\\mathrm{eq}} = \\frac{1}{\\sum_{k} \\frac{1}{R_{k}}}"
+      }
+     ],
+     "units": "R<sub>eq</sub> : Ω ; G<sub>eq</sub> : S ; R<sub>k</sub> : Ω",
+     "usage": "En parallèle, les conductances s'additionnent : c'est la forme la plus simple pour n branches. La tension est commune à toutes les branches."
+    },
+    {
+     "t": "formula",
+     "title": "Deux résistances en parallèle",
+     "items": [
+      {
+       "math": "R_{\\mathrm{eq}} = \\frac{R_{1} \\cdot R_{2}}{R_{1} + R_{2}}"
+      },
+      {
+       "math": "R_{\\mathrm{eq}} = \\frac{1}{\\frac{1}{R_{1}} + \\frac{1}{R_{2}}}"
+      }
+     ],
+     "units": "R<sub>eq</sub>, R<sub>1</sub>, R<sub>2</sub> : Ω",
+     "usage": "Forme abrégée pour deux branches seulement : le produit sur la somme. Le résultat est toujours inférieur au plus petite des deux résistances."
+    },
+    {
+     "t": "figure",
+     "file": "associations.svg",
+     "caption": "Schéma 07.1 — Résistances en série (à gauche) et en parallèle (à droite). En série : R totale = R₁ + R₂. En parallèle : G totale = G₁ + G₂."
+    },
+    {
+     "t": "formula",
+     "title": "Diviseur de tension (deux résistances en série)",
+     "items": [
+      {
+       "math": "U_{2} = U \\cdot \\frac{R_{2}}{R_{1} + R_{2}}"
+      },
+      {
+       "math": "U_{1} = U \\cdot \\frac{R_{1}}{R_{1} + R_{2}}"
+      },
+      {
+       "math": "U = U_{1} + U_{2}"
+      }
+     ],
+     "units": "U, U<sub>1</sub>, U<sub>2</sub> : V ; R<sub>1</sub>, R<sub>2</sub> : Ω",
+     "usage": "Permet d'obtenir une tension fractionnée à partir d'une tension totale : base des ponts diviseurs et des mesures de tension."
+    },
+    {
+     "t": "formula",
+     "title": "Diviseur de courant (deux branches en parallèle)",
+     "items": [
+      {
+       "math": "I_{1} = I \\cdot \\frac{R_{2}}{R_{1} + R_{2}}"
+      },
+      {
+       "math": "I_{2} = I \\cdot \\frac{R_{1}}{R_{1} + R_{2}}"
+      },
+      {
+       "math": "I = I_{1} + I_{2}"
+      }
+     ],
+     "units": "I, I<sub>1</sub>, I<sub>2</sub> : A ; R<sub>1</sub>, R<sub>2</sub> : Ω",
+     "usage": "Le courant se répartit de manière inverse aux résistances : la branche la moins résistive est la plus parcourue. Attention à ne pas inverser les indices."
+    },
+    {
+     "t": "section",
+     "code": "07B",
+     "title": "Associations de condensateurs"
+    },
+    {
+     "t": "formula",
+     "title": "Condensateurs en série",
+     "items": [
+      {
+       "math": "\\frac{1}{C_{\\mathrm{eq}}} = \\frac{1}{C_{1}} + \\frac{1}{C_{2}} + \\dots"
+      },
+      {
+       "math": "C_{\\mathrm{eq}} = \\frac{C_{1} \\cdot C_{2}}{C_{1} + C_{2}} \\mathrm{ (deux condensateurs)}"
+      },
+      {
+       "math": "Q = Q_{1} = Q_{2}"
+      }
+     ],
+     "units": "C<sub>eq</sub>, C<sub>k</sub> : F ; Q : C",
+     "usage": "En série, les capacités se combinent comme des résistances en parallèle : la capacité équivalente diminue. La charge est identique sur chaque armature."
+    },
+    {
+     "t": "formula",
+     "title": "Condensateurs en parallèle",
+     "items": [
+      {
+       "math": "C_{\\mathrm{eq}} = C_{1} + C_{2} + \\dots + C_{n}"
+      },
+      {
+       "math": "C_{\\mathrm{eq}} = \\sum_{k} C_{k}"
+      },
+      {
+       "math": "U = U_{1} = U_{2}"
+      }
+     ],
+     "units": "C<sub>eq</sub>, C<sub>k</sub> : F ; U : V",
+     "usage": "En parallèle, les capacités s'additionnent directement et la tension est commune : c'est le moyen d'augmenter la capacité totale."
+    },
+    {
+     "t": "section",
+     "code": "07C",
+     "title": "Associations de bobines (sans couplage)"
+    },
+    {
+     "t": "formula",
+     "title": "Bobines en série (sans couplage magnétique)",
+     "items": [
+      {
+       "math": "L_{\\mathrm{eq}} = L_{1} + L_{2} + \\dots + L_{n}"
+      },
+      {
+       "math": "u = u_{1} + u_{2} + \\dots"
+      },
+      {
+       "math": "i = i_{1} = i_{2}"
+      }
+     ],
+     "units": "L<sub>eq</sub>, L<sub>k</sub> : H ; u<sub>k</sub> : V ; i : A",
+     "usage": "En série sans couplage, les inductances s'additionnent. En présence de couplage<sub>mutuel</sub>, des termes M·di/dt s'ajoutent."
+    },
+    {
+     "t": "formula",
+     "title": "Bobines en parallèle (sans couplage)",
+     "items": [
+      {
+       "math": "\\frac{1}{L_{\\mathrm{eq}}} = \\frac{1}{L_{1}} + \\frac{1}{L_{2}}"
+      },
+      {
+       "math": "L_{\\mathrm{eq}} = \\frac{L_{1} \\cdot L_{2}}{L_{1} + L_{2}}"
+      },
+      {
+       "math": "L_{\\mathrm{eq}} = \\frac{1}{\\sum_{k} \\frac{1}{L_{k}}}"
+      }
+     ],
+     "units": "L<sub>eq</sub>, L<sub>k</sub> : H",
+     "usage": "En parallèle sans couplage, les inductances se combinent comme des résistances en parallèle. La tension est commune aux branches."
+    },
+    {
+     "t": "section",
+     "code": "07D",
+     "title": "Circuit RC série — régime transitoire"
+    },
+    {
+     "t": "formula",
+     "title": "Constante de temps du circuit RC",
+     "items": [
+      {
+       "math": "\\tau = R \\cdot C"
+      },
+      {
+       "math": "[\\tau] = \\mathrm{s}"
+      },
+      {
+       "math": "R = \\frac{\\tau}{C}"
+      },
+      {
+       "math": "C = \\frac{\\tau}{R}"
+      }
+     ],
+     "units": "τ : s ; R : Ω ; C : F",
+     "usage": "La constante de temps caractérise la vitesse de charge ou de décharge : après un temps τ, la grandeur a parcouru 63 % de sa variation totale."
+    },
+    {
+     "t": "formula",
+     "title": "Charge d'un condensateur (condition initiale nulle)",
+     "items": [
+      {
+       "math": "u_{C} (t) = U \\cdot (1 - e^{-\\frac{t}{\\tau}})"
+      },
+      {
+       "math": "i (t) = \\frac{U}{R} \\cdot e^{-\\frac{t}{\\tau}}"
+      },
+      {
+       "math": "u_{C} (t) = U - U \\cdot e^{-\\frac{t}{\\tau}}"
+      }
+     ],
+     "units": "u<sub>C</sub> : V ; U : V ; i : A ; R : Ω ; t : s ; τ : s",
+     "usage": "À l'instant où le circuit est fermé à t = 0, la tension du condensateur tend exponentiellement vers U et le courant décroît vers zéro."
+    },
+    {
+     "t": "formula",
+     "title": "Décharge d'un condensateur",
+     "items": [
+      {
+       "math": "u_{C} (t) = U_{0} \\cdot e^{-\\frac{t}{\\tau}}"
+      },
+      {
+       "math": "i (t) = - \\frac{U_{0}}{R} \\cdot e^{-\\frac{t}{\\tau}}"
+      },
+      {
+       "math": "u_{C} (0) = U_{0}"
+      }
+     ],
+     "units": "u<sub>C</sub> : V ; U<sub>0</sub> : V ; i : A ; t : s ; τ : s",
+     "usage": "Après ouverture du générateur, la tension du condensateur décroît exponentiellement vers zéro avec la même constante de temps τ = R·C."
+    },
+    {
+     "t": "formula",
+     "title": "Temps caractéristiques de charge",
+     "items": [
+      {
+       "math": "t_{\\mathrm{63 \\%}} = \\tau"
+      },
+      {
+       "math": "t_{\\mathrm{95 \\%}} = \\tau \\cdot \\ln 20 \\approx 3 \\cdot \\tau"
+      },
+      {
+       "math": "t_{\\mathrm{99 \\%}} = \\tau \\cdot \\ln 100 \\approx \\mathrm{4,6} \\cdot \\tau"
+      }
+     ],
+     "units": "t : s ; τ : s",
+     "usage": "Repères pratiques : 63 % après τ, 95 % après environ 3τ, 99 % après environ 4,6τ. Utilisés pour dimensionner les temporisations."
+    },
+    {
+     "t": "figure",
+     "file": "rc.svg",
+     "caption": "Schéma 07.2 — Circuit RC série. La constante de temps τ = R·C fixe la cinétique de charge et de décharge."
+    },
+    {
+     "t": "section",
+     "code": "07E",
+     "title": "Circuit RL série — régime transitoire"
+    },
+    {
+     "t": "formula",
+     "title": "Constante de temps du circuit RL",
+     "items": [
+      {
+       "math": "\\tau = \\frac{L}{R}"
+      },
+      {
+       "math": "L = \\tau \\cdot R"
+      },
+      {
+       "math": "R = \\frac{L}{\\tau}"
+      }
+     ],
+     "units": "τ : s ; L : H ; R : Ω",
+     "usage": "La constante de temps caractérise l'établissement et la coupure du courant : après τ, le courant a parcouru 63 % de sa variation."
+    },
+    {
+     "t": "formula",
+     "title": "Établissement du courant (condition initiale nulle)",
+     "items": [
+      {
+       "math": "i (t) = I \\cdot (1 - e^{-\\frac{t}{\\tau}})"
+      },
+      {
+       "math": "I = \\frac{U}{R}"
+      },
+      {
+       "math": "u_{L} (t) = U \\cdot e^{-\\frac{t}{\\tau}}"
+      }
+     ],
+     "units": "i : A ; I : A ; U : V ; u<sub>L</sub> : V ; t : s ; τ : s",
+     "usage": "À la fermeture, le courant croît exponentiellement vers I = U/R tandis que la tension aux bornes de la bobine décroît vers zéro."
+    },
+    {
+     "t": "formula",
+     "title": "Coupure du courant dans une bobine",
+     "items": [
+      {
+       "math": "i (t) = I_{0} \\cdot e^{-\\frac{t}{\\tau}}"
+      },
+      {
+       "math": "i (0) = I_{0}"
+      },
+      {
+       "math": "u_{L} = L \\cdot \\frac{d i}{d t}"
+      }
+     ],
+     "units": "i : A ; I<sub>0</sub> : A ; u<sub>L</sub> : V ; L : H ; t : s",
+     "usage": "À la coupure, le courant ne s'annule pas instantanément : la bobine maintient i(t) par une tension inverse qui peut être élevée."
+    },
+    {
+     "t": "figure",
+     "file": "rl.svg",
+     "caption": "Schéma 07.3 — Circuit RL série. La constante de temps τ = L·R⁻¹ fixe la cinétique d'établissement et de coupure."
+    },
+    {
+     "t": "section",
+     "code": "07F",
+     "title": "Circuits LC et RLC série — résonance"
+    },
+    {
+     "t": "formula",
+     "title": "Pulsation et fréquence de résonance",
+     "items": [
+      {
+       "math": "\\omega_{0} = \\frac{1}{\\sqrt{L \\cdot C}}"
+      },
+      {
+       "math": "f_{0} = \\frac{1}{2 \\pi \\cdot \\sqrt{L \\cdot C}}"
+      },
+      {
+       "math": "\\omega_{0} = 2 \\pi f_{0}"
+      }
+     ],
+     "units": "ω<sub>0</sub> : rad/s ; f<sub>0</sub> : Hz ; L : H ; C : F",
+     "usage": "À la résonance, les réactances inductive et capacitive sont égales et s'annulent dans l'impédance totale du circuit série."
+    },
+    {
+     "t": "formula",
+     "title": "Impédance et déphasage d'un RLC série",
+     "items": [
+      {
+       "math": "Z = \\sqrt{R^{2} + (X_{L} - X_{C})^{2}}"
+      },
+      {
+       "math": "X_{L} = L \\cdot \\omega"
+      },
+      {
+       "math": "X_{C} = \\frac{1}{C \\cdot \\omega}"
+      },
+      {
+       "math": "\\tan \\phi = \\frac{X_{L} - X_{C}}{R}"
+      }
+     ],
+     "units": "Z : Ω ; R : Ω ; X<sub>L</sub>, X<sub>C</sub> : Ω ; φ : rad",
+     "usage": "L'impédance est minimale à la résonance (Z = R) et le déphasage φ s'annule : tension et courant sont en phase."
+    },
+    {
+     "t": "formula",
+     "title": "Facteur de qualité du circuit RLC",
+     "items": [
+      {
+       "math": "Q = \\frac{1}{R} \\cdot \\sqrt{\\frac{L}{C}}"
+      },
+      {
+       "math": "Q = \\frac{\\omega_{0} \\cdot L}{R}"
+      },
+      {
+       "text": "à la résonance"
+      },
+      {
+       "math": "Q = \\frac{X_{L}}{R}"
+      }
+     ],
+     "units": "Q : sans unité ; R : Ω ; L : H ; C : F ; ω<sub>0</sub> : rad/s",
+     "usage": "Le facteur de qualité mesure la sélectivité du circuit : plus Q est grand, plus la résonance est aiguë et la bande passante étroite."
+    },
+    {
+     "t": "figure",
+     "file": "rlc.svg",
+     "caption": "Schéma 07.4 — Circuit RLC série. À la résonance, X<sub>L</sub> = X<sub>C</sub> et Z = R."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Circuit mixte : 1) réduire les associations série/parallèle de proche en proche (07A à 07C) ; 2) identifier la constante de temps τ pour un transitoire RC ou RL ; 3) calculer ω₀ et Z pour un régime sinusoïdal ; 4) appliquer Thévenin ou Norton si le réseau reste complexe ; 5) vérifier les lois de Kirchhoff sur le circuit réduit."
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "title": "Mécanique",
+   "subtitle": "Forces, travail, énergies, moments, rotation, passerelle électromécanique, calcul vectoriel et torseurs",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "08A",
+     "title": "Forces usuelles"
+    },
+    {
+     "t": "formula",
+     "title": "Poids d'un solide",
+     "items": [
+      {
+       "math": "P = m \\cdot g"
+      },
+      {
+       "math": "m = \\frac{P}{g}"
+      },
+      {
+       "math": "g = \\frac{P}{m}"
+      },
+      {
+       "math": "g \\approx \\mathrm{9,81 m/s²}"
+      }
+     ],
+     "units": "P : N (newton) ; m : kg ; g : m·s⁻²",
+     "usage": "Le poids est la force verticale vers le bas appliquée au centre de gravité G. La masse m est en kilogrammes, le poids P en newtons."
+    },
+    {
+     "t": "formula",
+     "title": "Frottement sec (modèle de Coulomb)",
+     "items": [
+      {
+       "math": "F_{f} = \\mu \\cdot N"
+      },
+      {
+       "math": "\\mu = \\frac{F_{f}}{N}"
+      },
+      {
+       "math": "N = \\frac{F_{f}}{\\mu}"
+      },
+      {
+       "math": "F_{f} \\leq \\mu_{s} \\cdot N"
+      }
+     ],
+     "units": "F<sub>f</sub> : N ; μ : sans unité ; N : N (réaction normale)",
+     "usage": "La force de frottement s'oppose au mouvement et sa valeur maximale est proportionnelle à la réaction normale du support."
+    },
+    {
+     "t": "formula",
+     "title": "Force de rappel d'un ressort",
+     "items": [
+      {
+       "math": "F = k \\cdot x"
+      },
+      {
+       "math": "k = \\frac{F}{x}"
+      },
+      {
+       "math": "x = \\frac{F}{k}"
+      },
+      {
+       "math": "F = - k \\cdot x"
+      },
+      {
+       "text": "(force de rappel)"
+      }
+     ],
+     "units": "F : N ; k : N/m (raideur) ; x : m (allongement ou compression)",
+     "usage": "La force du ressort est proportionnelle à sa déformation x et de sens opposé à celle-ci (force de rappel)."
+    },
+    {
+     "t": "formula",
+     "title": "Quantité de mouvement",
+     "items": [
+      {
+       "math": "\\mathbf{p} = m \\cdot \\mathbf{v}"
+      },
+      {
+       "math": "\\mathbf{v} = \\frac{\\mathbf{p}}{m}"
+      },
+      {
+       "math": "\\Delta \\mathbf{p} = \\mathbf{F} \\cdot \\Delta t"
+      }
+     ],
+     "units": "p : kg·m·s⁻¹ ; m : kg ; v : m·s⁻¹ ; F : N ; t : s",
+     "usage": "La quantité de mouvement est un vecteur. Sa variation est reliée à l'impulsion de la force extérieure."
+    },
+    {
+     "t": "section",
+     "code": "08B",
+     "title": "Travail et puissance"
+    },
+    {
+     "t": "formula",
+     "title": "Travail d'une force constante",
+     "items": [
+      {
+       "math": "W = \\mathbf{F} \\cdot \\mathbf{d} = F \\cdot d \\cdot \\cos \\theta"
+      },
+      {
+       "math": "W = F \\cdot d \\mathrm{ si} \\mathbf{F} \\mathrm{ et} \\mathbf{d} \\mathrm{ colinéaires}"
+      }
+     ],
+     "units": "W : J (joule) ; F : N ; d : m ; θ : rad",
+     "usage": "Le travail est le produit scalaire de la force et du déplacement. Seule la composante de la force dans la direction du mouvement travaille."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance moyenne et instantanée",
+     "items": [
+      {
+       "math": "P_{m} = \\frac{W}{\\Delta t}"
+      },
+      {
+       "math": "P = \\mathbf{F} \\cdot \\mathbf{v}"
+      },
+      {
+       "math": "P = F \\cdot v \\cdot \\cos \\theta"
+      }
+     ],
+     "units": "P, P<sub>m</sub> : W ; W : J ; t : s ; F : N ; v : m·s⁻¹",
+     "usage": "La puissance moyenne rapporte le travail à la durée ; la puissance instantanée est le produit scalaire force–vitesse."
+    },
+    {
+     "t": "section",
+     "code": "08C",
+     "title": "Énergies et théorème de l'énergie mécanique"
+    },
+    {
+     "t": "formula",
+     "title": "Énergie cinétique",
+     "items": [
+      {
+       "math": "E_{c} = \\frac{1}{2} \\cdot m \\cdot v^{2}"
+      },
+      {
+       "math": "v = \\sqrt{\\frac{2 \\cdot E_{c}}{m}}"
+      },
+      {
+       "math": "m = \\frac{2 \\cdot E_{c}}{v^{2}}"
+      }
+     ],
+     "units": "E<sub>c</sub> : J ; m : kg ; v : m·s⁻¹",
+     "usage": "L'énergie cinétique dépend de la masse et du carré de la vitesse. C'est l'énergie associée au mouvement du solide."
+    },
+    {
+     "t": "formula",
+     "title": "Énergies potentielles",
+     "items": [
+      {
+       "math": "E_{p} = m \\cdot g \\cdot h"
+      },
+      {
+       "math": "E_{r} = \\frac{1}{2} \\cdot k \\cdot x^{2}"
+      },
+      {
+       "math": "h = \\frac{E_{p}}{m \\cdot g}"
+      },
+      {
+       "math": "x = \\sqrt{\\frac{2 \\cdot E_{r}}{k}}"
+      }
+     ],
+     "units": "E<sub>p</sub> : J (pesanteur) ; E<sub>r</sub> : J (élastique) ; m : kg ; g : m·s⁻² ; h : m ; k : N/m ; x : m",
+     "usage": "L'énergie potentielle de pesanteur dépend de la hauteur h ; l'énergie potentielle élastique dépend de la déformation x du ressort."
+    },
+    {
+     "t": "formula",
+     "title": "Énergie mécanique et théorème",
+     "items": [
+      {
+       "math": "E_{m} = E_{c} + E_{p} + E_{r}"
+      },
+      {
+       "math": "E_{\\mathrm{m B}} = E_{\\mathrm{m A}} + W_{\\mathrm{nc}}"
+      },
+      {
+       "math": "\\Delta E_{m} = W_{\\mathrm{nc}}"
+      }
+     ],
+     "units": "E<sub>m</sub> : J ; E<sub>c</sub>, E<sub>p</sub>, E<sub>r</sub> : J ; W<sub>nc</sub> : J (travail des forces non conservatives)",
+     "usage": "En l'absence de forces non conservatives (frottements), l'énergie mécanique se conserve. Sinon, sa variation est égale au travail de ces forces."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Ne pas confondre énergie et travail : E est une grandeur d'état (joule), W est un transfert d'énergie (joule aussi, mais lié à un chemin). Le théorème s'écrit entre deux états A et B."
+    },
+    {
+     "t": "section",
+     "code": "08D",
+     "title": "Moments, couples et rotation"
+    },
+    {
+     "t": "formula",
+     "title": "Moment scalaire d'une force par rapport à un point",
+     "items": [
+      {
+       "math": "\\Gamma = F \\cdot d"
+      },
+      {
+       "math": "d = \\frac{\\Gamma}{F}"
+      },
+      {
+       "math": "F = \\frac{\\Gamma}{d}"
+      }
+     ],
+     "units": "Γ : N·m ; F : N ; d : m (bras de levier)",
+     "usage": "Le moment scalaire est le produit de la force par son bras de levier, c'est-à-dire la distance du point à la ligne d'action de la force."
+    },
+    {
+     "t": "formula",
+     "title": "Moment vectoriel d'une force",
+     "items": [
+      {
+       "math": "\\mathbf{\\Gamma}_{O} = \\mathbf{O M} \\wedge \\mathbf{F}"
+      },
+      {
+       "math": "\\Gamma = O M \\cdot F \\cdot \\sin \\alpha"
+      }
+     ],
+     "units": "Γ : N·m ; OM : m ; F : N ; α : rad (angle entre OM et F)",
+     "usage": "Le moment vectoriel est le produit vectoriel du vecteur OM et de la force. Sa direction est perpendiculaire au plan (O, M, F)."
+    },
+    {
+     "t": "figure",
+     "file": "moment.svg",
+     "caption": "Schéma 08.1 — Moment d'une force F par rapport au point O : Γ = F·d avec d le bras de levier. Version vectorielle : Γ = OM ∧ F."
+    },
+    {
+     "t": "formula",
+     "title": "Rotation autour d'un axe fixe",
+     "items": [
+      {
+       "math": "\\sum \\Gamma = J \\cdot \\alpha"
+      },
+      {
+       "math": "\\alpha = \\frac{\\sum \\Gamma}{J}"
+      },
+      {
+       "math": "J = \\sum_{i} m_{i} \\cdot r_{i}^{2}"
+      }
+     ],
+     "units": "Γ : N·m ; J : kg·m² (moment d'inertie) ; α : rad·s⁻² ; m<sub>i</sub> : kg ; r<sub>i</sub> : m",
+     "usage": "La somme des moments moteur et résistant est égale au moment d'inertie J fois l'accélération angulaire α. J dépend de la masse et de sa distance à l'axe."
+    },
+    {
+     "t": "formula",
+     "title": "Moment cinétique et énergie de rotation",
+     "items": [
+      {
+       "math": "L = J \\cdot \\omega"
+      },
+      {
+       "math": "E_{\\mathrm{c rot}} = \\frac{1}{2} \\cdot J \\cdot \\omega^{2}"
+      },
+      {
+       "math": "\\omega = \\frac{L}{J}"
+      }
+     ],
+     "units": "L : kg·m²·s⁻¹ ; J : kg·m² ; ω : rad/s ; E<sub>c rot</sub> : J",
+     "usage": "Le moment cinétique L caractérise le mouvement de rotation ; l'énergie cinétique de rotation est quadratique en vitesse angulaire."
+    },
+    {
+     "t": "formula",
+     "title": "Passerelle électromécanique (moteur)",
+     "items": [
+      {
+       "math": "\\Gamma = K_{T} \\cdot I"
+      },
+      {
+       "math": "E = K_{E} \\cdot \\omega"
+      },
+      {
+       "math": "P_{u} = \\Gamma \\cdot \\omega"
+      },
+      {
+       "math": "\\eta = \\frac{\\Gamma \\cdot \\omega}{U \\cdot I}"
+      }
+     ],
+     "units": "Γ : N·m ; K<sub>T</sub> : N·m/A ; E : V ; K<sub>E</sub> : V·s/rad ; ω : rad/s ; P<sub>u</sub> : W ; η : sans unité",
+     "usage": "Le couple moteur est proportionnel au courant et la force contre-électromotrice à la vitesse angulaire. Le rendement rapporte la puissance mécanique à la puissance électrique absorbée."
+    },
+    {
+     "t": "section",
+     "code": "08E",
+     "title": "Calcul vectoriel et torseurs"
+    },
+    {
+     "t": "formula",
+     "title": "Produit scalaire et produit vectoriel",
+     "items": [
+      {
+       "math": "\\mathbf{A} \\cdot \\mathbf{B} = A \\cdot B \\cdot \\cos \\theta"
+      },
+      {
+       "math": "\\mathbf{A} \\wedge \\mathbf{B} = A \\cdot B \\cdot \\sin \\theta \\cdot \\mathbf{n}"
+      }
+     ],
+     "units": "A, B : module des vecteurs ; θ : rad ; n : vecteur unitaire normal au plan",
+     "usage": "Le produit scalaire donne un scalaire (travail, projection) ; le produit vectoriel donne un vecteur perpendiculaire (moment, couple)."
+    },
+    {
+     "t": "formula",
+     "title": "Produit mixte et double produit vectoriel",
+     "items": [
+      {
+       "math": "V = \\mathbf{A} \\cdot (\\mathbf{B} \\wedge \\mathbf{C})"
+      },
+      {
+       "math": "\\mathbf{A} \\wedge (\\mathbf{B} \\wedge \\mathbf{C})"
+      }
+     ],
+     "units": "V : volume algébrique (m³ si A, B, C en m) ; vecteurs en unités cohérentes",
+     "usage": "Le produit mixte donne le volume du parallelepipède ; le double produit vectoriel sert à décomposer les moments et les accélérations de rotation."
+    },
+    {
+     "t": "formula",
+     "title": "Projection d'une force dans le plan (O, i, j)",
+     "items": [
+      {
+       "math": "\\mathbf{F} = F_{x} \\cdot \\mathbf{i} + F_{y} \\cdot \\mathbf{j}"
+      },
+      {
+       "math": "F_{x} = F \\cdot \\cos \\alpha"
+      },
+      {
+       "math": "F_{y} = F \\cdot \\sin \\alpha"
+      },
+      {
+       "math": "F = \\sqrt{F_{x}^{2} + F_{y}^{2}}"
+      }
+     ],
+     "units": "F : N ; F<sub>x</sub>, F<sub>y</sub> : N ; α : rad ; i, j : vecteurs unitaires",
+     "usage": "Projette une force sur les axes du repère : les composantes F<sub>x</sub> et F<sub>y</sub> sont utilisées pour appliquer le PFD axe par axe."
+    },
+    {
+     "t": "formula",
+     "title": "Relation de Varignon et torseur réduit",
+     "items": [
+      {
+       "math": "\\Gamma_{O} (\\mathbf{F}) = \\Gamma_{O} (F_{x} \\cdot \\mathbf{i}) + \\Gamma_{O} (F_{y} \\cdot \\mathbf{j})"
+      },
+      {
+       "math": "\\mathbf{T}_{O} = (\\mathbf{R}, \\mathbf{M_{O}})"
+      }
+     ],
+     "units": "Γ : N·m ; R : N (resultante) ; M<sub>O</sub> : N·m ; T : torseur",
+     "usage": "Le moment d'une force est égal à la somme des moments de ses composantes (Varignon). Le torseur réduit regroupe la résultante et le moment en O."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Produit scalaire (dot) → scalaire ; produit vectoriel (∧) → vecteur. Ne pas intervertir les deux : le travail utilise le scalaire, le moment utilise le vectoriel."
+    }
+   ]
+  },
+  {
+   "num": "09",
+   "title": "Lois de Newton",
+   "subtitle": "Forces, accélération et équilibre dans un référentiel galiléen",
+   "blocks": [
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "09A",
+     "title": "Première loi — Principe d'inertie"
+    },
+    {
+     "t": "formula",
+     "title": "Principe d'inertie",
+     "items": [
+      {
+       "math": "\\sum \\mathbf{F} = \\mathbf{0}"
+      },
+      {
+       "math": "\\mathbf{v} = \\mathrm{constant (module, direction et sens)}"
+      },
+      {
+       "math": "\\mathbf{a} = \\mathbf{0}"
+      }
+     ],
+     "units": "F : N ; v : m·s⁻¹ ; a : m·s⁻²",
+     "usage": "Si la résultante des forces extérieures est nulle, le centre d'inertie G est immobile ou se déplace en ligne droite à vitesse constante. C'est l'équilibre statique ou le mouvement rectiligne uniforme."
+    },
+    {
+     "t": "note",
+     "kind": "info",
+     "title": "POINT DE VIGILANCE",
+     "text": "La première loi n'est valable que dans un référentiel galiléen. Identifier le référentiel avant tout bilan de forces : dans un référentiel en rotation ou en accélération, des forces d'inertie apparaissent."
+    },
+    {
+     "t": "section",
+     "code": "09B",
+     "title": "Deuxième loi — Principe fondamental de la dynamique (PFD)"
+    },
+    {
+     "t": "formula",
+     "title": "Principe fondamental de la dynamique",
+     "items": [
+      {
+       "math": "\\sum \\mathbf{F} = m \\cdot \\mathbf{a}"
+      },
+      {
+       "math": "\\sum F_{x} = m \\cdot a_{x}"
+      },
+      {
+       "math": "\\sum F_{y} = m \\cdot a_{y}"
+      },
+      {
+       "math": "\\sum F_{z} = m \\cdot a_{z}"
+      }
+     ],
+     "units": "F : N ; m : kg ; a : m·s⁻²",
+     "usage": "Dans un référentiel galiléen, la résultante des forces extérieures produit l'accélération du centre d'inertie G. Faire le bilan des forces, choisir les axes, projeter puis appliquer le PFD."
+    },
+    {
+     "t": "formula",
+     "title": "Forme générale avec la quantité de mouvement",
+     "items": [
+      {
+       "math": "\\sum \\mathbf{F} = \\frac{d \\mathbf{p}}{d t}"
+      },
+      {
+       "math": "\\mathbf{p} = m \\cdot \\mathbf{v}"
+      },
+      {
+       "math": "\\sum \\mathbf{F} = m \\cdot \\frac{d \\mathbf{v}}{d t}"
+      },
+      {
+       "text": "si m constant"
+      }
+     ],
+     "units": "F : N ; p : kg·m·s⁻¹ ; v : m·s⁻¹ ; t : s",
+     "usage": "Version la plus générale du PFD, valable aussi pour une masse variable (fusée, chaîne qui s'enroule). Pour m constant, on retrouve ΣF = m·a."
+    },
+    {
+     "t": "figure",
+     "file": "newton.svg",
+     "caption": "Schéma 09.1 — Solide isolé avec G au centre : P vertical vers le bas, réaction normale verticale vers le haut, F horizontal vers la droite, frottement f vers la gauche, accélération a en diagonal."
+    },
+    {
+     "t": "section",
+     "code": "09C",
+     "title": "Troisième loi — Principes des actions réciproques"
+    },
+    {
+     "t": "formula",
+     "title": "Actions réciproques",
+     "items": [
+      {
+       "math": "\\mathbf{F}_{A \\rightarrow B} = - \\mathbf{F}_{B \\rightarrow A}"
+      },
+      {
+       "math": "\\mathbf{F}_{A \\rightarrow B} + \\mathbf{F}_{B \\rightarrow A} = \\mathbf{0}"
+      }
+     ],
+     "units": "F : N",
+     "usage": "Si A exerce une force sur B, B exerce sur A une force de même intensité, de même direction et de sens opposé. Ces forces s'appliquent à des solides différents : ne pas les additionner dans un même bilan."
+    },
+    {
+     "t": "section",
+     "code": "09D",
+     "title": "Lien avec les équations horaires du mouvement"
+    },
+    {
+     "t": "formula",
+     "title": "Passage acceleration → vitesse → position (accélération constante)",
+     "items": [
+      {
+       "math": "v (t) = v_{0} + a \\cdot t"
+      },
+      {
+       "math": "x (t) = x_{0} + v_{0} \\cdot t + \\frac{1}{2} \\cdot a \\cdot t^{2}"
+      },
+      {
+       "math": "v^{2} = v_{0}^{2} + 2 \\cdot a \\cdot (x - x_{0})"
+      }
+     ],
+     "units": "v, v<sub>0</sub> : m·s⁻¹ ; x, x<sub>0</sub> : m ; a : m·s⁻² ; t : s",
+     "usage": "Après avoir trouvé une accélération constante a avec le PFD, ces équations horaires (chapitre 10) donnent directement la vitesse et la position en fonction du temps."
+    },
+    {
+     "t": "formula",
+     "title": "Projection du PFD et résolution type",
+     "items": [
+      {
+       "text": "1) solid isolé   2) bilan des forces   3) axe positif   4) projection   5) calcul de a   6) équations horaires"
+      }
+     ],
+     "units": "Méthode en 6 étapes, sans unité",
+     "usage": "Séquence de résolution obligatoire pour tout problème de dynamique : le schéma du solide isolé précède toujours le calcul."
+    },
+    {
+     "t": "section",
+     "code": "09E",
+     "title": "Applications types"
+    },
+    {
+     "t": "formula",
+     "title": "Chute libre verticale sans frottement",
+     "items": [
+      {
+       "math": "\\sum \\mathbf{F} = \\mathbf{P}"
+      },
+      {
+       "math": "a = g"
+      },
+      {
+       "math": "a \\approx \\mathrm{9,81 m/s²} \\mathrm{vers le bas}"
+      }
+     ],
+     "units": "a, g : m·s⁻² ; P : N ; m : kg",
+     "usage": "Sans frottement, seul le poids agit : l'accélération est g, indépendante de la masse. Axe vertical positif choi vers le bas."
+    },
+    {
+     "t": "formula",
+     "title": "Chute libre avec frottement",
+     "items": [
+      {
+       "math": "\\sum \\mathbf{F} = \\mathbf{P} + \\mathbf{f}"
+      },
+      {
+       "math": "a = g - \\frac{f}{m}"
+      },
+      {
+       "math": "f = k \\cdot v^{2}"
+      },
+      {
+       "text": "modèle quadratique"
+      }
+     ],
+     "units": "f, P : N ; m : kg ; a, g : m·s⁻² ; k : kg/m",
+     "usage": "Le frottement f s'oppose au mouvement vers le bas : l'accélération est inférieure à g et tend vers zéro quand f compense le poids (vitesse terminale)."
+    },
+    {
+     "t": "formula",
+     "title": "Mouvement sur plan incliné",
+     "items": [
+      {
+       "math": "a = g \\cdot \\sin \\alpha - \\frac{f}{m}"
+      },
+      {
+       "math": "N = m \\cdot g \\cdot \\cos \\alpha"
+      },
+      {
+       "math": "f = \\mu \\cdot N"
+      }
+     ],
+     "units": "a : m·s⁻² ; α : rad ; N, f : N ; m : kg ; g : m·s⁻²",
+     "usage": "Sur un plan incliné d'angle α, la composante du poids le long de la pente est m·g·sin α et la réaction normale m·g·cos α."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "La masse m est en kilogrammes (kg) ; le poids P est une force en newtons (N). Ne jamais écrire P = m : la relation correcte est P = m·g. De même, ne pas oublier de projeter les forces avant d'appliquer ΣF = m·a."
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Géométrie, mouvements et cinématique du point",
+   "subtitle": "Distances, trigonométrie, repères, MRU, MRUV, freinage, arrêt et mouvements circulaires",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "10A",
+     "title": "Géométrie du point et du cercle"
+    },
+    {
+     "t": "formula",
+     "title": "Distance entre deux points",
+     "items": [
+      {
+       "math": "d = \\sqrt{(x_{B} - x_{A})^{2} + (y_{B} - y_{A})^{2}}"
+      },
+      {
+       "math": "\\Delta x = x_{B} - x_{A}"
+      },
+      {
+       "math": "\\Delta y = y_{B} - y_{A}"
+      }
+     ],
+     "units": "d, x, y : m",
+     "usage": "La distance est la longueur du segment reliant A et B, obtenue par le théorème de Pythagore sur les déplacements en x et en y."
+    },
+    {
+     "t": "formula",
+     "title": "Trigonométrie dans un triangle rectangle",
+     "items": [
+      {
+       "math": "\\sin \\alpha = \\frac{\\mathrm{côté opposé}}{\\mathrm{hypoténuse}}"
+      },
+      {
+       "math": "\\cos \\alpha = \\frac{\\mathrm{côté adjacent}}{\\mathrm{hypoténuse}}"
+      },
+      {
+       "math": "\\tan \\alpha = \\frac{\\mathrm{opposé}}{\\mathrm{adjacent}}"
+      },
+      {
+       "math": "\\sin ^{2} \\alpha + \\cos ^{2} \\alpha = 1"
+      }
+     ],
+     "units": "α : rad ou ° ; rapports sans unité",
+     "usage": "Permet de relier angles, longueurs et projections : base de la décomposition des forces et des vitesses."
+    },
+    {
+     "t": "formula",
+     "title": "Cercle : périmètre, aire et arc",
+     "items": [
+      {
+       "math": "P = 2 \\pi \\cdot r"
+      },
+      {
+       "math": "A = \\pi \\cdot r^{2}"
+      },
+      {
+       "math": "L_{\\mathrm{arc}} = r \\cdot \\theta"
+      },
+      {
+       "math": "\\theta = \\frac{L_{\\mathrm{arc}}}{r}"
+      }
+     ],
+     "units": "P : m ; A : m² ; r : m ; L<sub>arc</sub> : m ; θ : rad (obligatoirement en radians pour l'arc)",
+     "usage": "Le périmètre et l'aire du cercle dépendent du rayon r ; la longueur d'arc L<sub>arc</sub> sous-tendant un angle θ en radians vaut r·θ."
+    },
+    {
+     "t": "section",
+     "code": "10B",
+     "title": "Repères de cinématique du point"
+    },
+    {
+     "t": "figure",
+     "file": "reperes.svg",
+     "caption": "Schéma 10.1 — Repères cartésien (x, y), polaire (r, θ) et de Frenet (T, N) pour décrire le mouvement d'un point M."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Repère",
+      "Coordonnées",
+      "Usage",
+      "Vecteurs"
+     ],
+     "rows": [
+      [
+       "Cartésien",
+       "x, y",
+       "Mouvements rectilignes, projections",
+       "i, j fixes"
+      ],
+      [
+       "Polaire",
+       "r, θ",
+       "Trajectoires circulaires, rotation",
+       "e<sub>r</sub>, e<sub>θ</sub> tournants"
+      ],
+      [
+       "Frenet",
+       "abscisse curviligne",
+       "Trajectoires quelconques",
+       "T tangent, N normal"
+      ]
+     ],
+     "ncols": 4
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "formula",
+     "title": "Passage cartésien ↔ polaire",
+     "items": [
+      {
+       "math": "x = r \\cdot \\cos \\theta"
+      },
+      {
+       "math": "y = r \\cdot \\sin \\theta"
+      },
+      {
+       "math": "r = \\sqrt{x^{2} + y^{2}}"
+      },
+      {
+       "math": "\\tan \\theta = \\frac{y}{x}"
+      }
+     ],
+     "units": "x, y, r : m ; θ : rad",
+     "usage": "Ces relations permettent de convertir les coordonnées d'un point d'un repère à l'autre et de calculer la distance à l'origine."
+    },
+    {
+     "t": "formula",
+     "title": "Repère de Frenet",
+     "items": [
+      {
+       "math": "\\mathbf{T} = \\frac{d \\mathbf{O M}}{d s}"
+      },
+      {
+       "math": "\\mathbf{a} = a_{t} \\cdot \\mathbf{T} + a_{n} \\cdot \\mathbf{N}"
+      },
+      {
+       "math": "a_{n} = \\frac{v^{2}}{\\rho}"
+      }
+     ],
+     "units": "T : vecteur tangent unitaire ; N : vecteur normal unitaire ; s : m (abscisse curviligne) ; a<sub>t</sub>, a<sub>n</sub> : m·s⁻² ; ρ : m (rayon de courbure)",
+     "usage": "Le repère de Frenet suit la trajectoire : T est tangent au mouvement, N pointe vers le centre de courbure. La composante normale a<sub>n</sub> décrit le changement de direction."
+    },
+    {
+     "t": "section",
+     "code": "10C",
+     "title": "Cinématique du point : vitesse et accélération"
+    },
+    {
+     "t": "formula",
+     "title": "Vecteur position, vitesse et accélération",
+     "items": [
+      {
+       "math": "\\mathbf{v} = \\frac{d \\mathbf{O M}}{d t}"
+      },
+      {
+       "math": "\\mathbf{a} = \\frac{d \\mathbf{v}}{d t}"
+      },
+      {
+       "math": "\\mathbf{a} = \\frac{d^{2} \\mathbf{O M}}{d t^{2}}"
+      }
+     ],
+     "units": "OM : m ; v : m·s⁻¹ ; a : m·s⁻² ; t : s",
+     "usage": "La vitesse est la dérivée du vecteur position par rapport au temps ; l'accélération est la dérivée de la vitesse. Les vecteurs vitesse et accélération sont tangents à la trajectoire pour la vitesse."
+    },
+    {
+     "t": "formula",
+     "title": "Composantes dans le repère polaire",
+     "items": [
+      {
+       "math": "v_{r} = \\frac{d r}{d t}"
+      },
+      {
+       "math": "v_{\\theta} = r \\cdot \\frac{d \\theta}{d t}"
+      },
+      {
+       "math": "v^{2} = v_{r}^{2} + v_{\\theta}^{2}"
+      }
+     ],
+     "units": "v<sub>r</sub> : m·s⁻¹ (radiale) ; v<sub>θ</sub> : m·s⁻¹ (orthoradiale) ; r : m ; θ : rad ; t : s",
+     "usage": "En coordonnées polaires, la vitesse se décompose en composante radiale et composante orthogonale à r. Utile pour les trajectoires curviles."
+    },
+    {
+     "t": "section",
+     "code": "10D",
+     "title": "Mouvements rectilignes : MRU et MRUV"
+    },
+    {
+     "t": "formula",
+     "title": "Mouvement rectiligne uniforme (MRU)",
+     "items": [
+      {
+       "math": "v = \\mathrm{constant}"
+      },
+      {
+       "math": "a = 0"
+      },
+      {
+       "math": "x (t) = x_{0} + v \\cdot t"
+      },
+      {
+       "math": "x - x_{0} = v \\cdot t"
+      }
+     ],
+     "units": "v : m·s⁻¹ ; a : m·s⁻² ; x, x<sub>0</sub> : m ; t : s",
+     "usage": "En MRU, la vitesse est constante : la position est une fonction affine du temps et le graphique x(t) est une droite."
+    },
+    {
+     "t": "formula",
+     "title": "Mouvement rectiligne uniformément varié (MRUV)",
+     "items": [
+      {
+       "math": "v (t) = v_{0} + a \\cdot t"
+      },
+      {
+       "math": "x (t) = x_{0} + v_{0} \\cdot t + \\frac{1}{2} \\cdot a \\cdot t^{2}"
+      },
+      {
+       "math": "v^{2} = v_{0}^{2} + 2 \\cdot a \\cdot (x - x_{0})"
+      }
+     ],
+     "units": "v, v<sub>0</sub> : m·s⁻¹ ; x, x<sub>0</sub> : m ; a : m·s⁻² ; t : s",
+     "usage": "En MRUV, l'accélération a est constante : x(t) est un polynôme du second degré, v(t) une fonction affine et a(t) constant. Accéléré si a et v de même signe, décéléré sinon."
+    },
+    {
+     "t": "formula",
+     "title": "Grandeurs globales et vitesses moyenne",
+     "items": [
+      {
+       "math": "v_{m} = \\frac{\\Delta x}{\\Delta t}"
+      },
+      {
+       "math": "v_{m} = \\frac{x_{B} - x_{A}}{t_{B} - t_{A}}"
+      },
+      {
+       "math": "d_{\\mathrm{tot}} = \\sum_{i} d_{i}"
+      },
+      {
+       "math": "\\Delta x = x_{B} - x_{A}"
+      }
+     ],
+     "units": "v<sub>m</sub> : m·s⁻¹ ; x : m ; t : s ; d<sub>tot</sub> : m",
+     "usage": "La vitesse moyenne est le rapport du déplacement à la durée. La distance totale est la somme des longueurs parcourues, toujours positive, contrairement au déplacement algébrique."
+    },
+    {
+     "t": "formula",
+     "title": "Freinage et distance d'arrêt",
+     "items": [
+      {
+       "math": "d_{\\mathrm{frein}} = \\frac{v_{0}^{2}}{2 \\cdot a_{\\mathrm{frein}}}"
+      },
+      {
+       "math": "d_{réaction} = v_{0} \\cdot t_{r}"
+      },
+      {
+       "math": "d_{arrêt} = d_{réaction} + d_{\\mathrm{frein}}"
+      },
+      {
+       "math": "a_{\\mathrm{frein}} = \\frac{v_{0}^{2}}{2 \\cdot d_{\\mathrm{frein}}}"
+      }
+     ],
+     "units": "d<sub>frein</sub>, d<sub>réaction</sub>, d<sub>arrêt</sub> : m ; v<sub>0</sub> : m·s⁻¹ ; a<sub>frein</sub> : m·s⁻² ; t<sub>r</sub> : s",
+     "usage": "La distance de freinage dépend du carré de la vitesse initiale ; la distance d'arrêt ajoute la distance parcourue pendant le temps de réaction du conducteur."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Méthode du demi-tour en 3 étapes : 1) choisir l'origine et l'axe positif, noter x<sub>0</sub> et v<sub>0</sub> ; 2) exprimer x(t) et v(t) avec a constant, puis chercher le temps où v s'annule ou où x revient à l'origine ; 3) en déduire la distance parcourue et la vitesse au retour. Ne pas oublier que le demi-tour implique un changement de sens de v."
+    },
+    {
+     "t": "section",
+     "code": "10E",
+     "title": "Mouvements circulaires : MCU et MCUV"
+    },
+    {
+     "t": "figure",
+     "file": "circulaire.svg",
+     "caption": "Schéma 10.2 — Mouvement circulaire : R est le rayon, v la vitesse tangentielle et a l'accélération normale dirigée vers le centre O."
+    },
+    {
+     "t": "formula",
+     "title": "Mouvement circulaire uniforme (MCU)",
+     "items": [
+      {
+       "math": "v = R \\cdot \\omega = \\mathrm{constant}"
+      },
+      {
+       "math": "\\omega = \\frac{2 \\pi}{T} = 2 \\pi \\cdot f"
+      },
+      {
+       "math": "a_{n} = \\frac{v^{2}}{R} = R \\cdot \\omega^{2}"
+      },
+      {
+       "math": "a_{t} = 0"
+      }
+     ],
+     "units": "v : m·s⁻¹ ; R : m ; ω : rad/s ; T : s ; f : Hz ; a<sub>n</sub> : m·s⁻²",
+     "usage": "En MCU, la vitesse tangentielle est constante en module mais change de direction : il existe une accélération normale a<sub>n</sub> dirigée vers le centre, sans accélération tangentielle."
+    },
+    {
+     "t": "formula",
+     "title": "Mouvement circulaire uniformément varié (MCUV)",
+     "items": [
+      {
+       "math": "\\omega (t) = \\omega_{0} + \\alpha \\cdot t"
+      },
+      {
+       "math": "\\theta (t) = \\theta_{0} + \\omega_{0} \\cdot t + \\frac{1}{2} \\cdot \\alpha \\cdot t^{2}"
+      },
+      {
+       "math": "v = R \\cdot \\omega"
+      },
+      {
+       "math": "a_{t} = R \\cdot \\alpha"
+      },
+      {
+       "math": "a_{n} = R \\cdot \\omega^{2}"
+      }
+     ],
+     "units": "ω, ω<sub>0</sub> : rad/s ; α : rad·s⁻² ; θ, θ<sub>0</sub> : rad ; t : s ; v : m·s⁻¹ ; a<sub>t</sub>, a<sub>n</sub> : m·s⁻²",
+     "usage": "En MCUV, l'accélération angulaire α est constante : la vitesse angulaire varie linéairement, l'angle est un polynôme du second degré et il existe une accélération tangentielle a<sub>t</sub> en plus de a<sub>n</sub>."
+    }
+   ]
+  },
+  {
+   "num": "11",
+   "title": "Thermique",
+   "subtitle": "Chaleur sensible et latente, capacité thermique, puissance, conduction et rendement",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "11A",
+     "title": "Chaleur sensible et capacité thermique"
+    },
+    {
+     "t": "formula",
+     "title": "Chaleur sensible d'un corps",
+     "items": [
+      {
+       "math": "Q = m \\cdot c \\cdot \\Delta T"
+      },
+      {
+       "math": "\\Delta T = \\frac{Q}{m \\cdot c}"
+      },
+      {
+       "math": "m = \\frac{Q}{c \\cdot \\Delta T}"
+      },
+      {
+       "math": "c = \\frac{Q}{m \\cdot \\Delta T}"
+      }
+     ],
+     "units": "Q : J ; m : kg ; c : J·(kg·K)⁻¹ ; ΔT : K",
+     "usage": "La chaleur sensible fait varier la température d'un corps sans changement d'état. ΔT = T<sub>final</sub> − T<sub>initial</sub>, en kelvins ou en degrés Celsius (écarts identiques)."
+    },
+    {
+     "t": "formula",
+     "title": "Capacité thermique globale",
+     "items": [
+      {
+       "math": "Q = C \\cdot \\Delta T"
+      },
+      {
+       "math": "C = \\frac{Q}{\\Delta T}"
+      },
+      {
+       "math": "\\Delta T = \\frac{Q}{C}"
+      },
+      {
+       "math": "C = m \\cdot c \\mathrm{ (corps homogène)}"
+      }
+     ],
+     "units": "Q : J ; C : J/K ; ΔT : K ; m : kg ; c : J·(kg·K)⁻¹",
+     "usage": "La capacité thermique C caractérise la capacité globale d'un système (corps + contenant) à stocker de la chaleur. Pour un corps homogène, C = m·c."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "Ne pas confondre la chaleur Q (en joules) et la température T (en kelvins ou °C). La capacité massique c s'exprime en J·(kg·K)⁻¹ et la capacité globale C en J/K : elles ne s'inversent pas sans la masse."
+    },
+    {
+     "t": "section",
+     "code": "11B",
+     "title": "Chaleur latente et changement d'état"
+    },
+    {
+     "t": "formula",
+     "title": "Chaleur latente",
+     "items": [
+      {
+       "math": "Q = m \\cdot L"
+      },
+      {
+       "math": "m = \\frac{Q}{L}"
+      },
+      {
+       "math": "L = \\frac{Q}{m}"
+      },
+      {
+       "math": "Q = m \\cdot L_{v} \\mathrm{ (vaporisation)}"
+      },
+      {
+       "math": "Q = m \\cdot L_{f} \\mathrm{ (fusion)}"
+      }
+     ],
+     "units": "Q : J ; m : kg ; L, L<sub>v</sub>, L<sub>f</sub> : J/kg",
+     "usage": "La chaleur latente est absorbée ou cédée sans variation de température pendant un changement d'état : fusion, vaporisation, solidification, liquéfaction."
+    },
+    {
+     "t": "formula",
+     "title": "Bilan thermique avec changement d'état",
+     "items": [
+      {
+       "math": "Q_{\\mathrm{tot}} = m \\cdot c \\cdot \\Delta T + m \\cdot L"
+      },
+      {
+       "math": "Q_{\\mathrm{froid}} = m \\cdot c \\cdot (T_{état} - T_{\\mathrm{init}})"
+      },
+      {
+       "math": "Q_{\\mathrm{chauffe}} = m \\cdot c \\cdot (T_{\\mathrm{final}} - T_{état})"
+      }
+     ],
+     "units": "Q<sub>tot</sub> : J ; m : kg ; c : J·(kg·K)⁻¹ ; L : J/kg ; températures en K",
+     "usage": "Pour chauffer un corps jusqu'à un changement d'état puis le transformer, on additionne la chaleur sensible et la chaleur latente. Les températures doivent être homogènes en unité."
+    },
+    {
+     "t": "section",
+     "code": "11C",
+     "title": "Puissance thermique et conduction"
+    },
+    {
+     "t": "formula",
+     "title": "Puissance thermique",
+     "items": [
+      {
+       "math": "P = \\frac{Q}{t}"
+      },
+      {
+       "math": "Q = P \\cdot t"
+      },
+      {
+       "math": "t = \\frac{Q}{P}"
+      }
+     ],
+     "units": "P : W ; Q : J ; t : s",
+     "usage": "La puissance thermique est le débit de transfert de chaleur : elle relie l'énergie échangée à la durée du transfert."
+    },
+    {
+     "t": "formula",
+     "title": "Conduction thermique (loi de Fourier)",
+     "items": [
+      {
+       "math": "P = \\lambda \\cdot S \\cdot \\frac{\\Delta T}{e}"
+      },
+      {
+       "math": "\\lambda = \\frac{P \\cdot e}{S \\cdot \\Delta T}"
+      },
+      {
+       "math": "R_{\\mathrm{th}} = \\frac{e}{\\lambda \\cdot S}"
+      },
+      {
+       "math": "\\Delta T = R_{\\mathrm{th}} \\cdot P"
+      }
+     ],
+     "units": "P : W ; λ : W·(m·K)⁻¹ ; S : m² ; e : m ; ΔT : K ; R<sub>th</sub> : K/W",
+     "usage": "Le flux conducteur à travers une paroi dépend de la conductivité λ, de la surface S, de l'épaisseur e et de l'écart de température. R<sub>th</sub> est la résistance thermique de la paroi."
+    },
+    {
+     "t": "section",
+     "code": "11D",
+     "title": "Rendement thermique et pertes"
+    },
+    {
+     "t": "formula",
+     "title": "Rendement thermique",
+     "items": [
+      {
+       "math": "\\eta = \\frac{Q_{\\mathrm{utile}}}{Q_{absorbée}}"
+      },
+      {
+       "math": "\\eta = \\frac{P_{u}}{P_{\\mathrm{abs}}}"
+      },
+      {
+       "math": "\\eta = \\frac{Q_{\\mathrm{utile}}}{Q_{\\mathrm{utile}} + Q_{\\mathrm{pertes}}}"
+      }
+     ],
+     "units": "η : sans unité ; Q : J ; P : W",
+     "usage": "Le rendement thermique compare la chaleur utile à la chaleur absorbée ou fournie. Il est toujours inférieur à 1 pour un système réel."
+    },
+    {
+     "t": "formula",
+     "title": "Pertes thermiques",
+     "items": [
+      {
+       "math": "P_{\\mathrm{pertes}} = P_{\\mathrm{abs}} - P_{u}"
+      },
+      {
+       "math": "Q_{\\mathrm{pertes}} = Q_{\\mathrm{abs}} - Q_{\\mathrm{utile}}"
+      },
+      {
+       "math": "P_{\\mathrm{abs}} = P_{u} + P_{\\mathrm{pertes}}"
+      }
+     ],
+     "units": "P<sub>pertes</sub>, P<sub>abs</sub>, P<sub>u</sub> : W ; Q<sub>pertes</sub>, Q<sub>abs</sub>, Q<sub>utile</sub> : J",
+     "usage": "Les pertes thermiques sont la différence entre l'énergie absorbée et l'énergie utile : conduction à travers les parois, convection, rayonnement."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Pour réduire les pertes : augmenter la résistance thermique R<sub>th</sub> (isoler, augmenter e, diminuer λ) ou réduire l'écart ΔT imposé. La puissance perdue est proportionnelle à ΔT·R<sub>th</sub>⁻¹."
+    }
+   ]
+  },
+  {
+   "num": "12",
+   "title": "Hydraulique",
+   "subtitle": "Pression, hydrostatique, débits volumique et massique, puissance hydraulique et absorbée",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "12A",
+     "title": "Pression et hydrostatique"
+    },
+    {
+     "t": "formula",
+     "title": "Pression",
+     "items": [
+      {
+       "math": "p = \\frac{F}{S}"
+      },
+      {
+       "math": "F = p \\cdot S"
+      },
+      {
+       "math": "S = \\frac{F}{p}"
+      },
+      {
+       "math": "1 \\mathrm{Pa} = 1 \\mathrm{N/m²}"
+      }
+     ],
+     "units": "p : Pa (pascal) ; F : N ; S : m²",
+     "usage": "La pression est la force répartie sur une surface. Elle est utilisée en hydraulique pour caractériser l'état d'un fluide."
+    },
+    {
+     "t": "formula",
+     "title": "Pression hydrostatique",
+     "items": [
+      {
+       "math": "p = p_{0} + \\rho \\cdot g \\cdot h"
+      },
+      {
+       "math": "\\Delta p = \\rho \\cdot g \\cdot h"
+      },
+      {
+       "math": "h = \\frac{\\Delta p}{\\rho \\cdot g}"
+      },
+      {
+       "math": "\\rho = \\frac{\\Delta p}{g \\cdot h}"
+      }
+     ],
+     "units": "p, p<sub>0</sub> : Pa ; ρ : kg/m³ ; g : m·s⁻² ; h : m ; Δp : Pa",
+     "usage": "La pression dans un fluide au repos croît avec la profondeur h. p<sub>0</sub> est la pression de surface (souvent atmosphérique) et Δp la pression due à la colonne de fluide."
+    },
+    {
+     "t": "figure",
+     "file": "hydraulique.svg",
+     "caption": "Schéma 12.1 — Réservoir ouvert : la pression à la profondeur h vaut p = p₀ + ρ·g·h. Dans la conduite de section S, le débit vaut Q = S·v."
+    },
+    {
+     "t": "section",
+     "code": "12B",
+     "title": "Débits volumique et massique"
+    },
+    {
+     "t": "formula",
+     "title": "Débit volumique",
+     "items": [
+      {
+       "math": "Q_{v} = S \\cdot v"
+      },
+      {
+       "math": "v = \\frac{Q_{v}}{S}"
+      },
+      {
+       "math": "S = \\frac{Q_{v}}{v}"
+      },
+      {
+       "math": "Q_{v} = \\frac{V}{t}"
+      }
+     ],
+     "units": "Q<sub>v</sub> : m³/s ; S : m² ; v : m·s⁻¹ ; V : m³ ; t : s",
+     "usage": "Le débit volumique est le volume de fluide qui traverse une section S par seconde à la vitesse v. Il s'exprime aussi en m³/h ou L/min avec conversion."
+    },
+    {
+     "t": "formula",
+     "title": "Débit massique",
+     "items": [
+      {
+       "math": "Q_{m} = \\rho \\cdot Q_{v}"
+      },
+      {
+       "math": "Q_{v} = \\frac{Q_{m}}{\\rho}"
+      },
+      {
+       "math": "\\rho = \\frac{Q_{m}}{Q_{v}}"
+      },
+      {
+       "math": "Q_{m} = \\rho \\cdot S \\cdot v"
+      }
+     ],
+     "units": "Q<sub>m</sub> : kg/s ; ρ : kg/m³ ; Q<sub>v</sub> : m³/s ; S : m² ; v : m·s⁻¹",
+     "usage": "Le débit massique est la masse de fluide transportée par seconde. Il est relié au débit volumique par la masse volumique du fluide."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Ne pas confondre débit volumique Q<sub>v</sub> (m³/s) et débit massique Q<sub>m</sub> (kg/s) : la conversion passe par la masse volumique ρ du fluide, qui varie avec la température pour les liquides et fortement pour les gaz."
+    },
+    {
+     "t": "section",
+     "code": "12C",
+     "title": "Puissances hydraulique et absorbée"
+    },
+    {
+     "t": "formula",
+     "title": "Puissance hydraulique utile",
+     "items": [
+      {
+       "math": "P_{h} = \\rho \\cdot g \\cdot Q_{v} \\cdot H"
+      },
+      {
+       "math": "H = \\frac{P_{h}}{\\rho \\cdot g \\cdot Q_{v}}"
+      },
+      {
+       "math": "Q_{v} = \\frac{P_{h}}{\\rho \\cdot g \\cdot H}"
+      }
+     ],
+     "units": "P<sub>h</sub> : W ; ρ : kg/m³ ; g : m·s⁻² ; Q<sub>v</sub> : m³/s ; H : m (hauteur manométrique)",
+     "usage": "La puissance hydraulique utile est la puissance fournie au fluide pour élever un débit Q<sub>v</sub> d'une hauteur manométrique H. H n'est pas la pression : P<sub>h</sub> = Q<sub>v</sub>·Δp pour une pompe."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance absorbée par la pompe",
+     "items": [
+      {
+       "math": "P_{\\mathrm{abs}} = \\frac{P_{h}}{\\eta}"
+      },
+      {
+       "math": "\\eta = \\frac{P_{h}}{P_{\\mathrm{abs}}}"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = P_{\\mathrm{abs}} - P_{h}"
+      },
+      {
+       "math": "P_{\\mathrm{abs}} = P_{h} + P_{\\mathrm{pertes}}"
+      }
+     ],
+     "units": "P<sub>abs</sub>, P<sub>h</sub>, P<sub>pertes</sub> : W ; η : sans unité",
+     "usage": "La pompe absorbe une puissance électrique ou mécanique supérieure à la puissance hydraulique utile : le solde est dissipé en pertes (frottements, fuites, chauffe)."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "Convertir les débits en m³/s et les hauteurs en mètres avant d'appliquer P<sub>h</sub> = ρ·g·Q<sub>v</sub>·H. Un débit en L/min se convertit par 1 L/min = 1,667 × 10⁻⁵ m³/s."
+    }
+   ]
+  },
+  {
+   "num": "13",
+   "title": "Rendements et bilans en cascade",
+   "subtitle": "Rendement unitaire, pertes et chaîne de conversion d'énergie",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "13A",
+     "title": "Rendement unitaire et pertes"
+    },
+    {
+     "t": "formula",
+     "title": "Rendement unitaire",
+     "items": [
+      {
+       "math": "\\eta = \\frac{P_{\\mathrm{utile}}}{P_{absorbée}}"
+      },
+      {
+       "math": "\\eta = \\frac{P_{u}}{P_{\\mathrm{abs}}}"
+      },
+      {
+       "math": "P_{\\mathrm{abs}} = \\frac{P_{\\mathrm{utile}}}{\\eta}"
+      },
+      {
+       "math": "P_{\\mathrm{utile}} = \\eta \\cdot P_{\\mathrm{abs}}"
+      }
+     ],
+     "units": "η : sans unité ; P<sub>utile</sub>, P<sub>absorbée</sub> : W",
+     "usage": "Le rendement unitaire compare la puissance utile à la puissance absorbée par un composant ou un sous-système. Il est sans unité et toujours inférieur à 1."
+    },
+    {
+     "t": "formula",
+     "title": "Pertes et bilan de puissance",
+     "items": [
+      {
+       "math": "P_{\\mathrm{pertes}} = P_{absorbée} - P_{\\mathrm{utile}}"
+      },
+      {
+       "math": "P_{absorbée} = P_{\\mathrm{utile}} + P_{\\mathrm{pertes}}"
+      },
+      {
+       "math": "P_{\\mathrm{pertes}} = P_{\\mathrm{abs}} (1 - \\eta)"
+      }
+     ],
+     "units": "P<sub>pertes</sub>, P<sub>absorbée</sub>, P<sub>utile</sub> : W ; η : sans unité",
+     "usage": "Les pertes sont la différence entre la puissance absorbée et la puissance utile. Elles sont proportionnelles à l'absorbée pour un rendement donné."
+    },
+    {
+     "t": "section",
+     "code": "13B",
+     "title": "Rendement global en cascade"
+    },
+    {
+     "t": "formula",
+     "title": "Rendement global d'une chaîne de conversion",
+     "items": [
+      {
+       "math": "\\eta_{\\mathrm{global}} = \\prod_{i=1}^{n} \\eta_{i}"
+      },
+      {
+       "math": "\\eta_{\\mathrm{global}} = \\eta_{1} \\cdot \\eta_{2} \\cdot \\dots \\cdot \\eta_{n}"
+      },
+      {
+       "math": "\\eta_{\\mathrm{global}} = \\frac{P_{\\mathrm{utile}}}{P_{absorbée}}"
+      }
+     ],
+     "units": "η<sub>global</sub>, η<sub>i</sub> : sans unité ; P<sub>utile</sub>, P<sub>absorbée</sub> : W",
+     "usage": "Dans une cascade d'éléments en série, chaque élément ne restitue qu'une fraction de la puissance reçue : les rendements se multiplient."
+    },
+    {
+     "t": "formula",
+     "title": "Puissance utile globale et puissances intermédiaires",
+     "items": [
+      {
+       "math": "P_{\\mathrm{utile}} = \\eta_{\\mathrm{global}} \\cdot P_{absorbée}"
+      },
+      {
+       "math": "P_{absorbée} = \\frac{P_{\\mathrm{utile}}}{\\eta_{\\mathrm{global}}}"
+      },
+      {
+       "math": "P_{\\mathrm{utile,k}} = \\eta_{k} \\cdot P_{entrée,k}"
+      }
+     ],
+     "units": "P<sub>utile</sub>, P<sub>absorbée</sub> : W ; η<sub>global</sub>, η<sub>k</sub> : sans unité ; P<sub>entrée,k</sub> : W",
+     "usage": "La puissance utile globale est le produit de la puissance absorbée par le rendement global. Les puissances intermédiaires se calculent élément par élément de l'amont vers l'aval."
+    },
+    {
+     "t": "figure",
+     "file": "cascade.svg",
+     "caption": "Schéma 13.1 — Chaîne de conversion en cascade : la puissance absorbée traverse plusieurs éléments de rendements η₁, η₂, η₃ et devient la puissance utile globale."
+    },
+    {
+     "t": "formula",
+     "title": "Exemple numérique — chaîne de trois éléments",
+     "items": [
+      {
+       "math": "\\eta_{1} = \\mathrm{0,9}"
+      },
+      {
+       "math": "\\eta_{2} = \\mathrm{0,8}"
+      },
+      {
+       "math": "\\eta_{3} = \\mathrm{0,75}"
+      },
+      {
+       "math": "\\eta_{\\mathrm{global}} = \\mathrm{0,9} \\cdot \\mathrm{0,8} \\cdot \\mathrm{0,75} = \\mathrm{0,54}"
+      },
+      {
+       "math": "P_{\\mathrm{utile}} = \\mathrm{0,54} \\cdot 1000 = \\mathrm{540 W}"
+      }
+     ],
+     "units": "η : sans unité ; P<sub>absorbée</sub> = 1000 W ; P<sub>utile</sub> : W ; P<sub>pertes</sub> : W",
+     "usage": "Avec P<sub>absorbée</sub> = 1000 W, la puissance utile vaut 540 W et les pertes totales 460 W. Le rendement global 0,54 est inférieur à chacun des rendements unitaires."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Les rendements en cascade se multiplient, ils ne s'additionnent pas. Le rendement global est toujours inférieur au plus petit rendement unitaire : η<sub>global</sub> ≤ min(η<sub>i</sub>). Pour améliorer une chaîne, agir sur le maillon le plus pénalisant."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Bilan en cascade : 1) dessiner la chaîne et nommer chaque rendement ; 2) calculer η<sub>global</sub> par produit ; 3) en déduire P<sub>utile</sub> ou P<sub>absorbée</sub> ; 4) vérifier que P<sub>pertes</sub> = P<sub>absorbée</sub> − P<sub>utile</sub> est positive et cohérente avec les pertes de chaque élément."
+    }
+   ]
+  },
+  {
+   "num": "14",
+   "title": "Signaux, échantillonnage et fonctions binaires",
+   "subtitle": "Échantillonnage, codage binaire, algèbre booléenne, transferts et niveaux électriques",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "14A",
+     "title": "Échantillonnage et codage binaire"
+    },
+    {
+     "t": "formula",
+     "title": "Période et fréquence d'échantillonnage",
+     "items": [
+      {
+       "math": "T_{e}"
+      },
+      {
+       "math": "f_{e} = \\frac{1}{T_{e}}"
+      },
+      {
+       "math": "f_{e} \\geq 2 \\cdot f_{\\mathrm{max}}"
+      },
+      {
+       "text": "(condition de Shannon)"
+      },
+      {
+       "math": "T_{e} \\leq \\frac{1}{2 \\cdot f_{\\mathrm{max}}}"
+      }
+     ],
+     "units": "T<sub>e</sub> : s ; f<sub>e</sub> : Hz ; f<sub>max</sub> : Hz",
+     "usage": "L'échantillonnage convertit un signal continu en suite de valeurs discrètes. Le théorème de Shannon impose f<sub>e</sub> au moins double de la plus grande fréquence utile pour éviter le repliement."
+    },
+    {
+     "t": "formula",
+     "title": "Codage binaire sur n bits",
+     "items": [
+      {
+       "math": "N = 2^{n}"
+      },
+      {
+       "math": "n = \\log _{2} (N)"
+      },
+      {
+       "math": "N = 2^{n} \\mathrm{ niveaux discrets}"
+      },
+      {
+       "math": "n = \\frac{\\ln N}{\\ln 2}"
+      }
+     ],
+     "units": "N : sans unité (nombre de niveaux) ; n : sans unité (nombre de bits)",
+     "usage": "Sur n bits, on code N = 2ⁿ niveaux : 8 bits codent 256 niveaux, 12 bits codent 4096 niveaux. Utilisé en conversion analogique-numérique."
+    },
+    {
+     "t": "formula",
+     "title": "Quantum et rapport signal sur bruit",
+     "items": [
+      {
+       "math": "q = \\frac{\\Delta V}{2^{n}}"
+      },
+      {
+       "math": "\\mathrm{SNR} = \\frac{P_{\\mathrm{signal}}}{P_{\\mathrm{bruit}}}"
+      },
+      {
+       "math": "\\mathrm{SNR}_{\\mathrm{dB}} = 10 \\cdot \\log (\\mathrm{SNR})"
+      }
+     ],
+     "units": "q : V (plus petite variation codable) ; ΔV : V ; P<sub>signal</sub>, P<sub>bruit</sub> : W ; SNR : sans unité",
+     "usage": "Le quantum q est la plus petite variation de tension distinguable par le convertisseur. Le SNR compare la puissance du signal utile à celle du bruit : plus il est grand, meilleure est la qualité."
+    },
+    {
+     "t": "section",
+     "code": "14B",
+     "title": "Algèbre booléenne et fonctions ET / OU / NON"
+    },
+    {
+     "t": "formula",
+     "title": "Opérations booléennes de base",
+     "items": [
+      {
+       "math": "S_{\\mathrm{ET}} = A \\cdot B"
+      },
+      {
+       "math": "S_{\\mathrm{OU}} = A + B"
+      },
+      {
+       "math": "S_{\\mathrm{NON}} = \\overline{A}"
+      },
+      {
+       "math": "\\overline{A \\cdot B} = \\overline{A} + \\overline{B}"
+      },
+      {
+       "math": "\\overline{A + B} = \\overline{A} \\cdot \\overline{B}"
+      }
+     ],
+     "units": "A, B, S : 0 ou 1 (sans unité) ; · : ET ; + : OU ; barre : NON",
+     "usage": "L'algèbre booléenne manipule des variables binaires. Les lois de De Morgan permettent de transformer un NON sur un ET ou un OU en une combinaison équivalente."
+    },
+    {
+     "t": "figure",
+     "file": "portes.svg",
+     "caption": "Schéma 14.1 — Symboles normalisés des portes ET, OU et NON avec leurs entrées A, B et leur sortie."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "A",
+      "B",
+      "ET (A·B)",
+      "OU (A+B)",
+      "NON (A)"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "0",
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "1",
+       "1",
+       "1",
+       "1",
+       "0"
+      ]
+     ],
+     "ncols": 5
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "14C",
+     "title": "Transferts binaires, puissances et niveaux électriques"
+    },
+    {
+     "t": "formula",
+     "title": "Temps de propagation et marges",
+     "items": [
+      {
+       "math": "t_{p}"
+      },
+      {
+       "math": "V_{\\mathrm{NH}} = V_{\\mathrm{OH}} - V_{\\mathrm{IH}}"
+      },
+      {
+       "math": "V_{\\mathrm{NL}} = V_{\\mathrm{IL}} - V_{\\mathrm{OL}}"
+      },
+      {
+       "math": "t_{p} = t_{\\mathrm{sortie}} - t_{entrée}"
+      }
+     ],
+     "units": "t<sub>p</sub> : s ; tensions en V ; marges V<sub>NH</sub>, V<sub>NL</sub> : V",
+     "usage": "Le temps de propagation t<sub>p</sub> est le délai entre l'entrée et la sortie d'une porte. Les marges de bruit V<sub>NH</sub> et V<sub>NL</sub> garantissent que les niveaux restent dans les zones valence."
+    },
+    {
+     "t": "formula",
+     "title": "Puissances dynamique et statique d'un circuit numérique",
+     "items": [
+      {
+       "math": "P_{\\mathrm{dyn}} = \\alpha \\cdot C \\cdot V^{2} \\cdot f"
+      },
+      {
+       "math": "P_{\\mathrm{stat}} = U \\cdot I"
+      },
+      {
+       "math": "P_{\\mathrm{tot}} = P_{\\mathrm{dyn}} + P_{\\mathrm{stat}}"
+      }
+     ],
+     "units": "P<sub>dyn</sub>, P<sub>stat</sub>, P<sub>tot</sub> : W ; α : sans unité (activité) ; C : F ; V : V ; f : Hz ; U, I : V, A",
+     "usage": "La puissance dynamique dépend de la capacitance commutée, de la tension et de la fréquence ; la puissance statique existe même à fréquence nulle à cause des courants de fuite."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Niveau",
+      "Signification",
+      "Exemple TTL 5 V"
+     ],
+     "rows": [
+      [
+       "V<sub>IL</sub> max",
+       "Tension d'entrée reconnue comme 0 logique",
+       "0,8 V max"
+      ],
+      [
+       "V<sub>IH</sub> min",
+       "Tension d'entrée reconnue comme 1 logique",
+       "2,0 V min"
+      ],
+      [
+       "V<sub>OL</sub> max",
+       "Tension de sortie à l'état 0 logique",
+       "0,4 V max"
+      ],
+      [
+       "V<sub>OH</sub> min",
+       "Tension de sortie à l'état 1 logique",
+       "2,4 V min"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "note",
+     "kind": "info",
+     "title": "POINT DE VIGILANCE",
+     "text": "Un niveau d'entrée doit respecter V<sub>IL</sub> max et V<sub>IH</sub> min, un niveau de sortie V<sub>OL</sub> max et V<sub>OH</sub> min. Entre ces seuils, l'état logique n'est pas garanti : c'est la zone de transition à éviter en conception."
+    }
+   ]
+  },
+  {
+   "num": "15",
+   "title": "Fonctions linéaires et affines",
+   "subtitle": "f(x) = a·x, y = a·x + b — image, antécédent, seuil et coefficient directeur",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "15A",
+     "title": "Définitions et écritures"
+    },
+    {
+     "t": "formula",
+     "title": "Fonction linéaire",
+     "items": [
+      {
+       "math": "f(x) = a \\cdot x"
+      },
+      {
+       "math": "f(0) = 0"
+      },
+      {
+       "math": "a = \\frac{f(x)}{x}"
+      },
+      {
+       "text": "pour x non nul"
+      }
+     ],
+     "units": "x, f(x) : même unité ou unités associées ; a : coefficient de proportionnalité",
+     "usage": "Une fonction linéaire est de la forme f(x) = a·x : son graphique est une droite passant par l'origine. a est le coefficient de proportionnalité."
+    },
+    {
+     "t": "formula",
+     "title": "Fonction affine",
+     "items": [
+      {
+       "math": "y = a \\cdot x + b"
+      },
+      {
+       "math": "a = \\frac{\\Delta y}{\\Delta x}"
+      },
+      {
+       "math": "b = y_{1} - a \\cdot x_{1}"
+      },
+      {
+       "math": "\\Delta y = y_{2} - y_{1}"
+      },
+      {
+       "math": "\\Delta x = x_{2} - x_{1}"
+      }
+     ],
+     "units": "x, y : unités de la grandeur ; a : unité de y par unité de x ; b : même unité que y",
+     "usage": "Une fonction affine est de la forme y = a·x + b : a est le coefficient directeur (pente) et b l'ordonnée à l'origine. Le graphique est une droite ne passant pas nécessairement par l'origine."
+    },
+    {
+     "t": "figure",
+     "file": "affine.svg",
+     "caption": "Schéma 15.1 — Droite représentative d'une fonction affine : a = Δy·Δx⁻¹ est la pente et b l'ordonnée à l'origine."
+    },
+    {
+     "t": "section",
+     "code": "15B",
+     "title": "Image, antécédent et seuil"
+    },
+    {
+     "t": "formula",
+     "title": "Calcul d'une image",
+     "items": [
+      {
+       "math": "y_{0} = f(x_{0}) = a \\cdot x_{0} + b"
+      },
+      {
+       "math": "f(x_{0}) = a \\cdot x_{0} \\mathrm{ (linéaire)}"
+      }
+     ],
+     "units": "x<sub>0</sub>, y<sub>0</sub> : unités de x et de y ; a, b : coefficients",
+     "usage": "L'image de x<sub>0</sub> est l'unique valeur y<sub>0</sub> obtenue en remplaçant x par x<sub>0</sub> dans l'expression de la fonction."
+    },
+    {
+     "t": "formula",
+     "title": "Recherche d'un antécédent",
+     "items": [
+      {
+       "math": "x_{0} = \\frac{y_{0} - b}{a}"
+      },
+      {
+       "math": "a \\cdot x_{0} = y_{0} - b"
+      },
+      {
+       "math": "x_{0} = \\frac{y_{0}}{a} \\mathrm{ (linéaire)}"
+      }
+     ],
+     "units": "x<sub>0</sub> : unité de x ; y<sub>0</sub> : unité de y ; a ≠ 0",
+     "usage": "L'antécédent de y<sub>0</sub> est la valeur x<sub>0</sub> qui a pour image y<sub>0</sub>. Si a = 0, il n'y a pas d'antécédent sauf si y<sub>0</sub> = b (une infinité alors)."
+    },
+    {
+     "t": "formula",
+     "title": "Calcul du seuil",
+     "items": [
+      {
+       "math": "x_{\\mathrm{seuil}} = \\frac{y_{\\mathrm{seuil}} - b}{a}"
+      },
+      {
+       "math": "y_{\\mathrm{seuil}} = a \\cdot x_{\\mathrm{seuil}} + b"
+      },
+      {
+       "math": "a = \\frac{y_{\\mathrm{seuil}} - b}{x_{\\mathrm{seuil}}}"
+      }
+     ],
+     "units": "x<sub>seuil</sub> : unité de x ; y<sub>seuil</sub> : unité de y ; a ≠ 0",
+     "usage": "Le seuil x<sub>seuil</sub> est la valeur de x à partir de laquelle y atteint y<sub>seuil</sub>. Utile pour les seuils de détection, les seuils de commutation et les réglages."
+    },
+    {
+     "t": "section",
+     "code": "15C",
+     "title": "Tableau de valeurs, graphique gradué et exemples corrigés"
+    },
+    {
+     "t": "formula",
+     "title": "Tableau de valeurs et lecture graphique",
+     "items": [
+      {
+       "math": "x_{1} < x_{2} < \\dots < x_{n}"
+      },
+      {
+       "math": "y_{i} = a \\cdot x_{i} + b"
+      },
+      {
+       "math": "a = \\frac{y_{2} - y_{1}}{x_{2} - x_{1}}"
+      }
+     ],
+     "units": "x<sub>i</sub>, y<sub>i</sub> : unités de x et de y",
+     "usage": "On calcule les images de valeurs choisies de x pour remplir un tableau, puis on place les points sur un graphique gradué : l'alignement des points confirme la linéarité."
+    },
+    {
+     "t": "formula",
+     "title": "Exemple corrigé n°1 — fonction affine y = 2x + 3",
+     "items": [
+      {
+       "math": "f(4) = 2 \\cdot 4 + 3 = 11"
+      },
+      {
+       "math": "x \\mathrm{antécédent de 11} : x = \\frac{11 - 3}{2} = 4"
+      },
+      {
+       "math": "a = 2"
+      },
+      {
+       "math": "b = 3"
+      }
+     ],
+     "units": "x, y sans unité dans cet exemple ; a = 2, b = 3",
+     "usage": "L'image de 4 est 11 ; l'antécédent de 11 est 4 ; la pente vaut 2 et l'ordonnée à l'origine 3. Le point (4 ; 11) appartient à la droite."
+    },
+    {
+     "t": "formula",
+     "title": "Exemple corrigé n°2 — seuil avec fonction affine y = −0,5x + 10",
+     "items": [
+      {
+       "math": "y = 4"
+      },
+      {
+       "math": "4 = \\mathrm{-0,5} \\cdot x + 10"
+      },
+      {
+       "math": "x_{\\mathrm{seuil}} = \\frac{4 - 10}{\\mathrm{-0,5}} = 12"
+      },
+      {
+       "math": "y(12) = 4"
+      }
+     ],
+     "units": "x en unité de x ; y en unité de y ; x<sub>seuil</sub> = 12",
+     "usage": "Pour atteindre y = 4, il faut x = 12. Au-delà de x = 12, la fonction affine donne des valeurs inférieures à 4 car la pente est négative."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Ne pas confondre fonction linéaire (droite passant par l'origine, b = 0) et fonction affine (droite quelconque). Le coefficient directeur se calcule avec deux points distincts : x<sub>1</sub> ≠ x<sub>2</sub>."
+    }
+   ]
+  },
+  {
+   "num": "16",
+   "title": "Outils : organigramme, SysML, algorithme et Python",
+   "subtitle": "Formes et règles, diagrammes SysML, correspondance pseudo-code / Python",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "16A",
+     "title": "Organigramme : formes et règles"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Forme",
+      "Usage",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "Ovale",
+       "Début et fin de l'algorithme",
+       "Début et Fin"
+      ],
+      [
+       "Parallélogramme",
+       "Lecture de donnée ou écriture de résultat",
+       "LIRE x, ÉCRIRE y"
+      ],
+      [
+       "Rectangle",
+       "Traitement, calcul, affectation",
+       "x ← x + 1"
+      ],
+      [
+       "Losange",
+       "Test ou condition avec branches OUI / NON",
+       "x &gt; 0 ?"
+      ],
+      [
+       "Flèche",
+       "Enchaînement des étapes",
+       "sens de lecture de haut en bas"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "figure",
+     "file": "organigramme.svg",
+     "caption": "Schéma 16.1 — Formes normalisées d'un organigramme : ovale pour le début et la fin, parallélogramme pour les entrées et sorties, rectangle pour les traitements, losange pour les tests."
+    },
+    {
+     "t": "note",
+     "kind": "info",
+     "title": "POINT DE VIGILANCE",
+     "text": "Règles d'un organigramme lisible : une entrée et une seule sortie par forme, des flèches qui ne se croisent pas inutilement, des libellés courts dans les losanges (condition explicite avec OUI et NON), et une lecture de haut en bas puis de gauche à droite."
+    },
+    {
+     "t": "section",
+     "code": "16B",
+     "title": "Diagrammes SysML"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Diagramme SysML",
+      "Contenu",
+      "Usage ingénierie"
+     ],
+     "rows": [
+      [
+       "Blocs (BDD)",
+       "Blocs, parties, associations, généralisations",
+       "Architecture du système et de ses composants"
+      ],
+      [
+       "Cas d'utilisation",
+       "Acteurs, cas d'utilisation, associations",
+       "Besoins des parties prenantes"
+      ],
+      [
+       "Séquences",
+       "Échanges de messages entre objets dans le temps",
+       "Scénarios fonctionnels et dialogues"
+      ],
+      [
+       "Activités",
+       "Flux d'activités, décisions, partitions",
+       "Déroulement des procédés et algorithmes"
+      ],
+      [
+       "Exigences",
+       "Exigences, dérivations, vérifications",
+       "Traçabilité du cahier des charges"
+      ],
+      [
+       "Paramétrique",
+       "Contraintes et équations entre propriétés",
+       "Modélisation du comportement physique"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "para",
+     "text": "SysML étend UML pour l'ingénierie système : il ajoute les exigences, les flux (énergie, information, matière) et la modélisation paramétrique des contraintes."
+    },
+    {
+     "t": "section",
+     "code": "16C",
+     "title": "Algorithme et Python : correspondances"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Pseudo-code",
+      "Python"
+     ],
+     "rows": [
+      [
+       "x ← x + 1 (affectation)",
+       "x = x + 1"
+      ],
+      [
+       "SI condition ALORS ... SINON ... FIN",
+       "if condition : ... else : ..."
+      ],
+      [
+       "TANT QUE condition FAIRE ... FIN",
+       "while condition : ..."
+      ],
+      [
+       "POUR i DE 1 À N FAIRE ... FIN",
+       "for i in range(1, N + 1) : ..."
+      ],
+      [
+       "FONCTION nom(param) ... FIN",
+       "def nom(param) : ..."
+      ],
+      [
+       "LIRE x",
+       "x = input()"
+      ],
+      [
+       "ÉCRIRE x",
+       "print(x)"
+      ]
+     ],
+     "ncols": 2
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "En pseudo-code, l'affectation se note souvent ← pour la distinguer du test d'égalité =. En Python, = est l'affectation et == est le test d'égalité : ne pas les confondre dans un programme."
+    }
+   ]
+  },
+  {
+   "num": "17",
+   "title": "Innovation et analyse fonctionnelle",
+   "subtitle": "Définitions normalisées, distinctions et lecture d'un besoin",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "17A",
+     "title": "Définitions normalisées"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Notion",
+      "Définition",
+      "Exemple"
+     ],
+     "rows": [
+      [
+       "Innovation",
+       "Mise sur le marché d'un produit, d'un procédé ou d'un service nouveau ou sensiblement amélioré",
+       "Véhicule électrique de série"
+      ],
+      [
+       "Invention",
+       "Nouvelle solution technique jamais réalisée auparavant, souvent une rupture scientifique ou technologique",
+       "Premier transistor"
+      ],
+      [
+       "Amélioration",
+       "Modification d'un produit existant pour en augmenter les performances ou la valeur d'usage",
+       "Batterie plus autonome"
+      ],
+      [
+       "Conception",
+       "Processus de définition d'un système qui répond à un besoin exprimé dans un cahier des charges",
+       "Conception d'un actionneur"
+      ],
+      [
+       "Besoin",
+       "Exigence exprimée par un utilisateur ou une partie prenante",
+       "Se déplacer sans consommer d'énergie fossile"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "17B",
+     "title": "Tableau comparatif"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Critère",
+      "Innovation",
+      "Invention",
+      "Amélioration"
+     ],
+     "rows": [
+      [
+       "Nouveauté",
+       "Sur le marché",
+       "Mondiale ou technique",
+       "Locale au produit"
+      ],
+      [
+       "Point de départ",
+       "Besoin identifié",
+       "Découverte ou recherche",
+       "Retour d'expérience"
+      ],
+      [
+       "Risque",
+       "Commercial et technique",
+       "Technique et scientifique",
+       "Faible"
+      ],
+      [
+       "Exemple",
+       "Voiture autonome",
+       "Moteur à explosion",
+       "Freinage régénératif"
+      ]
+     ],
+     "ncols": 4
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "DISTINCTION CRITIQUE",
+     "text": "Une invention n'est pas nécessairement une innovation : il faut sa mise sur le marché ou son adoption pour parler d'innovation. Une amélioration modifie un existant sans créer une rupture technique majeure."
+    },
+    {
+     "t": "section",
+     "code": "17C",
+     "title": "Analyse fonctionnelle et lecture d'un besoin"
+    },
+    {
+     "t": "figure",
+     "file": "pieuvre.svg",
+     "caption": "Schéma 17.1 — Analyse du système en interaction avec son environnement : parties prenantes, exigences et flux (énergie, information, matière)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Élément",
+      "Définition",
+      "Question à se poser"
+     ],
+     "rows": [
+      [
+       "Fonction globale",
+       "Action globale du système par rapport à son environnement",
+       "Que doit faire le système ?"
+      ],
+      [
+       "Fonction principale (FP)",
+       "Action essentielle qui justifie le système",
+       "Quelle est la fonction vitale ?"
+      ],
+      [
+       "Fonction contrainte (FC)",
+       "Contrainte imposée par le milieu ou les normes",
+       "Quelles sont les limites imposées ?"
+      ],
+      [
+       "Fonction d'usage (FS)",
+       "Service rendu à une partie prenante",
+       "Quel service pour quel utilisateur ?"
+      ],
+      [
+       "Critère",
+       "Élément mesurable de appreciation d'une fonction",
+       "Comment mesurer la performance ?"
+      ],
+      [
+       "Niveau",
+       "Graduation du critère (minimal, moyen, maximal)",
+       "Quels seuils accepter ?"
+      ]
+     ],
+     "ncols": 3
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "MÉTHODE DE RÉDUCTION",
+     "text": "Lecture d'un besoin : 1) identifier les parties prenantes et leurs attentes ; 2) formuler la fonction globale en un verbe + un objet + un complément ; 3) distinguer fonctions principales, contraintes et d'usage ; 4) associer à chaque fonction un critère mesurable et un niveau ; 5) vérifier la cohérence avec le cahier des charges."
+    }
+   ]
+  },
+  {
+   "num": "18",
+   "title": "Mesures, incertitudes et démarche expérimentale",
+   "subtitle": "De la mesure brute à une conclusion compatible avec une référence ou un cahier des charges",
+   "blocks": [
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "para",
+     "text": "Mesurande : grandeur que l'on cherche à connaître. x : valeur mesurée, x<sub>i</sub> : mesure brute, N : nombre de répétitions. x̄ : moyenne, s : écart-type expérimental, u(x) : incertitude-type, u<sub>A</sub> : type A, u<sub>B</sub> : type B, u<sub>c</sub> : composée, U(x) : élargie, u<sub>r</sub> : relative. Toutes les incertitudes sont dans l'unité de x."
+    },
+    {
+     "t": "section",
+     "code": "18A",
+     "title": "Moyenne et dispersion"
+    },
+    {
+     "t": "formula",
+     "title": "Moyenne arithmétique et écart-type expérimental",
+     "items": [
+      {
+       "math": "\\overline{x} = \\frac{1}{N} \\cdot \\sum_{i=1}^{N} x_{i}"
+      },
+      {
+       "math": "s = \\sqrt{\\frac{\\sum_{i=1}^{N} (x_{i} - \\overline{x})^{2}}{N - 1}}"
+      }
+     ],
+     "units": "x̄, x<sub>i</sub>, s : même unité que x ; N : sans unité",
+     "usage": "La moyenne x̄ est la valeur centrale des répétitions ; l'écart-type s caractérise leur dispersion autour de la moyenne. On divise par N − 1 (estimateur non biaisé)."
+    },
+    {
+     "t": "formula",
+     "title": "Incertitude de type A (répétitions)",
+     "items": [
+      {
+       "math": "u_{A} (\\overline{x}) = \\frac{s}{\\sqrt{N}}"
+      },
+      {
+       "math": "u_{A} \\mathrm{diminue quand} N \\mathrm{augmente}"
+      }
+     ],
+     "units": "u<sub>A</sub> : même unité que x ; s : même unité ; N : sans unité",
+     "usage": "L'incertitude de type A caractérise la dispersion statistique des répétitions. Elle diminue comme 1/√N quand le nombre de mesures augmente."
+    },
+    {
+     "t": "formula",
+     "title": "Incertitude de type B (sources externes)",
+     "items": [
+      {
+       "math": "u_{B} = \\frac{q}{\\sqrt{12}} \\mathrm{ (résolution)}"
+      },
+      {
+       "math": "u_{B} = \\frac{\\Delta}{\\sqrt{3}} \\mathrm{ (uniforme)}"
+      },
+      {
+       "math": "u_{B} = \\frac{\\Delta}{\\sqrt{6}} \\mathrm{ (triangulaire)}"
+      },
+      {
+       "math": "u_{B} = \\frac{U_{\\mathrm{cert}}}{k} \\mathrm{ (certificat)}"
+      }
+     ],
+     "units": "u<sub>B</sub> : même unité que x ; q : plus petite graduation ; Δ : demi-tolérance ; U<sub>cert</sub> : incertitude élargie du certificat ; k : facteur de couverture",
+     "usage": "L'incertitude de type B provient de la résolution de l'instrument, des tolérances constructeur ou du certificat d'étalonnage. Le modèle de répartition (uniforme, triangulaire) fixe le diviseur."
+    },
+    {
+     "t": "section",
+     "code": "18B",
+     "title": "Incertitude composée, élargie et relative"
+    },
+    {
+     "t": "formula",
+     "title": "Incertitude composée (propagation)",
+     "items": [
+      {
+       "math": "u_{c} (y) = \\sqrt{\\sum_{i} (\\frac{\\partial f}{\\partial x_{i}})^{2} \\cdot u(x_{i})^{2}}"
+      },
+      {
+       "math": "u_{c} (y) = \\sqrt{u_{1}^{2} + u_{2}^{2} + \\dots}"
+      },
+      {
+       "text": "entrées indépendantes"
+      }
+     ],
+     "units": "u<sub>c</sub> : même unité que y ; coefficients de sensibilité : sans unité ou convertis",
+     "usage": "L'incertitude composée propage les incertitudes des entrées vers la sortie d'une fonction f des grandeurs x<sub>i</sub>, en quadratique pour des entrées indépendantes."
+    },
+    {
+     "t": "formula",
+     "title": "Incertitude élargie et relative",
+     "items": [
+      {
+       "math": "U (x) = k \\cdot u_{c} (x)"
+      },
+      {
+       "math": "u_{r} = \\frac{u (x)}{\\overline{x}}"
+      },
+      {
+       "math": "k = 2 \\approx 95 \\%"
+      },
+      {
+       "math": "k = 3 \\approx 99{,}7 \\%"
+      }
+     ],
+     "units": "U, u<sub>c</sub> : même unité que x ; k : sans unité ; u<sub>r</sub> : sans unité (souvent en %)",
+     "usage": "L'incertitude élargie U = k·u<sub>c</sub> donne un intervalle de confiance (k = 2 ≈ 95 %, k = 3 ≈ 99,7 %). L'incertitude relative u<sub>r</sub> la rapporte à la valeur mesurée."
+    },
+    {
+     "t": "formula",
+     "title": "Compatibilité avec une référence",
+     "items": [
+      {
+       "math": "z = \\frac{\\overline{x} - x_{réf}}{\\sqrt{u (\\overline{x})^{2} + u (x_{réf})^{2}}}"
+      },
+      {
+       "math": "z \\leq 2"
+      },
+      {
+       "text": "compatible"
+      }
+     ],
+     "units": "z : sans unité ; x̄, x<sub>réf</sub> : même unité ; incertitudes dans la même unité",
+     "usage": "Le score z compare l'écart entre la mesure et la référence à l'incertitude combinée. Si z ≤ 2, la mesure est compatible avec la référence au niveau de confiance usuel."
+    },
+    {
+     "t": "section",
+     "code": "18C",
+     "title": "Règles d'arrondi et démarche expérimentale"
+    },
+    {
+     "t": "formula",
+     "title": "Règle d'arrondi et écriture finale du résultat",
+     "items": [
+      {
+       "math": "x = \\overline{x} \\pm U (x) \\mathrm{ [unité]}"
+      },
+      {
+       "math": "x = \\overline{x} \\pm u (x) \\mathrm{ [unité]}"
+      }
+     ],
+     "units": "x̄, U, u : même unité que x",
+     "usage": "Arrondir u(x) au supérieur à 1 ou 2 chiffres significatifs, puis arrondir x̄ à la même décimale que u(x). Écrire le résultat avec son incertitude et, si possible, le facteur k utilisé."
+    },
+    {
+     "t": "figure",
+     "file": "demarche.svg",
+     "caption": "Schéma 18.1 — Démarche de mesure : mesures répétées, calcul de la moyenne et de l'écart-type, estimation des incertitudes type A et B, combinaison puis élargissement, conclusion de compatibilité."
+    },
+    {
+     "t": "note",
+     "kind": "key",
+     "title": "PIÈGE CLASSIQUE",
+     "text": "Ne jamais écrire plus de décimales que l'incertitude ne le permet. Une mesure s'écrit x = x̄ ± U [unité] (k = …), jamais x̄ seul avec une précision illusoire. Les incertitudes type A et B se combinent en quadratique, pas en somme arithmétique."
+    }
+   ]
+  },
+  {
+   "num": "19",
+   "title": "Conversions exhaustives",
+   "subtitle": "Préfixes SI, longueurs, surfaces, volumes, angles, masses, temps, énergies, puissances, pressions, débits, températures",
+   "blocks": [
+    {
+     "t": "section",
+     "code": "19A",
+     "title": "Préfixes du Système international"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Préfixe",
+      "Symbole",
+      "Facteur",
+      "Préfixe",
+      "Symbole",
+      "Facteur"
+     ],
+     "rows": [
+      [
+       "téra",
+       "T",
+       "10¹²",
+       "déci",
+       "d",
+       "10⁻¹"
+      ],
+      [
+       "giga",
+       "G",
+       "10⁹",
+       "centi",
+       "c",
+       "10⁻²"
+      ],
+      [
+       "méga",
+       "M",
+       "10⁶",
+       "milli",
+       "m",
+       "10⁻³"
+      ],
+      [
+       "kilo",
+       "k",
+       "10³",
+       "micro",
+       "µ",
+       "10⁻⁶"
+      ],
+      [
+       "hecto",
+       "h",
+       "10²",
+       "nano",
+       "n",
+       "10⁻⁹"
+      ],
+      [
+       "déca",
+       "da",
+       "10¹",
+       "pico",
+       "p",
+       "10⁻¹²"
+      ]
+     ],
+     "ncols": 6
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "19B",
+     "title": "Longueurs, surfaces et volumes"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Grandeur",
+      "Conversions"
+     ],
+     "rows": [
+      [
+       "Longueurs",
+       "1 km = 1000 m = 10⁵ cm ; 1 m = 100 cm = 1000 mm = 10⁶ µm ; 1 pouce = 2,54 cm ; 1 pied = 30,48 cm ; 1 mille = 1609 m ; 1 mille nautique = 1852 m ; 1 Å = 10⁻¹⁰ m"
+      ],
+      [
+       "Surfaces",
+       "1 m² = 10⁴ cm² = 10⁶ mm² ; 1 ha = 10⁴ m² ; 1 km² = 10⁶ m² ; 1 are = 100 m² ; 1 acre = 4046 m²"
+      ],
+      [
+       "Volumes",
+       "1 m³ = 1000 L ; 1 L = 1 dm³ = 10⁻³ m³ ; 1 mL = 1 cm³ = 10⁻⁶ m³ ; 1 litre = 1000 mL"
+      ]
+     ],
+     "ncols": 2
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "19C",
+     "title": "Angles, masses et temps"
+    },
+    {
+     "t": "formula",
+     "title": "Conversion des angles",
+     "items": [
+      {
+       "math": "1 \\mathrm{tour} = 2 \\pi \\mathrm{rad} = 360 ^\\circ"
+      },
+      {
+       "math": "1 ^\\circ = \\frac{\\pi}{180} \\mathrm{rad} \\approx \\mathrm{0,01745 rad}"
+      },
+      {
+       "math": "1 \\mathrm{rad} \\approx \\mathrm{57,3}^\\circ"
+      }
+     ],
+     "units": "Angles en rad (radian) ou ° (degré) ; 1 tour = 2π rad",
+     "usage": "Les formules de cinématique et d'impédance exigent des angles en radians : convertir les degrés par π/180 avant calcul."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Grandeur",
+      "Conversions"
+     ],
+     "rows": [
+      [
+       "Masses",
+       "1 t = 1000 kg ; 1 kg = 1000 g ; 1 g = 1000 mg = 10⁶ µg ; 1 u = 1,66 × 10⁻²⁷ kg ; 1 livre = 0,454 kg"
+      ],
+      [
+       "Temps",
+       "1 min = 60 s ; 1 h = 3600 s ; 1 jour = 86400 s ; 1 an ≈ 3,156 × 10⁷ s ; 1 ms = 10⁻³ s ; 1 µs = 10⁻⁶ s ; 1 ns = 10⁻⁹ s"
+      ]
+     ],
+     "ncols": 2
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "19D",
+     "title": "Fréquences, périodes, énergies et puissances"
+    },
+    {
+     "t": "formula",
+     "title": "Fréquence et période",
+     "items": [
+      {
+       "math": "f = \\frac{1}{T}"
+      },
+      {
+       "math": "T = \\frac{1}{f}"
+      },
+      {
+       "math": "1 \\mathrm{kHz} = 10^{3} \\mathrm{Hz}"
+      },
+      {
+       "math": "1 \\mathrm{MHz} = 10^{6} \\mathrm{Hz}"
+      },
+      {
+       "math": "1 \\mathrm{GHz} = 10^{9} \\mathrm{Hz}"
+      }
+     ],
+     "units": "f : Hz ; T : s",
+     "usage": "La fréquence et la période sont inverses. Convertir kHz, MHz ou GHz en hertz avant d'appliquer les formules de pulsation ou d'impédance."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Grandeur",
+      "Conversions"
+     ],
+     "rows": [
+      [
+       "Énergies",
+       "1 kWh = 3,6 × 10⁶ J = 3,6 MJ ; 1 Wh = 3600 J ; 1 cal = 4,184 J ; 1 kcal = 4184 J ; 1 eV = 1,602 × 10⁻¹⁹ J ; 1 BTU ≈ 1055 J"
+      ],
+      [
+       "Puissances",
+       "1 kW = 1000 W ; 1 MW = 10⁶ W ; 1 CV (cheval-vapeur) = 735,5 W ; 1 hp = 746 W ; 1 mW = 10⁻³ W"
+      ]
+     ],
+     "ncols": 2
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "section",
+     "code": "19E",
+     "title": "Pressions, débits et températures"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Grandeur",
+      "Conversions"
+     ],
+     "rows": [
+      [
+       "Pressions",
+       "1 bar = 10⁵ Pa = 100 kPa ; 1 atm = 101325 Pa ≈ 1,013 bar ; 1 mmHg = 133,3 Pa ; 1 torr = 133,3 Pa ; 1 psi = 6895 Pa ; 1 MPa = 10⁶ Pa"
+      ],
+      [
+       "Débits",
+       "1 m³/s = 3600 m³/h ; 1 m³/h = 2,778 × 10⁻⁴ m³/s ; 1 L/min = 1,667 × 10⁻⁵ m³/s ; 1 L/s = 10⁻³ m³/s ; 1 m³/h = 16,67 L/min"
+      ]
+     ],
+     "ncols": 2
+    },
+    {
+     "t": "spacer",
+     "pts": 4
+    },
+    {
+     "t": "formula",
+     "title": "Conversion des températures",
+     "items": [
+      {
+       "math": "T (\\mathrm{K}) = \\theta (^\\circ\\mathrm{C}) + \\mathrm{273,15}"
+      },
+      {
+       "math": "\\theta (^\\circ\\mathrm{F}) = \\frac{9}{5} \\cdot \\theta (^\\circ\\mathrm{C}) + 32"
+      },
+      {
+       "math": "\\theta (^\\circ\\mathrm{C}) = \\frac{5}{9} \\cdot (\\theta (^\\circ\\mathrm{F}) - 32)"
+      }
+     ],
+     "units": "T : K (kelvin) ; θ : °C ou °F ; les écarts de température sont identiques en K et en °C",
+     "usage": "Passage entre kelvin, degré Celsius et degré Fahrenheit. En thermodynamique, utiliser des températures absolues en kelvins dans les formules."
+    },
+    {
+     "t": "note",
+     "kind": "example",
+     "title": "UNITÉS À SURVEILLER",
+     "text": "Conversions de surfaces : 1 mm² = 10⁻⁶ m² et 1 cm² = 10⁻⁴ m² (voir chapitre 02). Conversions de volumes : 1 L = 10⁻³ m³. Toujours vérifier l'exposant avant de calculer une résistance, une pression ou un débit."
+    }
+   ]
+  }
+ ]
+}
