@@ -15,6 +15,8 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
+- **`Chapitre_23_Synthese_des_mouvements.odt`** — version source éditable du chapitre 23, avec texte,
+  tableaux et schémas intégrés.
 - **`Chapitre_23_Synthese_des_mouvements.pdf`** — chapitre 23 de 4 pages (pages 58 à 61) sur les liaisons,
   les degrés de liberté, le roulement sans glissement, les mouvements composés et les transmissions.
 - **`Recueil_technique_pages_52_a_61.pdf`** — assemblage des pages 52 à 57 du chapitre 22 avec le chapitre 23.
@@ -47,6 +49,8 @@ python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.p
 Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
 
 Pour le chapitre 23 :
+
+La source éditable est `Chapitre_23_Synthese_des_mouvements.odt` (LibreOffice Writer).
 
 ```bash
 python3 pdfgen/build_pdf_23.py  # écrit Chapitre_23_Synthese_des_mouvements.pdf à la racine
