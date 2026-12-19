@@ -43,6 +43,20 @@ python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.p
 
 Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
 
+## Recueil technique final (version assemblée)
+
+`pdfgen/Recueil_technique.pdf` (57 pages) est assemblé **directement à partir des PDF sources
+d'origine** : pages du recueil inchangées (style/couleurs/mise en page garantis identiques),
+nouvelle page sommaire couvrant tous les chapitres, et chapitre 22 (lois de Newton, pages 52-57)
+en fin de document.
+
+```bash
+RECUEIL_SRC=Recueil_technique_complet.pdf CHAPTER22_SRC=Chapitre_22_Lois_de_Newton.pdf \
+  python3 pdfgen/assemble_recueil.py
+```
+
+Les PDF sources ne sont pas versionnés : fournir leurs chemins via `RECUEIL_SRC` / `CHAPTER22_SRC`.
+
 Pour le **recueil technique** (formulaire d'ingénierie, chapitres 01 à 22) :
 
 ```bash
