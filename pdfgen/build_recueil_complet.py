@@ -70,6 +70,8 @@ S = {
                    alignment=TA_CENTER),
     "matrix": st("matrix", fontName="DVSerif", fontSize=10.5, leading=13, textColor=FORMULE,
                  alignment=TA_CENTER),
+    "convBody": st("convBody", fontSize=9.5, leading=12.5, spaceAfter=0),
+    "convMeta": st("convMeta", fontSize=8.5, leading=11, textColor=META),
 }
 
 
@@ -383,17 +385,29 @@ story.append(info_box(
 
 # ===== Chapitre 20 =====
 story.append(chapter_band("Chapitre 20 — Fonctions binaires"))
-story.append(info_box(
-    "Conversions entre bases : décimal, binaire, hexadécimal, octal",
-    [formula("<b>Décimal → Binaire</b> : divisions successives par 2, restes lus de bas en haut<br/>"
-             "77 = 1001101<sub>2</sub> &nbsp;&nbsp;;&nbsp;&nbsp; <b>Binaire → Décimal</b> : somme des puissances de 2<br/>"
-             "1001101<sub>2</sub> = 64 + 8 + 4 + 1 = 77<br/>"
-             "<b>Décimal → Hexadécimal</b> : divisions successives par 16 &nbsp;&nbsp;;&nbsp;&nbsp; 77 = 4D<sub>16</sub><br/>"
-             "<b>Hexadécimal → Décimal</b> : 3DF7<sub>16</sub> = 3·4096 + 13·256 + 15·16 + 7 = 15863<br/>"
-             "<b>Binaire ↔ Hexadécimal</b> : groupes de 4 bits &nbsp;&nbsp;;&nbsp;&nbsp; 0100 1101<sub>2</sub> = 4D<sub>16</sub><br/>"
-             "<b>Décimal ↔ Octal</b> : divisions par 8 / groupes de 3 bits &nbsp;&nbsp;;&nbsp;&nbsp; 77 = 115<sub>8</sub>")],
-    meta="7065<sub>10</sub> = 7·10³ + 0·10² + 6·10¹ + 5·10⁰ &nbsp;|&nbsp; DCB : 4 bits par chiffre (8|4|2|1) &nbsp;|&nbsp; "
-         "Gray : 1er bit gardé, XOR adjacents &nbsp;|&nbsp; 1 Kio = 1024 o &nbsp;|&nbsp; 1 Mio = 1024² o."))
+# ===== PAGE DÉDIÉE : conversions entre bases =====
+story.append(PageBreak())
+story.append(h3("Conversions entre bases : décimal, binaire, hexadécimal, octal"))
+S["body"] = S["convBody"]  # page conversions compacte
+conversions = [
+    ("Décimal → Binaire", "On divise le nombre par 2 autant de fois que possible et on lit les restes de bas en haut.",
+     "77 = 1001101<sub>2</sub>"),
+    ("Binaire → Décimal", "On additionne les puissances de 2 correspondant aux bits à 1.",
+     "1001101<sub>2</sub> = 64 + 8 + 4 + 1 = 77"),
+    ("Décimal → Hexadécimal", "On divise le nombre par 16 autant de fois que possible.",
+     "77 = 4D<sub>16</sub> &nbsp;&nbsp;(4 × 16 + 13)"),
+    ("Hexadécimal → Décimal", "On additionne les puissances de 16 correspondant aux chiffres.",
+     "3DF7<sub>16</sub> = 3·4096 + 13·256 + 15·16 + 7 = 15863"),
+    ("Binaire ↔ Hexadécimal", "Un chiffre hexadécimal vaut 4 bits : on regroupe les bits par 4.",
+     "0100 1101<sub>2</sub> = 4D<sub>16</sub>"),
+    ("Décimal ↔ Octal", "On divise par 8, ou on regroupe les bits par 3.",
+     "77 = 115<sub>8</sub>"),
+]
+for titre, methode, exemple in conversions:
+    story.append(Paragraph("<b>" + titre + "</b> — " + methode + "<br/><font name='DVSerif'>"
+                           + exemple + "</font>", S["convBody"]))
+    story.append(Spacer(1, 3))
+
 dec_header = ["Décimal"] + [str(i) for i in range(16)]
 hex_row = ["<b>Hexa</b>"] + ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]
 bin_row = ["<b>Binaire</b>"] + ["0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111",
@@ -402,6 +416,45 @@ oct_row = ["<b>Octal</b>"] + ["0", "1", "2", "3", "4", "5", "6", "7",
                                 "10", "11", "12", "13", "14", "15", "16", "17"]
 story.append(data_table(dec_header, [hex_row, bin_row, oct_row], header=True,
                         widths=[0.11] + [0.89 / 16] * 16, fontsize=8, pad=3))
+
+# ===== Lien avec les tables de vérité : 2^n et nombre de colonnes =====
+story.append(h3("Tables de vérité : 2<sup>n</sup> lignes et nombre de colonnes"))
+story.append(Paragraph(
+    "Pour <b>n entrées</b>, il existe <b>2<sup>n</sup> combinaisons</b> possibles : le tableau de vérité "
+    "comporte donc <b>2<sup>n</sup> lignes</b>. n = 1 → 2 lignes ; n = 2 → 4 lignes ; n = 3 → 8 lignes ; "
+    "n = 4 → 16 lignes. Le tableau comporte <b>n colonnes d'entrées</b> plus les colonnes de sorties : "
+    "<b>n + m colonnes</b> au total pour m sorties.", S["body"]))
+story.append(Spacer(1, 4))
+story.append(Paragraph(
+    "Exemple : la table de vérité du chapitre (n = 2 entrées e₁, e₂ et 8 sorties OUI, NON, ET, OU, XOR, NAND, "
+    "NOR, XNOR) a 2² = <b>4 lignes</b> et 2 + 8 = <b>10 colonnes</b>. Pour n = 3 entrées : 2³ = <b>8 lignes</b>.",
+    S["convBody"]))
+story.append(Spacer(1, 5))
+story.append(data_table(
+    ["a", "b", "c", "ET (a·b·c)", "OU (a+b+c)", "XOR (a⊕b⊕c)"],
+    [
+        ["0", "0", "0", "0", "0", "0"],
+        ["0", "0", "1", "0", "1", "1"],
+        ["0", "1", "0", "0", "1", "1"],
+        ["0", "1", "1", "0", "1", "0"],
+        ["1", "0", "0", "0", "1", "1"],
+        ["1", "0", "1", "0", "1", "0"],
+        ["1", "1", "0", "0", "1", "0"],
+        ["1", "1", "1", "1", "1", "1"],
+    ], header=True, fontsize=8, pad=3))
+story.append(Paragraph("Table de vérité pour n = 3 entrées (a, b, c) : 2³ = 8 lignes, 3 + 3 = 6 colonnes.",
+                       S["convMeta"]))
+story.append(PageBreak())
+S["body"] = st("body")  # retour au style normal pour le reste du document
+
+# ===== Codes & unités mémoire (reste du chapitre 20) =====
+story.append(info_box(
+    "Codes &amp; unités mémoire",
+    [formula("7065<sub>10</sub> = 7·10³ + 0·10² + 6·10¹ + 5·10⁰ &nbsp;&nbsp;;&nbsp;&nbsp; "
+             "77<sub>10</sub> = 1001101<sub>2</sub> = 4D<sub>16</sub> &nbsp;&nbsp;;&nbsp;&nbsp; "
+             "3DF7<sub>16</sub> = 15863<sub>10</sub>")],
+    meta="DCB : 4 bits par chiffre (8|4|2|1) &nbsp;|&nbsp; Gray : 1er bit gardé, XOR adjacents &nbsp;|&nbsp; "
+         "1 Kio = 1024 o &nbsp;|&nbsp; 1 Mio = 1024² o."))
 story.append(info_box(
     "Algèbre de Boole &amp; lois de De Morgan",
     [OverlineLine([("a + b", True), (" = ", False), ("a", True), (" · ", False), ("b", True)]),

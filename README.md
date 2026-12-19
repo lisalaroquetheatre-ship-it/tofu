@@ -100,12 +100,15 @@ unités, description).
 
 ## Recueil technique complet (depuis recueil_technique_complet.html)
 
-`pdfgen/recueil_technique_complet.pdf` (6 pages) est généré par `pdfgen/build_recueil_complet.py`,
+`pdfgen/recueil_technique_complet.pdf` (7 pages) est généré par `pdfgen/build_recueil_complet.py`,
 qui reconstruct le contenu du document `recueil_technique_complet.html` avec le même style :
 bandeaux bleus `#1E3A5F`, cartouches `#EEF3F8` avec liseré gauche `#1E3A5F`, formules serif
 centrées, vecteurs et torseurs en vraies matrices entre parenthèses verticales dessinées,
-tableaux à en-tête bleu avec lignes alternées. Les polices DejaVu (Sans et Serif) sont fournies
-dans `pdfgen/fonts/` pour couvrir tous les symboles mathématiques.
+tableaux à en-tête bleu avec lignes alternées. Le chapitre 20 comprend **une page dédiée aux
+conversions** entre bases (décimal, binaire, hexadécimal, octal, avec méthodes et exemples, tableau
+ complet des bases) et à leur lien avec les tables de vérité (**2ⁿ lignes pour n entrées**, nombre de
+colonnes = n entrées + sorties, avec exemple pour n = 3). Les polices DejaVu (Sans et Serif) sont
+fournies dans `pdfgen/fonts/` pour couvrir tous les symboles mathématiques.
 
 ```bash
 python3 pdfgen/build_recueil_complet.py
