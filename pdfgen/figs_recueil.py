@@ -207,6 +207,101 @@ def fig_equilibre_horizontal():
     save(fig, "recueil_equilibre_horizontal.png")
 
 
+# ---------------------------------------------------------------- portes logiques
+def fig_portes():
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.0))
+    specs = [("Porte ET", "$S = A \\cdot B$", "&"), ("Porte OU", "$S = A + B$", ">="), ("Porte NON", "$S = \\bar{A}$", "not")]
+    for ax, (title, eq, kind) in zip(axes, specs):
+        clean_ax(ax)
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 6)
+        ax.set_title(title, color=NAVY, fontsize=11, fontweight="bold")
+        # entries
+        ax.plot([0.6, 2.2], [4.2, 4.2], color=GRAY, lw=1.4)
+        ax.plot([0.6, 2.2], [1.8, 1.8], color=GRAY, lw=1.4)
+        ax.text(0.3, 4.2, "$A$", fontsize=12, ha="center", va="center", color=NAVY)
+        ax.text(0.3, 1.8, "$B$", fontsize=12, ha="center", va="center", color=NAVY)
+        if kind == "not":
+            ax.plot([2.2, 2.2], [4.2, 1.8], color=GRAY, lw=1.4)
+            ax.add_patch(plt.Circle((2.6, 3.0), 0.18, facecolor="none", edgecolor=GRAY, lw=1.4))
+            ax.plot([2.78, 4.6], [3.0, 3.0], color=GRAY, lw=1.4)
+            ax.add_patch(plt.Rectangle((4.6, 1.6), 3.4, 2.8, facecolor="#EAF1F8", edgecolor=NAVY, lw=1.6))
+            ax.text(6.3, 3.0, "1", fontsize=16, ha="center", va="center", color=NAVY, fontweight="bold")
+            ax.plot([8.0, 9.4], [3.0, 3.0], color=GRAY, lw=1.4)
+            ax.text(9.6, 3.0, "$S$", fontsize=12, ha="center", va="center", color=NAVY)
+        else:
+            ax.add_patch(plt.Rectangle((2.2, 1.2), 3.6, 3.6, facecolor="#EAF1F8", edgecolor=NAVY, lw=1.6))
+            ax.text(4.0, 3.0, kind, fontsize=16, ha="center", va="center", color=NAVY, fontweight="bold")
+            ax.plot([5.8, 7.4], [3.0, 3.0], color=GRAY, lw=1.4)
+            ax.text(7.7, 3.0, "$S$", fontsize=12, ha="center", va="center", color=NAVY)
+        ax.text(5.0, 0.4, eq, fontsize=13, ha="center", color=BLUE)
+    save(fig, "recueil_portes.png")
+
+
+# ---------------------------------------------------------------- loi de Fitts
+def fig_fitts():
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ID = np.linspace(0, 5, 100)
+    a, b = 0.20, 0.10
+    T = a + b * ID
+    ax.plot(ID, T, color=NAVY, lw=2.2)
+    ax.plot(ID, T, "o", color=BLUE, ms=4)
+    ax.set_xlabel("ID = log$_2$(D/W + 1)  (bits)", color=GRAY, fontsize=11)
+    ax.set_ylabel("T = a + b·ID  (s)", color=GRAY, fontsize=11)
+    ax.set_title("Loi de Fitts — T croît linéairement avec ID", color=NAVY, fontsize=11, fontweight="bold")
+    ax.grid(True, ls=":", color="#D6E4F0")
+    ax.annotate("pente b, ordonnée à l'origine a", xy=(2.5, a + b * 2.5), xytext=(2.8, 0.32),
+                color=ORANGE, fontsize=10,
+                arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.2))
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    save(fig, "recueil_fitts.png")
+
+
+# ---------------------------------------------------------------- niveaux electriques
+def fig_niveaux():
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    clean_ax(ax)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 5)
+    # zones
+    ax.axhspan(0, 1.2, color="#FBECEC")
+    ax.axhspan(1.2, 2.6, color="#FDF6E7")
+    ax.axhspan(2.6, 4.2, color="#EDF3E8")
+    ax.text(0.2, 0.6, "Zone basse\n(V_s ≤ V_OL)", fontsize=9, color=RED, va="center")
+    ax.text(0.2, 1.9, "Zone indéterminée", fontsize=9, color=ORANGE, va="center")
+    ax.text(0.2, 3.4, "Zone haute\n(V_s ≥ V_OH)", fontsize=9, color=GREEN, va="center")
+    for y, lab in [(1.2, "$V_{IL}$ / $V_{OL}$"), (2.6, "$V_{IH}$ / $V_{OH}$")]:
+        ax.plot([0, 10], [y, y], ls="--", color=GRAY, lw=1.2)
+        ax.text(9.9, y + 0.12, lab, fontsize=10, color=NAVY, ha="right")
+    ax.annotate("", xy=(5, 3.4), xytext=(5, 0.6),
+                arrowprops=dict(arrowstyle="<->", color=BLUE, lw=1.6))
+    ax.text(5.2, 2.0, "marges de bruit\net zone indéterminée", fontsize=9, color=BLUE, va="center")
+    ax.set_title("Niveaux logiques : plages basse / haute et seuils", color=NAVY, fontsize=11, fontweight="bold")
+    save(fig, "recueil_niveaux.png")
+
+
+# ---------------------------------------------------------------- fonction lineaire f(x)=2x
+def fig_fonction_2x():
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(5.4, 4.6))
+    x = np.linspace(-3, 3.4, 100)
+    ax.plot(x, 2 * x, color=NAVY, lw=2.2)
+    for xi, yi in [(-2, -4), (0, 0), (3, 6)]:
+        ax.plot(xi, yi, "o", color=BLUE, ms=7)
+        ax.annotate(f"({xi}, {yi})", xy=(xi, yi), xytext=(xi + 0.15, yi + 0.5), fontsize=10, color=GRAY)
+    ax.axhline(0, color=GRAY, lw=1)
+    ax.axvline(0, color=GRAY, lw=1)
+    ax.set_xlabel("x (m)", color=GRAY, fontsize=11)
+    ax.set_ylabel("f(x) = 2x (m)", color=GRAY, fontsize=11)
+    ax.set_title("f(x) = 2x — droite passant par l'origine", color=NAVY, fontsize=11, fontweight="bold")
+    ax.grid(True, ls=":", color="#D6E4F0")
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    save(fig, "recueil_fonction_2x.png")
+
+
 if __name__ == "__main__":
     fig_solide_isole()
     fig_forces_usuelles()
@@ -214,3 +309,7 @@ if __name__ == "__main__":
     fig_plan_incline()
     fig_atwood()
     fig_equilibre_horizontal()
+    fig_portes()
+    fig_fitts()
+    fig_niveaux()
+    fig_fonction_2x()
