@@ -15,14 +15,15 @@ Support de cours de **physique — mécanique du point matériel**.
   produits scalaire, vectoriel, mixte et double produit vectoriel ; repère orthonormé direct ; poids et
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
-- **`pdfgen/Recueil_vectoriel_et_mecanique.pdf`** — recueil de 33 pages au format A4 (en français),
+- **`pdfgen/Recueil_vectoriel_et_mecanique.pdf`** — recueil de 28 pages au format A4 (en français),
   dans la **charte exacte de l'original** (même format, même style, même design) : la page de garde
-  (page 1), l'introduction (page 9) et les pages 4 à 27 du formulaire (pages 10-33) sont reprises
-  telles quelles du PDF source, avec leur numéro de page renuméroté (+6). Seuls le **sommaire
-  (page 8, mis à jour)** et le **thème F « Mémo méthode — vecteurs, forces, moments et PFS »
-  (pages 2-7, placé au début)** sont nouveaux : vecteur AB, produit vectoriel, angles, quatre
-  cadrans, poids, moments 2D/3D, torseurs, PFS et exemple résolu complet, générés dans la même
-  charte (bandeaux teal, cartes blanches bordurées, formules Computer Modern).
+  (page 1), l'introduction (page 4) et les pages 4 à 27 du formulaire (pages 5-28) sont reprises
+  telles quelles du PDF source, avec leur numéro de page renuméroté (+1). Seuls le **sommaire
+  (page 3, mis à jour)** et le **thème F « Mémo méthode » (page 2, placé au début)** sont nouveaux :
+  toutes les formules du cours condensées **sur une page** (vecteur AB, produit vectoriel, angles,
+  quatre cadrans avec les parenthèses des F et du P selon leur place, poids, centre de gravité,
+  moments 2D/3D, torseurs entre parenthèses, PFS et exemple résolu complet), générées dans la même
+  charte (bandeau teal, formules Computer Modern).
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
@@ -91,16 +92,17 @@ Le générateur reprend la **charte graphique du document source** : police Inte
 numéro géant, page de titre sombre à liserés, et **une carte blanche par formule** (titre, formule,
 unités, description).
 
-## Recueil vectoriel et mécanique (thème F au début, charte d'origine)
+## Recueil vectoriel et mécanique (thème F sur une page, au début, charte d'origine)
 
-`pdfgen/Recueil_vectoriel_et_mecanique.pdf` (33 pages) reproduit le PDF source d'origine de 27 pages
+`pdfgen/Recueil_vectoriel_et_mecanique.pdf` (28 pages) reproduit le PDF source d'origine de 27 pages
 **avec le même format, le même style et le même design** : la page de garde (page 1), l'introduction
-(page 9) et les pages 4 à 27 du source (pages 10-33) sont reprises telles quelles — seul le numéro de
-page imprimé en pied de page est recouvert puis renuméroté (+6). Seuls le **sommaire (page 8)** et le
-**thème F (pages 2-7, placé au début)** sont nouveaux, générés dans la charte exacte de l'original par
-`pdfgen/build_recueil_vectoriel.py` (couleurs TEAL/INK de la charte, cartes blanches bordurées,
-formules LaTeX rendues en Computer Modern à 300 dpi, en-têtes et pieds de page aux positions de
-l'original). Le thème F n'est plus ajouté en fin de document.
+(page 4) et les pages 4 à 27 du source (pages 5-28) sont reprises telles quelles — seul le numéro de
+page imprimé en pied de page est recouvert puis renuméroté (+1). Seuls le **sommaire (page 3)** et le
+**thème F (page 2, au début)** sont nouveaux : le chapitre F condense **toutes les formules du cours
+sur une seule page** (deux colonnes, parenthèses des torseurs et des forces P et F selon leur place,
+toutes les indications), généré dans la charte exacte de l'original par
+`pdfgen/build_recueil_vectoriel.py` (couleurs TEAL/INK, formules LaTeX en Computer Modern 300 dpi,
+en-têtes et pieds de page aux positions de l'original). Le thème F n'est plus ajouté en fin de document.
 
 Le PDF source n'est pas versionné : fournir son chemin via `RECUEIL_VECT_SRC`.
 
