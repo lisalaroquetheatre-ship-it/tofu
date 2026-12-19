@@ -2,3 +2,4 @@ reportlab
 matplotlib
 numpy
 pillow
+svglib
