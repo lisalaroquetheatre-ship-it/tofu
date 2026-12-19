@@ -82,3 +82,18 @@ Le générateur reprend la **charte graphique du document source** : police Inte
 `pdfgen/fonts/`), palette vert `#1F6B67` / foncé `#12383D` / or `#D9A33A`, bandeau de chapitre avec
 numéro géant, page de titre sombre à liserés, et **une carte blanche par formule** (titre, formule,
 unités, description).
+
+## Page A4 « Base des torseurs, moments et calculs de P et F »
+
+`pdfgen/Recueil_vectoriel_et_mecanique.pdf` (27 pages) contient, en fin du thème A (section A4,
+page 19), une page de synthèse : norme et projections (cos/sin), règle du signe du poids P, place de
+F dans les parenthèses du torseur selon le point de réduction (G, A, B ou projection), convention
+d’écriture du moment en 2D et calcul en B à partir de AB.
+
+```bash
+python3 pdfgen/insert_page_base_torseurs.py
+```
+
+Le script génère la page en typographie vectorielle (Inter + Computer Modern via matplotlib
+mathtext), insère la page et synchronise le sommaire et la pagination. Il refuse de réinsérer la
+page si elle est déjà présente. Sortie personnalisable avec `RECUEIL_SRC` / `RECUEIL_OUT`.
