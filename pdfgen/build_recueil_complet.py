@@ -121,12 +121,14 @@ def formula(text):
     return Paragraph(text, S["formula"])
 
 
-def data_table(head, rows, widths=None, header=True):
+def data_table(head, rows, widths=None, header=True, fontsize=9.5, pad=6):
+    head_style = ParagraphStyle("cellHeadX", parent=S["cellHead"], fontSize=fontsize, leading=fontsize + 2.5)
+    cell_style = ParagraphStyle("cellX", parent=S["cell"], fontSize=fontsize, leading=fontsize + 2.5)
     data = []
     if header:
-        data.append([Paragraph(h, S["cellHead"]) for h in head])
+        data.append([Paragraph(h, head_style) for h in head])
     for row in rows:
-        data.append([c if isinstance(c, Flowable) else Paragraph(str(c), S["cell"]) for c in row])
+        data.append([c if isinstance(c, Flowable) else Paragraph(str(c), cell_style) for c in row])
     if widths is None:
         widths = [CW / len(data[0])] * len(data[0])
     else:
@@ -135,8 +137,8 @@ def data_table(head, rows, widths=None, header=True):
     style = [
         ("GRID", (0, 0), (-1, -1), 0.5, TABLE_BORDER),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("LEFTPADDING", (0, 0), (-1, -1), pad),
+        ("RIGHTPADDING", (0, 0), (-1, -1), pad),
         ("TOPPADDING", (0, 0), (-1, -1), 5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("ROWBACKGROUNDS", (0, 1 if header else 0), (-1, -1), [WHITE, ROW_ALT]),
@@ -382,18 +384,24 @@ story.append(info_box(
 # ===== Chapitre 20 =====
 story.append(chapter_band("Chapitre 20 — Fonctions binaires"))
 story.append(info_box(
-    "Conversions, codes &amp; unités mémoire",
-    [formula("7065<sub>10</sub> = 7·10³ + 0·10² + 6·10¹ + 5·10⁰ &nbsp;&nbsp;;&nbsp;&nbsp; "
-             "77<sub>10</sub> = 1001101<sub>2</sub> = 4D<sub>16</sub> &nbsp;&nbsp;;&nbsp;&nbsp; "
-             "3DF7<sub>16</sub> = 15863<sub>10</sub>")],
-    meta="DCB : 4 bits par chiffre (8|4|2|1) &nbsp;|&nbsp; Gray : 1er bit gardé, XOR adjacents &nbsp;|&nbsp; "
-         "1 Kio = 1024 o &nbsp;|&nbsp; 1 Mio = 1024² o."))
+    "Conversions entre bases : décimal, binaire, hexadécimal, octal",
+    [formula("<b>Décimal → Binaire</b> : divisions successives par 2, restes lus de bas en haut<br/>"
+             "77 = 1001101<sub>2</sub> &nbsp;&nbsp;;&nbsp;&nbsp; <b>Binaire → Décimal</b> : somme des puissances de 2<br/>"
+             "1001101<sub>2</sub> = 64 + 8 + 4 + 1 = 77<br/>"
+             "<b>Décimal → Hexadécimal</b> : divisions successives par 16 &nbsp;&nbsp;;&nbsp;&nbsp; 77 = 4D<sub>16</sub><br/>"
+             "<b>Hexadécimal → Décimal</b> : 3DF7<sub>16</sub> = 3·4096 + 13·256 + 15·16 + 7 = 15863<br/>"
+             "<b>Binaire ↔ Hexadécimal</b> : groupes de 4 bits &nbsp;&nbsp;;&nbsp;&nbsp; 0100 1101<sub>2</sub> = 4D<sub>16</sub><br/>"
+             "<b>Décimal ↔ Octal</b> : divisions par 8 / groupes de 3 bits &nbsp;&nbsp;;&nbsp;&nbsp; 77 = 115<sub>8</sub>")],
+    meta="7065<sub>10</sub> = 7·10³ + 0·10² + 6·10¹ + 5·10⁰ &nbsp;|&nbsp; DCB : 4 bits par chiffre (8|4|2|1) &nbsp;|&nbsp; "
+         "Gray : 1er bit gardé, XOR adjacents &nbsp;|&nbsp; 1 Kio = 1024 o &nbsp;|&nbsp; 1 Mio = 1024² o."))
 dec_header = ["Décimal"] + [str(i) for i in range(16)]
 hex_row = ["<b>Hexa</b>"] + ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]
 bin_row = ["<b>Binaire</b>"] + ["0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111",
                                 "1000", "1001", "1010", "1011", "1100", "1101", "1110", "1111"]
-story.append(data_table(dec_header, [hex_row, bin_row], header=True,
-                        widths=[0.10] + [0.90 / 16] * 16))
+oct_row = ["<b>Octal</b>"] + ["0", "1", "2", "3", "4", "5", "6", "7",
+                                "10", "11", "12", "13", "14", "15", "16", "17"]
+story.append(data_table(dec_header, [hex_row, bin_row, oct_row], header=True,
+                        widths=[0.11] + [0.89 / 16] * 16, fontsize=8, pad=3))
 story.append(info_box(
     "Algèbre de Boole &amp; lois de De Morgan",
     [OverlineLine([("a + b", True), (" = ", False), ("a", True), (" · ", False), ("b", True)]),
