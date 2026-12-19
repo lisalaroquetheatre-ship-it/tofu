@@ -68,10 +68,13 @@ python3 pdfgen/build_pdf_recueil.py  # écrit pdfgen/Recueil_technique.pdf
 
 Sortie personnalisable avec `RECUEIL_OUT=/chemin/Recueil_technique.pdf`.
 
-Le recueil couvre les **22 chapitres** : circuits, composants, associations, mécanique, thermique,
-géométrie, signaux, outils, innovation, conversions, mesures/incertitudes, carte heuristique, Agile,
-6-3-5, storyboard, conception universelle, ergonomie IHM, SysML, cinématique, binaire, fonctions
-linéaires et lois de Newton. La structure est **pilotée par les données** : les chapitres 01 à 22 sont
+Le générateur couvre **26 chapitres** : circuits, puis **un chapitre par composant** (conducteur et
+résistance, condensateur, bobine, diode, transistor bipolaire — chacun avec les formules de base et
+un exemple chiffré de calcul complet), associations, mécanique, thermique, géométrie, signaux,
+outils, innovation, conversions, mesures/incertitudes, carte heuristique, Agile, 6-3-5, storyboard,
+conception universelle, ergonomie IHM, SysML, cinématique, binaire, fonctions linéaires et lois de
+Newton. La numérotation des chapitres et des pages est continue (01→26) et le sommaire est généré
+automatiquement à partir de l'ordre des chapitres. La structure est **pilotée par les données** : les chapitres 01 à 22 sont
 définis dans `pdfgen/recueil_data_a.py` à `recueil_data_e.py` (blocs `fbox`, `note`, `table`, `fig`,
 `ol`, `ul`, `h3`) et rendus par `build_pdf_recueil.py`.
 

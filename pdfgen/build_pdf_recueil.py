@@ -280,17 +280,44 @@ def render_block(story, b, sec_title):
         story.append(PageBreak())
 
 
-def render_chapter(story, ch):
-    story.append(chapter_band(ch["num"], ch["title"], ch.get("subtitle")))
+def render_chapter(story, ch, num):
+    story.append(chapter_band(num, ch["title"], ch.get("subtitle")))
     for p in ch.get("intro", []):
         story.append(Paragraph(p, S["body"]))
+    prefix = str(int(num))
     for sec in ch["sections"]:
-        if sec.get("id"):
-            story.append(Paragraph(sec["id"], S["secLabel"]))
+        sid = sec.get("id")
+        if sid:
+            sid = re.sub(r"^\d+", prefix, sid)
+            story.append(Paragraph(sid, S["secLabel"]))
         story.append(Paragraph(sec["title"], S["secTitle"]))
         for b in sec["blocks"]:
             render_block(story, b, sec["title"])
     story.append(PageBreak())
+
+# ------------------------------------------------------------------ ordre et numérotation des chapitres
+import recueil_data_a
+import recueil_data_b
+import recueil_data_c
+import recueil_data_d
+import recueil_data_e
+import recueil_data_components
+
+ORDERED = [(recueil_data_a.CHAPTERS[0], "01")]
+ORDERED += [(c, c["num"]) for c in recueil_data_components.CHAPTERS]
+ORDERED += [(recueil_data_a.CHAPTERS[2], "07"), (recueil_data_a.CHAPTERS[3], "08"),
+            (recueil_data_a.CHAPTERS[4], "09")]
+ORDERED += [(recueil_data_b.CHAPTERS[i], n) for i, n in enumerate(["10", "11", "12", "13", "14"])]
+ORDERED += [(recueil_data_c.CHAPTERS[i], n) for i, n in
+            enumerate(["15", "16", "17", "18", "19", "20", "21", "22"])]
+ORDERED += [(recueil_data_d.CHAPTERS[i], n) for i, n in enumerate(["23", "24", "25"])]
+ORDERED.append((recueil_data_e.CHAPTERS[0], "26"))
+
+SHORT = ["Circuits", "Résistances", "Condensateurs", "Bobines", "Diodes", "Transistors",
+         "Associations", "Mécanique", "Thermique", "Géométrie", "Signaux", "Outils",
+         "Innovation", "Conversions", "Mesures", "Carte", "Agile", "6-3-5", "Storyboard",
+         "Conception", "Ergonomie", "SysML", "Cinématique", "Binaire", "Fonctions", "Newton"]
+assert len(SHORT) == len(ORDERED), (len(SHORT), len(ORDERED))
 
 # ------------------------------------------------------------------ contenu
 story = []
@@ -304,46 +331,20 @@ story.append(Paragraph("Formulaire d'ingénierie", S["subtitle"]))
 story.append(Spacer(1, 16))
 story.append(Paragraph("Codes, formules, définitions, tableaux et schémas — ordre global croissant", S["titleBody"]))
 story.append(Spacer(1, 120))
-story.append(Paragraph(
-    "01 Circuits · 02 Composants · 03 Associations · 04 Mécanique · 05 Thermique · 06 Géométrie · 07 Signaux · "
-    "08 Outils · 09 Innovation · 10 Conversions · 11 Mesures · 12 Carte heuristique · 13 Agile · 14 6-3-5 · "
-    "15 Storyboard · 16 Conception · 17 Ergonomie · 18 SysML · 19 Cinématique · 20 Binaire · 21 Fonctions · 22 Newton",
+story.append(Paragraph(" · ".join(f"{num} {short}" for (ch, num), short in zip(ORDERED, SHORT)),
     S["titleList"]))
 story.append(PageBreak())
 
 # ===== Sommaire =====
 story.append(Paragraph("Sommaire", S["sommaireTitle"]))
 story.append(Spacer(1, 12))
-sommaire = [
-    ("01", "Circuits électriques", "Grandeurs, lois, générateurs, récepteurs, Millman, puissances"),
-    ("02", "Composants séparés", "Conducteurs, résistances, condensateurs, bobines, diodes, transistors"),
-    ("03", "Associations et circuits mixtes", "Séries, parallèles, diviseurs, régimes transitoires, résonance"),
-    ("04", "Mécanique", "Efforts, moments, travail, énergie, rotation, passerelle électromécanique"),
-    ("05", "Thermique, hydraulique et rendement", "Chaleur, changement d'état, pression, débit, pertes et rendements en cascade"),
-    ("06", "Géométrie et cinématique", "Distances, trigonométrie, mouvements, demi-tour, arrêt, fonctions"),
-    ("07", "Signaux, logique et binaire", "Échantillonnage, algèbre booléenne, portes, transferts, niveaux électriques"),
-    ("08", "Outils : organigramme, SysML, algorithme et Python", "Formes, méthodes, pseudo-code, syntaxe et correspondances"),
-    ("09", "Innovation et analyse fonctionnelle", "Définitions, distinctions et lecture d'un besoin"),
-    ("10", "Conversions exhaustives", "Préfixes, longueurs, masses, temps, angles, énergie, puissance, pression, débit"),
-    ("11", "Mesures, incertitudes et organigramme", "Statistiques, incertitudes type A/B, compatibilité, démarche"),
-    ("12", "Carte heuristique", "Structurer et mémoriser les idées autour d'un thème central"),
-    ("13", "Méthode Agile et tableau Kanban", "Itérations, sprints, flux tiré, limite WIP"),
-    ("14", "Méthode 6-3-5 — brainwriting", "Créativité collective écrite en rotation"),
-    ("15", "Scénario d'usage et storyboard", "Raconter l'interaction en vignettes"),
-    ("16", "Conception universelle et maquette", "Sept principes de Ronald Mace, wireframe"),
-    ("17", "Ergonomie IHM — Fitts et contraste", "Loi de Fitts, contraste WCAG/RGAA"),
-    ("18", "Analyse système et SysML", "Bête à cornes, contexte, cycle de vie, SysML"),
-    ("19", "Le mouvement et la cinématique", "Repérage, MRU, MRUV, MRUA, arrêt, demi-tour"),
-    ("20", "Les fonctions binaires", "ET, OU, NON, De Morgan, niveaux électriques"),
-    ("21", "Les fonctions linéaires", "Coefficient directeur, méthodes de calcul, graphique"),
-    ("22", "Les lois de Newton", "Forces, accélération, équilibre, PFD, statique"),
-]
 ACCENTS = ["#1F6B67", "#336B8C", "#5A5C99", "#8A5B38", "#A0613A", "#6B6A34",
            "#7B4B7A", "#3E6E50", "#8B5E3C", "#2E6261", "#9A5B34"]
 rows = []
-for i, (n, titre, desc) in enumerate(sommaire):
+for i, (ch, num) in enumerate(ORDERED):
     num_style = ParagraphStyle(f"sumNum{i}", parent=S["sumNum"], textColor=colors.HexColor(ACCENTS[i % len(ACCENTS)]))
-    rows.append([Paragraph(n, num_style), Paragraph(titre, S["sumTitle"]), Paragraph(desc, S["sumDesc"])])
+    rows.append([Paragraph(num, num_style), Paragraph(ch["title"], S["sumTitle"]),
+                 Paragraph(ch.get("subtitle", ""), S["sumDesc"])])
 t = Table(rows, colWidths=[30, 190, CW - 220])
 t.setStyle(TableStyle([
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -359,18 +360,11 @@ story.append(Paragraph(
     "lorsqu'elles sont des écritures équivalentes, afin d'éviter les doublons.", S["body"]))
 story.append(PageBreak())
 
-# ===== Chapitres 01 à 22 (données) =====
-import recueil_data_a
-import recueil_data_b
-import recueil_data_c
-import recueil_data_d
-import recueil_data_e
+# ===== Chapitres (ordre et numérotation définis ci-dessus) =====
+for ch, num in ORDERED:
+    render_chapter(story, ch, num)
 
-for module in (recueil_data_a, recueil_data_b, recueil_data_c, recueil_data_d, recueil_data_e):
-    for ch in module.CHAPTERS:
-        render_chapter(story, ch)
-
-story.append(Paragraph("Fin du recueil technique — chapitres 01 à 22", S["end"]))
+story.append(Paragraph(f"Fin du recueil technique — chapitres 01 à {ORDERED[-1][1]}", S["end"]))
 
 # ------------------------------------------------------------------ build
 doc = SimpleDocTemplate(OUT_PDF, pagesize=A4,
