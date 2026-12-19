@@ -42,3 +42,17 @@ python3 pdfgen/build_pdf_19b20.py  # écrit Calcul_vectoriel_actions_mouvement.p
 ```
 
 Sortie personnalisable avec `PDF_19B20_OUT=/chemin/Calcul_vectoriel_actions_mouvement.pdf`.
+
+Pour le **recueil technique** (formulaire d'ingénierie, chapitres 01 à 22) :
+
+```bash
+python3 pdfgen/figs_recueil.py       # génère les schémas du chapitre 22 dans pdfgen/assets/
+python3 pdfgen/build_pdf_recueil.py  # écrit pdfgen/Recueil_technique.pdf
+```
+
+Sortie personnalisable avec `RECUEIL_OUT=/chemin/Recueil_technique.pdf`.
+
+Le script `build_pdf_recueil.py` contient l'infrastructure complète du recueil (page de titre,
+sommaire 01→22, helpers `concept_table`, `formula_box`, `note_box`) et le chapitre 22 (lois de
+Newton) en exemple complet. Les chapitres 01 à 21 suivent le même patron et seront ajoutés
+progressivement.
