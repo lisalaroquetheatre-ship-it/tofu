@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Genere le recueil vectoriel et mecanique avec le theme F (memo methode).
 
-Les pages 4 a 27 du PDF source d'origine sont inseres telles quelles (style et
-mise en page garantis identiques). La page de garde, le sommaire (page 2) et
-l'introduction (page 3) sont regeneres pour mentionner le theme F, et le
-chapitre F (memo methode : vecteurs, forces, moments et PFS, pages 28-33) est
-ajoute en fin de document.
+Le chapitre F (memo methode : vecteurs, forces, moments et PFS, pages 2-7) est
+place AU DEBUT du document, juste apres la page de garde. La page de garde, le
+sommaire et l'introduction sont regeneres pour le mentionner et donner la
+pagination a jour. Les pages 4 a 27 du PDF source d'origine sont inseres a la
+suite (positions 10 a 33) avec leur style et leur mise en page inchanges ; leur
+numero de page impres en pied de page est recouvre puis renumerote (+6).
 
 Le PDF source n'est pas versionne : fournir son chemin via RECUEIL_VECT_SRC.
 
@@ -30,6 +31,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
 from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, PageBreak,
                                 PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
@@ -216,26 +218,26 @@ garde = [
     Spacer(1, 0.4 * cm),
     Paragraph("Codes, formules, définitions, tableaux et schémas — ordre global croissant", S_PETIT),
     Spacer(1, 1.2 * cm),
-    Paragraph("1 Repères · 2 Calcul vectoriel · 3 Moments · 4 Torseurs · 5 Liaisons", S_Centre),
-    Paragraph("A Forces · B Moments · C Torseurs · D PFD · E PFS · F Mémo méthode", S_Centre),
+    Paragraph("F Mémo méthode (chapitre placé au début) · 1 Repères · 2 Calcul vectoriel", S_Centre),
+    Paragraph("3 Moments · 4 Torseurs · 5 Liaisons · A Forces · B Moments · C Torseurs · D PFD · E PFS", S_Centre),
 ]
 construire(os.path.join(TMP, "garde.pdf"), garde, garde=True)
 
 # ---------- 2. sommaire + introduction ----------
 rows = [
-    ("", "Introduction", "Objectifs, organisation en deux parties et conventions de lecture", "3"),
-    ("1", "Repères, bases et projections", "Repère orthonormé et base mobile, Chasles, norme, cosinus directeurs, projections, colinéarité et orthogonalité", "4"),
-    ("2", "Calcul vectoriel complet", "Addition et scalaire, produits scalaire, vectoriel, mixte et double produit vectoriel, dérivation et formule de Bour", "7"),
-    ("3", "Moments et liens vectoriels", "Moment en un point et sur un axe, composantes, bras de levier, Varignon, cas parallèle et orthogonal", "11"),
-    ("4", "Torseurs : définitions et propriétés", "Definition, transport, champ des moments, invariants, axe central, somme et égalité", "13"),
-    ("5", "Torseurs usuels et torseurs des liaisons", "Glisseur, couple, torseurs dynamique, cinématique et statique, tableau complet des liaisons", "15"),
-    ("A", "Bases, repères et calcul de F", "Repère orthonormé, projections, force horizontale, verticale et inclinée, vocabulaire de la force", "17"),
-    ("B", "Moments des actions", "Moment en un point et sur un axe, bras de levier, poids, tirures, Varignon, cas parallèle et orthogonal", "20"),
-    ("C", "Algèbre vectorielle et torseurs", "Produits scalaire, vectoriel, mixte, définition, transport, torseurs usuels, liaisons et invariants", "22"),
-    ("D", "PFD — du dynamique au statique", "Résultante dynamique, torseur dynamique, théorèmes du moment, passage à l'équilibre", "25"),
-    ("E", "PFS appliqué", "Condition nécessaire et suffisante d'équilibre, équations scalaires, méthode en six étapes", "27"),
     ("F", "Mémo méthode : vecteurs, forces, moments et PFS",
-     "Repère et vecteur AB, produit vectoriel, angles, quatre cadrans, poids, moments 2D et 3D, torseurs, PFS et exemple résolu", "28"),
+     "Chapitre autonome placé au début : repère et vecteur AB, produit vectoriel, angles, quatre cadrans, poids, moments 2D et 3D, torseurs, PFS et exemple résolu", "2"),
+    ("", "Introduction", "Objectifs, organisation en deux parties et conventions de lecture", "9"),
+    ("1", "Repères, bases et projections", "Repère orthonormé et base mobile, Chasles, norme, cosinus directeurs, projections, colinéarité et orthogonalité", "10"),
+    ("2", "Calcul vectoriel complet", "Addition et scalaire, produits scalaire, vectoriel, mixte et double produit vectoriel, dérivation et formule de Bour", "13"),
+    ("3", "Moments et liens vectoriels", "Moment en un point et sur un axe, composantes, bras de levier, Varignon, cas parallèle et orthogonal", "17"),
+    ("4", "Torseurs : définitions et propriétés", "Definition, transport, champ des moments, invariants, axe central, somme et égalité", "19"),
+    ("5", "Torseurs usuels et torseurs des liaisons", "Glisseur, couple, torseurs dynamique, cinématique et statique, tableau complet des liaisons", "21"),
+    ("A", "Bases, repères et calcul de F", "Repère orthonormé, projections, force horizontale, verticale et inclinée, vocabulaire de la force", "23"),
+    ("B", "Moments des actions", "Moment en un point et sur un axe, bras de levier, poids, tirures, Varignon, cas parallèle et orthogonal", "26"),
+    ("C", "Algèbre vectorielle et torseurs", "Produits scalaire, vectoriel, mixte, définition, transport, torseurs usuels, liaisons et invariants", "28"),
+    ("D", "PFD — du dynamique au statique", "Résultante dynamique, torseur dynamique, théorèmes du moment, passage à l'équilibre", "31"),
+    ("E", "PFS appliqué", "Condition nécessaire et suffisante d'équilibre, équations scalaires, méthode en six étapes", "33"),
 ]
 donnees = [["", "Chapitre", "Contenu", "Page"]]
 for num, titre, desc, page in rows:
@@ -253,27 +255,28 @@ t.setStyle(TableStyle([
     ("TOPPADDING", (0, 0), (-1, -1), 4),
     ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
     ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, FOND]),
-    ("BACKGROUND", (0, len(donnees) - 1), (-1, len(donnees) - 1), colors.HexColor("#E4EDF7")),
+    ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#E4EDF7")),
 ]))
 
 sommaire = [
     Paragraph("Sommaire", S_TITRE),
     t,
     Spacer(1, 8),
-    Paragraph("La première partie (titres 1 à 5) et la deuxième partie (thèmes A à F) se suivent dans une pagination continue.", S_TEXTE),
+    Paragraph("Le thème F, chapitre autonome et bien séparé, est placé au début du document (pages 2 à 7). La première partie (titres 1 à 5) et la deuxième partie (thèmes A à E) se suivent dans une pagination continue.", S_TEXTE),
     Paragraph("Chaque encadré est titré : la ou les formules sur leur ligne, les unités du Système international, puis l'utilité concrète.", S_TEXTE),
-    Paragraph("Le thème F est un chapitre autonome, bien séparé des autres : il reprend la méthode de cours pas à pas et se termine par un exemple entièrement résolu.", S_TEXTE),
+    Paragraph("Le thème F reprend la méthode de cours pas à pas, avec les signes, les unités et un exemple entièrement résolu.", S_TEXTE),
     PageBreak(),
     Paragraph("Introduction", S_TITRE),
     Paragraph("Objectif du recueil", S_H2),
     Paragraph("Ce recueil regroupe les formules essentielles de physique appliquée en deux parties qui se suivent. La première partie traite du calcul vectoriel, des repères et des torseurs ; la deuxième partie traite de la mécanique du solide, des moments, du principe fondamental de la dynamique et du principe fondamental de la statique.", S_TEXTE),
     Paragraph("Organisation en deux parties", S_H2),
     Paragraph("Première partie, titres 1 à 5 : le titre 1 pose les repères, les bases et les projections ; le titre 2 développe le calcul vectoriel complet, de l'addition aux produits scalaire, vectoriel, mixte et double produit vectoriel, puis à la dérivation et à la formule de Bour ; le titre 3 traite des moments et de leurs liens vectoriels ; le titre 4 définit les torseurs, leur transport et leurs invariants ; le titre 5 présente les torseurs usuels et le tableau des liaisons.", S_TEXTE),
-    Paragraph("Deuxième partie, thèmes A à F : le thème A reprend les repères et le calcul d'une force selon sa position, le thème B détaille les moments, le bras de levier et le théorème de Varignon, le thème C applique l'algèbre vectorielle aux torseurs, le thème D montre le passage du PFD au statique et le thème E applique le PFS avec une méthode en six étapes. Le thème F, chapitre autonome et bien séparé, condense la méthode de cours : vecteur AB et repère, produit vectoriel, angles et parallélisme, repérage d'une force dans les quatre cadrans, poids et centre de gravité, moments en 2D et en 3D, torseurs et PFS, puis un exemple résolu complet.", S_TEXTE),
+    Paragraph("Deuxième partie, thèmes A à E : le thème A reprend les repères et le calcul d'une force selon sa position, le thème B détaille les moments, le bras de levier et le théorème de Varignon, le thème C applique l'algèbre vectorielle aux torseurs, le thème D montre le passage du PFD au statique et le thème E applique le PFS avec une méthode en six étapes.", S_TEXTE),
+    Paragraph("Place du thème F : chapitre autonome et bien séparé, il est placé au début du recueil (pages 2 à 7), juste après la page de garde, pour servir de mémo méthode sous la main. Il condense la méthode de cours : vecteur AB et repère, produit vectoriel, angles et parallélisme, repérage d'une force dans les quatre cadrans, poids et centre de gravité, moments en 2D et en 3D, torseurs et PFS, puis un exemple résolu complet.", S_TEXTE),
     Paragraph("Comment lire les cartes de formules", S_H2),
     Paragraph("Chaque encadré est titré et présente la ou les formules sur leur propre ligne, les unités du Système international, puis l'utilité concrète de la relation. Les angles s'expriment en radians sauf indication contraire et toutes les grandeurs sont exprimées en unités SI. Les schémas de repères et de moments accompagnent les relations pour éviter tout chevauchement de lecture.", S_TEXTE),
 ]
-construire(os.path.join(TMP, "sommaire.pdf"), sommaire, offset=1)
+construire(os.path.join(TMP, "sommaire.pdf"), sommaire, offset=7)
 
 # ---------- 3. nouveau theme F ----------
 F = []
@@ -438,31 +441,51 @@ F.append(carte("Réaction en A : norme et angle",
                texte="La réaction en A est horizontale, dirigée vers la droite : le câble équilibre à lui seul la verticale du poids."))
 F.append(vigilance("Vérification : 0,5 × 20 000 − 10 000 = 0, donc la réaction verticale Y_A vaut bien 0 N. L'appui en A ne reprend que l'effort horizontal, et tous les moments ont été calculés au même point A avant d'être additionnés."))
 
-construire(os.path.join(TMP, "themeF.pdf"), F, offset=27)
+construire(os.path.join(TMP, "themeF.pdf"), F, offset=1)
 
 # ---------- 4. assemblage ----------
+DECALAGE = 6  # le theme F (6 pages) est place en debut : les pages source glissent de +6
+
+
+def renumerotee(page, nouveau_numero):
+    """Recouvre le numero de page imprime en pied (Inter 7,5, gris #A8A59D,
+    baseline a 21 pt du bas, centre) et ecrit le nouveau numero a la meme place."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    c.setFillColor(colors.white)
+    c.rect(0, 15, PAGE_W, 18, stroke=0, fill=1)
+    c.setFont("Inter", 7.5)
+    c.setFillColor(colors.HexColor("#A8A59D"))
+    c.drawCentredString(PAGE_W / 2, 20.99, str(nouveau_numero))
+    c.showPage()
+    c.save()
+    buf.seek(0)
+    page.merge_page(PdfReader(buf).pages[0])
+    return page
+
+
 orig = PdfReader(ORIGINAL)
 garde_pdf = PdfReader(os.path.join(TMP, "garde.pdf"))
 sommaire_pdf = PdfReader(os.path.join(TMP, "sommaire.pdf"))
 themeF_pdf = PdfReader(os.path.join(TMP, "themeF.pdf"))
 
 writer = PdfWriter()
-writer.add_page(garde_pdf.pages[0])
-for p in sommaire_pdf.pages:
+writer.add_page(garde_pdf.pages[0])          # page 1 : garde
+for p in themeF_pdf.pages:                    # pages 2-7 : theme F au debut
     writer.add_page(p)
-for i in range(3, len(orig.pages)):
+for p in sommaire_pdf.pages:                  # pages 8-9 : sommaire + introduction
+    writer.add_page(p)
+for i in range(3, len(orig.pages)):           # pages 10-33 : source pages 4-27 renumerotees
     writer.add_page(orig.pages[i])
-debut_F = len(writer.pages) + 1
-for p in themeF_pdf.pages:
-    writer.add_page(p)
+    renumerotee(writer.pages[len(writer.pages) - 1], i + 1 + DECALAGE)
 
 writer.add_metadata({
-    "/Title": "Recueil technique — formulaire d'ingénierie (avec mémo méthode F)",
+    "/Title": "Recueil technique — formulaire d'ingénierie (mémo méthode F au début)",
     "/Subject": "Calcul vectoriel, repères, torseurs et mécanique du solide",
 })
 with open(OUT, "wb") as fh:
     writer.write(fh)
 
-print("Sommaire : theme F page", debut_F)
+print("Sommaire : theme F pages 2-7, introduction page 9, pages source renumerotees +", DECALAGE)
 print("Total pages :", len(writer.pages))
 print("Sortie :", OUT)

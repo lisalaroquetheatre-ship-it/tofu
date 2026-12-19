@@ -16,11 +16,12 @@ Support de cours de **physique — mécanique du point matériel**.
   projection d'une force dans le plan ; moment d'une force et torseurs d'actions mécaniques ; coordonnées
   cartésiennes et polaires ; demi-tour ; MRUA ; repère de Frenet ; MCU et MCUV.
 - **`pdfgen/Recueil_vectoriel_et_mecanique.pdf`** — recueil de 33 pages au format A4 (en français) :
-  les 27 pages d'origine du formulaire (repères, calcul vectoriel, moments, torseurs, liaisons,
-  forces, PFD, PFS) sont inchangées ; page de garde, sommaire et introduction sont régénérés pour
-  mentionner le **thème F « Mémo méthode — vecteurs, forces, moments et PFS »**, chapitre autonome
-  ajouté en pages 28-33 (vecteur AB, produit vectoriel, angles, quatre cadrans, poids, moments 2D/3D,
-  torseurs, PFS et exemple résolu complet).
+  le **thème F « Mémo méthode — vecteurs, forces, moments et PFS »**, chapitre autonome, est placé
+  **au début du document, en pages 2-7** (vecteur AB, produit vectoriel, angles, quatre cadrans,
+  poids, moments 2D/3D, torseurs, PFS et exemple résolu complet). Page de garde, sommaire (page 8)
+  et introduction (page 9) sont régénérés pour le mentionner ; les pages d'origine du formulaire
+  (repères, calcul vectoriel, moments, torseurs, liaisons, forces, PFD, PFS) sont insérées telles
+  quelles en pages 10-33, avec leur numéro de page renuméroté (+6).
 - **`pdfgen/`** — scripts Python qui génèrent ces documents (figures et graphiques matplotlib,
   formules de notation mathématique rendues en images, assemblage reportlab).
 
@@ -89,11 +90,12 @@ Le générateur reprend la **charte graphique du document source** : police Inte
 numéro géant, page de titre sombre à liserés, et **une carte blanche par formule** (titre, formule,
 unités, description).
 
-## Recueil vectoriel et mécanique (thème F ajouté)
+## Recueil vectoriel et mécanique (thème F au début)
 
 `pdfgen/Recueil_vectoriel_et_mecanique.pdf` (33 pages) est assemblé à partir du PDF source d'origine
-de 27 pages : pages 4 à 27 insérées telles quelles, page de garde, sommaire (page 2) et introduction
-(page 3) régénérés, puis thème F (pages 28-33) ajouté en fin de document.
+de 27 pages : page de garde (page 1), **thème F placé au début (pages 2-7)**, sommaire (page 8) et
+introduction (page 9) régénérés, puis pages 4 à 27 du source insérées en pages 10-33 avec renumérotation
+du pied de page (+6). Le thème F n'est plus ajouté en fin de document.
 
 Le PDF source n'est pas versionné : fournir son chemin via `RECUEIL_VECT_SRC`.
 
