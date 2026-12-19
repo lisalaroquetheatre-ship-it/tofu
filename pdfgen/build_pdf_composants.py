@@ -60,10 +60,10 @@ def st(name, **kw):
     return ParagraphStyle(name, **base)
 
 S = {
-    "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=18, leading=24,
+    "bandTitle": st("bandTitle", fontName="Inter-Bold", fontSize=16, leading=22,
                     textColor=WHITE, spaceAfter=0),
     "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"),
-                  leftIndent=30.6, spaceAfter=0),
+                  leftIndent=25.3, spaceAfter=0),
     "secTitle": st("secTitle", fontName="Inter-Bold", fontSize=12, leading=15,
                    textColor=BLUE, spaceBefore=10, spaceAfter=6),
     "cardTitle": st("cardTitle", fontName="Inter-Bold", fontSize=9.5, leading=12,
@@ -93,8 +93,8 @@ def formula_image(tex, fs=12, color=FORMULA_HEX):
 # ------------------------------------------------------------------ helpers
 def chapter_band(num, title, subtitle=None):
     heading = Paragraph(
-        f'<font name="Inter-Bold" size="20" color="#A5C4C2">{num}</font>'
-        f'<font name="Inter-Bold" size="18" color="#FFFFFF">&nbsp;&nbsp;{title}</font>',
+        f'<font name="Inter-Bold" size="16" color="#A5C4C2">{num}</font>'
+        f'<font name="Inter-Bold" size="16" color="#FFFFFF">&nbsp;&nbsp;{title}</font>',
         S["bandTitle"],
     )
     content = [heading]
