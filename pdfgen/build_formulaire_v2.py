@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
 FORM_DIR = os.path.join(ASSETS, "formulas")
 os.makedirs(FORM_DIR, exist_ok=True)
-OUT_PDF = os.environ.get("COMPOSANTS_OUT", os.path.join(HERE, "Formulaire_composants.pdf"))
+OUT_PDF = os.environ.get("COMPOSANTS_OUT", os.path.join(HERE, "COMPOSANT_CLAIR.pdf"))
 
 # ------------------------------------------------------------------ fontes
 FONT_DIR = os.path.join(HERE, "fonts")
