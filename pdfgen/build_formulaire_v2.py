@@ -85,6 +85,7 @@ DPI = 400
 
 
 def formula_image(tex, fs=13, color=FORMULA_HEX):
+    tex = f"${tex}$"
     key = hashlib.md5(f"{tex}|{fs}|{color}".encode()).hexdigest()[:12]
     path = os.path.join(FORM_DIR, key + ".png")
     if not os.path.exists(path):
@@ -190,10 +191,7 @@ def on_page(canvas, doc):
 
 # ------------------------------------------------------------------ dedup ecriture strictement identique
 def normalize(tex):
-    t = tex.replace(" ", "")
-    t = t.replace(r"\cdot", "*").replace(r"\times", "*")
-    t = t.replace(r"\,", "").replace(r"\!", "")
-    return t
+    return "".join(tex.split())
 
 
 def dedup(chapters):
