@@ -1,3 +1,12 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Formulaire des composants : résistance, condensateur, bobine, diode, transistor.
+
+Même mise en page que Formulaire_composants.pdf (charte Recueil technique) :
+bandeaux de chapitres teal foncé, cartes de formules non sécables avec titre,
+formule LaTeX, unités SI et phrase d'utilité. Chaque composant a son titre
+central (bandeau) et chaque formule son titre et son explication.
+"""
 import os
 import hashlib
 import matplotlib
@@ -57,6 +66,7 @@ def st(name, **kw):
     base = dict(fontName="Inter", fontSize=9.5, leading=13.5, textColor=INK,
                 alignment=TA_LEFT, spaceAfter=5)
     base.update(kw)
+    base["spaceAfter"] = kw.get("spaceAfter", 5)
     return ParagraphStyle(name, **base)
 
 S = {
@@ -65,7 +75,7 @@ S = {
     "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"),
                   leftIndent=12.7, spaceAfter=0),
     "secTitle": st("secTitle", fontName="Inter-Bold", fontSize=12, leading=15,
-                   textColor=BLUE, spaceBefore=10, spaceAfter=6),
+                   textColor=BLUE, spaceBefore=10, spaceAfter=6, keepWithNext=1),
     "cardTitle": st("cardTitle", fontName="Inter-Bold", fontSize=9.5, leading=12,
                     textColor=TEAL_DARK, spaceAfter=3),
     "units": st("units", fontSize=7.8, leading=10, textColor=GRAY, spaceAfter=2),
@@ -75,8 +85,9 @@ S = {
                   textColor=GRAY, alignment=TA_CENTER, spaceBefore=3, spaceAfter=8),
 }
 
-# ------------------------------------------------------------------ formules LaTeX -> image vectorielle rastérisée haute résolution
+# ------------------------------------------------------------------ formules LaTeX -> image haute résolution
 DPI = 400
+
 
 def formula_image(tex, fs=12, color=FORMULA_HEX):
     key = hashlib.md5(f"{tex}|{fs}|{color}".encode()).hexdigest()[:12]
@@ -89,6 +100,7 @@ def formula_image(tex, fs=12, color=FORMULA_HEX):
     with PILImage.open(path) as im:
         w, h = im.size
     return RLImage(path, width=w * 72.0 / DPI, height=h * 72.0 / DPI)
+
 
 # ------------------------------------------------------------------ helpers
 def chapter_band(num, title, subtitle=None):
@@ -136,13 +148,15 @@ def formula_card(title, tex, units, desc, fs=10):
 def section(title):
     return Paragraph(title, S["secTitle"])
 
+
 # ------------------------------------------------------------------ en-tête / pied de page
 def on_page(canvas, doc):
     canvas.saveState()
     canvas.setFont("Inter", 7.5)
     canvas.setFillColor(GRAY)
     canvas.drawString(ML, PAGE_H - 11 * mm, "Recueil technique — formulaire d'ingénierie")
-    canvas.drawRightString(PAGE_W - MR, PAGE_H - 11 * mm, "Composants : condensateur, bobine, diode, transistor")
+    canvas.drawRightString(PAGE_W - MR, PAGE_H - 11 * mm,
+                           "Composants : résistance, condensateur, bobine, diode, transistor")
     canvas.setStrokeColor(colors.HexColor("#D6E4F0"))
     canvas.setLineWidth(0.6)
     canvas.line(ML, PAGE_H - 14 * mm, PAGE_W - MR, PAGE_H - 14 * mm)
@@ -150,165 +164,270 @@ def on_page(canvas, doc):
     canvas.drawRightString(PAGE_W - MR, 8 * mm, f"Page {canvas.getPageNumber()}")
     canvas.restoreState()
 
-# ------------------------------------------------------------------ CONTENU : 4 composants uniquement
+
+# ------------------------------------------------------------------ CONTENU : 5 composants, toutes les formules
 story = []
 
-# ============================ 1. CONDENSATEUR ============================
-story.append(chapter_band("1", "Condensateur",
-                          "Composant isolé, géométrie, associations et régimes transitoires"))
+# ============================ 1. RÉSISTANCE ============================
+story.append(chapter_band("1", "Résistance (R)",
+                          "Loi d'Ohm, puissances, géométrie, associations et lois de circuits"))
+
+story.append(section("Loi d'Ohm, puissances et énergie"))
+story.append(formula_card("Loi d'Ohm (formes isolées)",
+    r"$U = R\,I \quad ; \quad I = \frac{U}{R} \quad ; \quad R = \frac{U}{I}$",
+    "U : V ; I : A ; R : Ω",
+    "Relie tension, courant et résistance en continu ou en valeur efficace."))
+story.append(formula_card("Puissances (active, effet Joule)",
+    r"$P = U I = R I^2 = \frac{U^2}{R} \quad ; \quad U = \sqrt{P R} \quad ; \quad I = \sqrt{\frac{P}{R}} \quad ; \quad R = \frac{U^2}{P}$",
+    "P : W ; U : V ; I : A ; R : Ω",
+    "Toutes les façons de calculer la puissance dissipée ou d'en isoler une grandeur."))
+story.append(formula_card("Énergie dissipée",
+    r"$W = P t = U I t = R I^2 t = \frac{U^2}{R} t$",
+    "W : J ; P : W ; t : s",
+    "Énergie thermique produite pendant une durée t."))
+
+story.append(section("Géométrie, conductivité et température"))
+story.append(formula_card("Résistance géométrique et section",
+    r"$R = \rho \frac{L}{S} \quad ; \quad S = \pi r^2 = \frac{\pi d^2}{4}$",
+    "R : Ω ; ρ : Ω·m ; L : m ; S : m² ; r, d : m",
+    "Dépend de la résistivité ρ, de la longueur L et de la section du fil."))
+story.append(formula_card("Conductance et conductivité",
+    r"$G = \frac{1}{R} \quad ; \quad I = G U \quad ; \quad \sigma = \frac{1}{\rho} \quad ; \quad G = \sigma \frac{S}{L}$",
+    "G : S (siemens) ; σ : S·m⁻¹ ; R : Ω",
+    "Formules inverses utiles pour l'analyse nodale."))
+story.append(formula_card("Variation thermique d'une résistance",
+    r"$R(T) = R_0 [1 + \alpha (T - T_0)] \quad ; \quad \alpha = \frac{R(T) - R_0}{R_0 (T - T_0)}$",
+    "R : Ω ; T : °C ou K ; α : K⁻¹ ; R_0 : Ω à T_0",
+    "Variation thermique d'une résistance (CTN, CTP, cuivre) ; α s'isole de la mesure."))
+
+story.append(section("Associations et diviseurs"))
+story.append(formula_card("Résistances en série et en parallèle",
+    r"$R_{\mathrm{s\acute{e}r}} = \sum_{k=1}^{n} R_k \quad ; \quad \frac{1}{R_{\mathrm{par}}} = \sum_{k=1}^{n} \frac{1}{R_k} \quad ; \quad R_{\mathrm{par},2} = \frac{R_1 R_2}{R_1 + R_2}$",
+    "R : Ω ; n : sans unité",
+    "Réduction des associations de résistances ; en parallèle, formule produit sur somme pour deux branches."))
+story.append(formula_card("Ponts diviseurs (tension, courant, résistance)",
+    r"$U_2 = E \frac{R_2}{R_1 + R_2} \quad ; \quad I_1 = I_{\mathrm{tot}} \frac{R_2}{R_1 + R_2} \quad ; \quad R_2 = R_1 \frac{U_2}{E - U_2}$",
+    "U, E : V ; I : A ; R : Ω",
+    "Dimensionnement rapide des diviseurs à vide."))
+
+story.append(section("Lois de circuits et bruit thermique"))
+story.append(formula_card("Kirchhoff, Thévenin et Norton",
+    r"$\sum U_k = 0 \quad ; \quad \sum I_k = 0 \quad ; \quad R_{TH} = R_N \quad ; \quad I_N = \frac{V_{TH}}{R_{TH}} \quad ; \quad V_{TH} = R_N I_N$",
+    "U, V : V ; I : A ; R : Ω",
+    "Lois de circuits et équivalences de sources."))
+story.append(formula_card("Bruit thermique (Johnson-Nyquist)",
+    r"$v_n = \sqrt{4 k_B T R \Delta f} \quad ; \quad i_n = \sqrt{\frac{4 k_B T \Delta f}{R}}$",
+    "v_n : V ; i_n : A ; T : K ; Δf : Hz ; R : Ω ; k_B : J·K⁻¹",
+    "Tension et courant de bruit thermique sur une bande passante Δf."))
+story.append(PageBreak())
+
+# ============================ 2. CONDENSATEUR ============================
+story.append(chapter_band("2", "Condensateur (C)",
+                          "Charge, géométrie, associations, transitoire RC, alternatif et filtres"))
 
 story.append(section("Formules de base (composant isolé)"))
-story.append(formula_card("Charge d'un condensateur",
-    r"$Q = C\,U \quad ; \quad C = \frac{Q}{U} \quad ; \quad U = \frac{Q}{C}$",
+story.append(formula_card("Charge, tension et capacité",
+    r"$Q = C U \quad ; \quad C = \frac{Q}{U} \quad ; \quad U = \frac{Q}{C}$",
     "Q : C (coulomb) ; C : F (farad) ; U : V (volt)",
-    "La charge stockée est proportionnelle à la tension ; les trois écritures sont équivalentes."))
-story.append(formula_card("Capacité d'un condensateur plan",
-    r"$C = \frac{\varepsilon S}{e} \quad ; \quad \varepsilon = \frac{C\,e}{S} \quad ; \quad S = \frac{C\,e}{\varepsilon} \quad ; \quad e = \frac{\varepsilon S}{C}$",
-    "C : F ; ε : F·m⁻¹ ; S : m² ; e : m",
-    "La capacité augmente avec la surface des armatures et la permittivité, diminue avec l'épaisseur du diélectrique."))
-story.append(formula_card("Courant et tension dynamique",
-    r"$i = C\,\frac{du}{dt} \quad ; \quad u(t) = u(0) + \frac{1}{C}\int i(t)\,dt$",
+    "Relations fondamentales en régime statique ; les trois écritures sont équivalentes."))
+story.append(formula_card("Régime à courant constant",
+    r"$Q = I t \quad ; \quad \Delta U = \frac{I t}{C} \quad ; \quad t = \frac{C \Delta U}{I}$",
+    "Q : C ; I : A ; t : s ; C : F ; ΔU : V",
+    "Charge ou décharge linéaire (ex. ondulation d'alimentation)."))
+story.append(formula_card("Relations différentielles et intégrales",
+    r"$i(t) = C \frac{du(t)}{dt} \quad ; \quad u(t) = \frac{1}{C}\int_{t_0}^{t} i(\tau)\,d\tau + U(t_0)$",
     "i : A ; C : F ; u : V ; t : s",
     "Le courant dépend de la vitesse de variation de la tension ; une tension continue idéale ne produit aucun courant."))
-story.append(formula_card("Énergie stockée",
-    r"$E = \frac{1}{2} C U^2 \quad ; \quad E = \frac{Q^2}{2C} \quad ; \quad E = \frac{1}{2} Q U$",
+story.append(formula_card("Condensateur plan et champ électrique",
+    r"$C = \varepsilon_0 \varepsilon_r \frac{S}{d} \quad ; \quad E_{\mathrm{champ}} = \frac{U}{d}$",
+    "C : F ; ε₀ : F·m⁻¹ ; ε_r : sans unité ; S : m² ; d : m",
+    "Géométrie des armatures et champ interne ; la capacité augmente avec la surface et diminue avec l'épaisseur du diélectrique."))
+story.append(formula_card("Énergies stockées",
+    r"$E = \frac{1}{2} C U^2 = \frac{1}{2} Q U = \frac{Q^2}{2C}$",
     "E : J ; C : F ; U : V ; Q : C",
-    "L'énergie est emmagasinée dans le champ électrique et libérée lors de la décharge."))
-
-story.append(section("Régime sinusoïdal (alternatif)"))
-story.append(formula_card("Impédance et réactance capacitive",
-    r"$Z_C = \frac{1}{C\omega} = \frac{1}{2\pi f C} \quad ; \quad X_C = \frac{1}{C\omega}$",
-    "Z_C, X_C : Ω ; C : F ; ω : rad·s⁻¹ ; f : Hz",
-    "Le condensateur bloque davantage les basses fréquences ; son impédance diminue quand la fréquence augmente."))
+    "Énergie électrostatique emmagasinée dans le champ électrique."))
 
 story.append(section("Associations"))
-story.append(formula_card("Condensateurs en série",
-    r"$\frac{1}{C_{eq}} = \sum_i \frac{1}{C_i} \quad ; \quad C_{eq} = \frac{C_1 C_2}{C_1 + C_2} \; \text{(cas de deux)}$",
-    "C_eq, C_i : F",
-    "En série, les condensateurs se comportent comme des résistances en parallèle pour la capacité équivalente."))
-story.append(formula_card("Condensateurs en parallèle",
-    r"$C_{eq} = \sum_i C_i$",
-    "C_eq, C_i : F",
-    "Les capacités s'additionnent ; la tension aux bornes est commune."))
+story.append(formula_card("Groupements série et parallèle",
+    r"$C_{\mathrm{par}} = \sum C_k \quad ; \quad \frac{1}{C_{\mathrm{s\acute{e}r}}} = \sum \frac{1}{C_k} \quad ; \quad C_{\mathrm{s\acute{e}r},2} = \frac{C_1 C_2}{C_1 + C_2}$",
+    "C : F ; n : sans unité",
+    "Associations série et parallèle ; en série, les condensateurs se comportent comme des résistances en parallèle."))
 
 story.append(section("Régime transitoire (circuit RC)"))
-story.append(formula_card("Constante de temps RC",
-    r"$\tau = R\,C$",
-    "τ : s ; R : Ω ; C : F",
-    "Temps caractéristique de charge ou de décharge ; au bout de τ, environ 63 % du régime final est atteint."))
-story.append(formula_card("Charge et décharge d'un condensateur",
-    r"$u_C(t) = E\left(1 - e^{-t/\tau}\right) \quad ; \quad u_C(t) = E\,e^{-t/\tau}$",
-    "u_C : V ; E : V ; t : s ; τ : s",
-    "Réponse à un échelon de tension : la charge tend vers E, la décharge décroît exponentiellement."))
+story.append(formula_card("Transitoire RC (charge, décharge, temps)",
+    r"$\tau = R C \quad ; \quad u_C(t) = E\left(1 - e^{-t/\tau}\right) \quad ; \quad u_C(t) = U_0 e^{-t/\tau} \quad ; \quad t = -\tau \ln\!\left(1 - \frac{u_C}{E}\right)$",
+    "τ : s ; R : Ω ; C : F ; u_C, U_0, E : V ; t : s",
+    "Évolution temporelle et inversion du temps ; au bout de τ, environ 63 % du régime final est atteint."))
+
+story.append(section("Alternatif, redressement et filtres"))
+story.append(formula_card("Alternatif, ESR et pertes diélectriques",
+    r"$X_C = \frac{1}{2\pi f C} \quad ; \quad \underline{Z}_C = \mathrm{ESR} - \frac{j}{2\pi f C} \quad ; \quad \tan\delta = \frac{1}{Q_C} = \mathrm{ESR} \cdot 2\pi f C \quad ; \quad P_{\mathrm{ESR}} = \mathrm{ESR} \cdot I_{\mathrm{eff}}^2$",
+    "X_C, Z_C : Ω ; f : Hz ; ESR : Ω ; Q_C : sans unité ; P_ESR : W ; I_eff : A",
+    "Impédance réelle avec résistance série équivalente et pertes diélectriques."))
+story.append(formula_card("Redressement et filtrage (ondulation)",
+    r"$V_{\mathrm{ond}} \approx \frac{I_{\mathrm{charge}}}{f_{\mathrm{ond}} C} \quad ; \quad V_{\mathrm{dc}} \approx V_{\mathrm{cr\^ete}} - \frac{V_{\mathrm{ond}}}{2}$",
+    "V : V ; I : A ; f : Hz ; C : F",
+    "Estimation de l'ondulation résiduelle après pont de diodes."))
+story.append(formula_card("Filtres RC (coupure et gain)",
+    r"$f_c = \frac{1}{2\pi R C} \quad ; \quad H(j\omega)_{\mathrm{PB}} = \frac{1}{1 + j\frac{f}{f_c}} \quad ; \quad H(j\omega)_{\mathrm{PH}} = \frac{j\frac{f}{f_c}}{1 + j\frac{f}{f_c}}$",
+    "f_c : Hz ; f : Hz ; H : sans unité ; R : Ω ; C : F",
+    "Fréquences de coupure et fonctions de transfert passe-bas / passe-haut."))
 story.append(PageBreak())
 
-# ============================ 2. BOBINE ============================
-story.append(chapter_band("2", "Bobine / Inductance",
-                          "Composant isolé, associations et régimes transitoires"))
+# ============================ 3. BOBINE ============================
+story.append(chapter_band("3", "Bobine / Inductance (L)",
+                          "Magnétisme, associations, couplage, transformateur et transitoire RL"))
 
 story.append(section("Formules de base (composant isolé)"))
-story.append(formula_card("Flux et inductance",
-    r"$\Phi = L\,I \quad ; \quad L = \frac{\Phi}{I} \quad ; \quad I = \frac{\Phi}{L}$",
-    "Φ : Wb (weber) ; L : H (henry) ; I : A",
-    "Le flux magnétique embrassé est proportionnel au courant ; l'inductance L caractérise la bobine."))
-story.append(formula_card("Comportement dynamique",
-    r"$u = L\,\frac{di}{dt} \quad ; \quad i(t) = i(0) + \frac{1}{L}\int u(t)\,dt$",
-    "u : V ; L : H ; i : A ; t : s",
+story.append(formula_card("Relations différentielles et intégrales",
+    r"$u(t) = L \frac{di(t)}{dt} \quad ; \quad i(t) = \frac{1}{L}\int_{t_0}^{t} u(\tau)\,d\tau + I(t_0)$",
+    "u : V ; L : H (henry) ; i : A ; t : s",
     "La bobine s'oppose aux variations de courant ; une variation brutale crée une surtension."))
-story.append(formula_card("Énergie stockée",
-    r"$E = \frac{1}{2} L i^2 \quad ; \quad E = \frac{\Phi^2}{2L}$",
-    "E : J ; L : H ; i : A ; Φ : Wb",
-    "L'énergie est stockée dans le champ magnétique et dépend du carré du courant."))
+story.append(formula_card("Modèle réel et pertes fer/cuivre",
+    r"$u(t) = r i(t) + L \frac{di(t)}{dt} \quad ; \quad P_{\mathrm{cuivre}} = r I_{\mathrm{eff}}^2$",
+    "r : Ω ; L : H ; u : V ; i : A ; P_cuivre : W",
+    "Inclut la résistance du bobinage ; pertes Joule dans le fil."))
+story.append(formula_card("Magnétisme (flux, champ, Faraday, Lenz)",
+    r"$\Phi = B S \cos\theta \quad ; \quad N\Phi = L I \quad ; \quad e = -N\frac{d\Phi}{dt} = -L\frac{di}{dt} \quad ; \quad H = \frac{N I}{l}$",
+    "Φ : Wb (weber) ; B : T (tesla) ; S : m² ; N : sans unité ; H : A·m⁻¹ ; l : m",
+    "Relie excitation magnétique, flux et force contre-électromotrice (lois de Faraday et Lenz)."))
+story.append(formula_card("Géométrie et énergie",
+    r"$L = \mu_0 \mu_r \frac{N^2 S}{l} \quad ; \quad E = \frac{1}{2} L I^2$",
+    "L : H ; μ₀ : H·m⁻¹ ; μ_r : sans unité ; N : sans unité ; S : m² ; l : m ; E : J",
+    "Inductance d'un solénoïde et énergie magnétique stockée."))
 
-story.append(section("Régime sinusoïdal (alternatif)"))
-story.append(formula_card("Impédance et réactance inductive",
-    r"$Z_L = L\omega = 2\pi f L \quad ; \quad X_L = L\omega$",
-    "Z_L, X_L : Ω ; L : H ; ω : rad·s⁻¹ ; f : Hz",
-    "La bobine bloque davantage les hautes fréquences ; son impédance croît avec la fréquence."))
-
-story.append(section("Associations (sans couplage magnétique)"))
-story.append(formula_card("Bobines en série",
-    r"$L_{eq} = \sum_i L_i$",
-    "L_eq, L_i : H",
-    "Les inductances s'additionnent lorsqu'elles sont parcourues par le même courant."))
-story.append(formula_card("Bobines en parallèle",
-    r"$\frac{1}{L_{eq}} = \sum_i \frac{1}{L_i} \quad ; \quad L_{eq} = \frac{L_1 L_2}{L_1 + L_2} \; \text{(cas de deux)}$",
-    "L_eq, L_i : H",
-    "La conductance inductive s'additionne ; formule valable sans couplage magnétique."))
+story.append(section("Associations et couplage mutuel"))
+story.append(formula_card("Groupements et couplage entre deux bobines",
+    r"$L_{\mathrm{s\acute{e}r}} = \sum L_k \quad ; \quad M = k\sqrt{L_1 L_2} \quad ; \quad L_{\mathrm{\acute{e}q}} = L_1 + L_2 \pm 2M \quad ; \quad v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}$",
+    "L, M : H ; k : sans unité ; v_1 : V ; i_1, i_2 : A",
+    "Associations et couplage entre deux bobines ; le signe ± dépend du sens d'enroulement."))
+story.append(formula_card("Transformateur idéal (rapports)",
+    r"$\frac{U_2}{U_1} = \frac{N_2}{N_1} = m \quad ; \quad \frac{I_2}{I_1} = \frac{1}{m} \quad ; \quad Z_{\mathrm{primaire}} = \frac{Z_{\mathrm{charge}}}{m^2}$",
+    "U : V ; I : A ; Z : Ω ; N, m : sans unité",
+    "Transformation de tension, courant et impédance."))
 
 story.append(section("Régime transitoire (circuit RL)"))
-story.append(formula_card("Constante de temps RL",
-    r"$\tau = \frac{L}{R}$",
-    "τ : s ; L : H ; R : Ω",
-    "τ caractérise la montée du courant dans une bobine ; le courant ne s'établit pas instantanément."))
-story.append(formula_card("Établissement et coupure du courant",
-    r"$i(t) = \frac{E}{R}\left(1 - e^{-t/\tau}\right) \quad ; \quad i(t) = \frac{E}{R}\,e^{-t/\tau}$",
-    "i : A ; E : V ; R : Ω ; t : s ; τ : s",
-    "À l'établissement le courant croît exponentiellement vers E/R ; à la coupure il décroît exponentiellement."))
+story.append(formula_card("Transitoire RL (établissement, coupure, surtension)",
+    r"$\tau = \frac{L}{R} \quad ; \quad i(t) = \frac{E}{R}\left(1 - e^{-t/\tau}\right) \quad ; \quad i(t) = I_0 e^{-t/\tau} \quad ; \quad u_{\mathrm{pic}} = L\frac{di}{dt}$",
+    "τ : s ; L : H ; R : Ω ; E : V ; i, I_0 : A ; u_pic : V",
+    "Établissement, coupure et surtension de commutation."))
+
+story.append(section("Alternatif, résonance et facteur de qualité"))
+story.append(formula_card("Impédance, résonance et sélectivité",
+    r"$X_L = 2\pi f L \quad ; \quad \underline{Z}_L = r + j L\omega \quad ; \quad f_0 = \frac{1}{2\pi\sqrt{LC}} \quad ; \quad Q = \frac{X_L}{r} = \frac{f_0}{\Delta f}$",
+    "X_L, Z_L : Ω ; r : Ω ; f_0 : Hz ; Q : sans unité ; Δf : Hz ; L : H ; C : F",
+    "Impédance, résonance série/parallèle et sélectivité."))
 story.append(PageBreak())
 
-# ============================ 3. DIODE ============================
-story.append(chapter_band("3", "Diode",
-                          "Sens de conduction, modèles et diode Zener"))
+# ============================ 4. DIODE ============================
+story.append(chapter_band("4", "Diode",
+                          "Jonction PN, modèles, capacité, thermique, LED et diode Zener"))
 
-story.append(section("Sens de conduction"))
-story.append(formula_card("Sens passant — seuil simplifié",
-    r"$U \approx U_D \quad (I > 0)$",
-    "U, U_D : V ; I : A",
-    "La diode passante impose une chute de tension presque constante, voisine du seuil U_D (≈ 0,7 V pour le silicium)."))
-story.append(formula_card("Sens bloquant",
-    r"$I \approx 0 \quad (U < U_D)$",
-    "I : A ; U, U_D : V",
-    "En polarisation inverse ou sous le seuil, la diode ne conduit pratiquement pas."))
-story.append(formula_card("Modèle exponentiel complet",
-    r"$I = I_S\left(e^{\frac{U}{n U_T}} - 1\right)$",
-    "I, I_S : A ; U, U_T : V ; n : sans unité",
-    "Décrit la conduction dans le sens passant ; le courant croît très vite au-delà du seuil."))
-story.append(formula_card("Puissance dissipée",
-    r"$P_D = U_D \cdot I$",
-    "P_D : W ; U_D : V ; I : A",
-    "Puissance transformée en chaleur dans la diode passante ; à comparer aux limites du composant."))
+story.append(section("Modèle de jonction PN"))
+story.append(formula_card("Équation de Shockley et tension thermique",
+    r"$I_D = I_S\left(e^{\frac{V_D}{n V_T}} - 1\right) \quad ; \quad V_T = \frac{k_B T}{q} \quad ; \quad V_D = n V_T \ln\!\left(\frac{I_D}{I_S} + 1\right)$",
+    "I_D, I_S : A ; V_D, V_T : V ; n : sans unité ; T : K ; q : C",
+    "Modèle exponentiel de la jonction PN ; V_T est la tension thermique."))
+story.append(formula_card("Courant inverse et fuite thermique",
+    r"$I_R \approx I_S \quad ; \quad I_S(T_2) \approx I_S(T_1) \cdot 2^{\frac{T_2 - T_1}{10}}$",
+    "I_R, I_S : A ; T : °C ou K",
+    "Ordre de grandeur de l'augmentation du courant de fuite avec la température (doublement tous les 10 °C)."))
+story.append(formula_card("Modèles en conduction et résistance dynamique",
+    r"$V_{AK} = V_d + r_d I_D \quad ; \quad r_d = \frac{n V_T}{I_D} \quad ; \quad P_D = V_D I_D$",
+    "V_AK, V_d : V ; r_d : Ω ; I_D : A ; P_D : W ; n : sans unité",
+    "Approximation linéaire, pente en petits signaux et dissipation."))
+story.append(formula_card("Capacité de jonction (transition et diffusion)",
+    r"$C_j(V_R) = \frac{C_{j0}}{\left(1 + \frac{V_R}{V_{bi}}\right)^m} \quad ; \quad C_d = \tau_T \frac{I_D}{V_T}$",
+    "C_j, C_j0, C_d : F ; V_R, V_bi : V ; m : sans unité ; τ_T : s",
+    "Effets capacitifs en polarisation inverse (varicap) et en directe."))
+story.append(formula_card("Thermique de jonction",
+    r"$T_J = T_A + R_{th(JA)} P_D \quad ; \quad P_{D\max} = \frac{T_{J\max} - T_A}{R_{th(JA)}}$",
+    "T_J, T_A, T_Jmax : °C ou K ; R_th(JA) : K/W ; P_D : W",
+    "Vérification de la température maximale admissible de la jonction."))
 
-story.append(section("Diode Zener (polarisation inverse)"))
-story.append(formula_card("Tension stabilisée et résistance de limitation",
-    r"$U \approx U_Z \quad ; \quad R = \frac{E - U_Z}{I_Z}$",
-    "U, U_Z, E : V ; I_Z : A ; R : Ω",
-    "En polarisation inverse, la Zener maintient une tension quasi constante U_Z ; R limite le courant."))
+story.append(section("Applications : LED et diode Zener"))
+story.append(formula_card("LED et résistance de série",
+    r"$R = \frac{V_{CC} - V_{LED}}{I_{LED}} \quad ; \quad V_{\mathrm{tot}} = \sum V_{LED,k}$",
+    "R : Ω ; V_CC, V_LED : V ; I_LED : A",
+    "Résistance série de limitation et somme des chutes de tension directes."))
+story.append(formula_card("Zener (régulation et limites)",
+    r"$I_Z = \frac{V_{CC} - V_Z}{R_S} - \frac{V_Z}{R_L} \quad ; \quad R_{S\min} = \frac{V_{CC\max} - V_Z}{I_{Z\max} + I_{L\min}} \quad ; \quad R_{S\max} = \frac{V_{CC\min} - V_Z}{I_{Z\min} + I_{L\max}}$",
+    "I_Z, I_L : A ; R_S, R_L : Ω ; V_CC, V_Z : V",
+    "Calcul des bornes de la résistance série de régulation Zener."))
 story.append(PageBreak())
 
-# ============================ 4. TRANSISTOR ============================
-story.append(chapter_band("4", "Transistor bipolaire — NPN et PNP",
-                          "Sens de courant, régime actif et commutation"))
+# ============================ 5. TRANSISTOR ============================
+story.append(chapter_band("5", "Transistor bipolaire — NPN et PNP",
+                          "Courants, gains, polarisation, commutation, thermique et petits signaux"))
 
-story.append(section("Sens de courant et de tension"))
-story.append(formula_card("Transistor NPN",
-    r"$U_{BE} > 0 \quad ; \quad U_{CE} > 0$",
-    "I_B entre par la base, I_C entre par le collecteur, I_E sort par l'émetteur ; tensions en V",
-    "Dans le NPN, les courants I_B et I_C entrent dans le transistor et I_E en sort ; les jonctions sont polarisées en direct."))
-story.append(formula_card("Transistor PNP",
-    r"$U_{EB} > 0 \quad ; \quad U_{EC} > 0$",
-    "I_B sort par la base, I_C sort par le collecteur, I_E entre par l'émetteur ; tensions en V",
-    "Dans le PNP, les sens sont inversés : I_B et I_C sortent, I_E entre ; les tensions sont mesurées dans l'autre sens."))
-
-story.append(section("Régime actif (linéaire)"))
-story.append(formula_card("Courants et gain en courant",
-    r"$I_C = \beta I_B \quad ; \quad I_E = I_C + I_B = (\beta + 1) I_B \quad ; \quad \alpha = \frac{I_C}{I_E} = \frac{\beta}{\beta + 1}$",
+story.append(section("Courants, gains et effets de second ordre"))
+story.append(formula_card("Lois des courants et gains",
+    r"$I_E = I_B + I_C \quad ; \quad \beta = \frac{I_C}{I_B} \quad ; \quad \alpha = \frac{I_C}{I_E} = \frac{\beta}{\beta + 1} \quad ; \quad \beta = \frac{\alpha}{1 - \alpha}$",
     "I_B, I_C, I_E : A ; β, α : sans unité",
-    "Le courant de collecteur est piloté par le courant de base ; α et β caractérisent le gain en courant."))
+    "Relations fondamentales communes, avec les signes respectés selon le type NPN ou PNP."))
+story.append(formula_card("Courants de fuite (I_CBO / I_CEO)",
+    r"$I_C = \beta I_B + (\beta + 1) I_{CBO} = \beta I_B + I_{CEO}$",
+    "I_C, I_B, I_CBO, I_CEO : A ; β : sans unité",
+    "Contribution du courant inverse collecteur-base."))
+story.append(formula_card("Effet Early (pente de sortie)",
+    r"$I_C = \beta I_B \left(1 + \frac{V_{CE}}{V_A}\right) \quad ; \quad r_o = \frac{V_A}{I_C}$",
+    "I_C : A ; V_CE, V_A : V ; r_o : Ω ; β : sans unité",
+    "Modulation de la largeur de base et résistance de sortie dynamique."))
 
-story.append(section("Commutation / saturation"))
-story.append(formula_card("Condition de saturation",
-    r"$I_B > \frac{I_C}{\beta_{\min}}$",
-    "I_B, I_C : A ; β_min : sans unité",
-    "Pour commuter en saturation, il faut garantir un courant de base suffisant, avec une marge de sécurité."))
-story.append(formula_card("Puissance dissipée",
-    r"$P_C = U_{CE}\,I_C \; \text{(NPN)} \quad ; \quad P_C = U_{EC}\,I_C \; \text{(PNP)}$",
-    "P_C : W ; U_CE, U_EC : V ; I_C : A",
-    "Puissance dissipée dans le transistor ; à comparer aux limites thermiques du boîtier."))
+story.append(section("Mailles et polarisation (NPN)"))
+story.append(formula_card("Mailles et potentiels avec V_CC (NPN)",
+    r"$V_E = R_E I_E \quad ; \quad V_B = V_E + V_{BE} \quad ; \quad V_C = V_{CC} - R_C I_C \quad ; \quad V_{CE} = V_C - V_E$",
+    "V : V ; R : Ω ; I : A",
+    "Potentiels par rapport à la masse et tension collecteur-émetteur."))
+story.append(formula_card("Commutation et saturation (NPN)",
+    r"$I_{C\mathrm{sat}} = \frac{V_{CC} - V_{CE\mathrm{sat}}}{R_C + R_E} \quad ; \quad I_{B,\mathrm{sat}} = k \frac{I_{C\mathrm{sat}}}{\beta} \quad ; \quad R_B = \frac{V_{\mathrm{cmd}} - V_{BE\mathrm{sat}} - R_E I_E}{I_{B,\mathrm{sat}}}$",
+    "I : A ; R : Ω ; V : V ; β, k : sans unité",
+    "Dimensionnement de la commande avec coefficient de sursaturation k."))
+story.append(formula_card("Polarisation par pont (Thévenin)",
+    r"$V_{TH} = V_{CC}\frac{R_2}{R_1 + R_2} \quad ; \quad R_{TH} = \frac{R_1 R_2}{R_1 + R_2} \quad ; \quad I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E}$",
+    "V : V ; R : Ω ; I_B : A ; β : sans unité",
+    "Point de repos stabilisé par contre-réaction d'émetteur."))
+
+story.append(section("PNP, thermique et petits signaux"))
+story.append(formula_card("Notations et mailles PNP",
+    r"$V_{EB} = V_E - V_B \quad ; \quad V_{EC} = V_E - V_C \quad ; \quad V_{CC} = V_{EC} + R_C I_C + R_E I_E \quad ; \quad R_B = \frac{V_{CC} - V_{EB} - V_{\mathrm{cmd}}}{I_B}$",
+    "V : V ; R : Ω ; I_B : A",
+    "Équations adaptées à la polarité inverse d'un PNP."))
+story.append(formula_card("Puissance et thermique",
+    r"$P_T = V_{CE} I_C + V_{BE} I_B \quad ; \quad T_J = T_A + R_{th(JA)} P_T$",
+    "P_T : W ; V : V ; I : A ; T_J, T_A : °C ou K ; R_th(JA) : K/W",
+    "Dissipation totale et température de jonction."))
+story.append(formula_card("Petits signaux (modèle hybride-π / h)",
+    r"$g_m = \frac{I_C}{V_T} \quad ; \quad r_\pi = h_{11} = \frac{\beta}{g_m} \quad ; \quad A_v = -g_m (R_C \parallel R_L \parallel r_o) \quad ; \quad f_T = \frac{g_m}{2\pi (C_\pi + C_\mu)}$",
+    "g_m : S (siemens) ; r_π, r_o : Ω ; A_v : sans unité ; f_T : Hz ; C_π, C_μ : F",
+    "Transconductance, gain en tension et fréquence de transition."))
+
+def group_sections(flowables):
+    """Attache chaque titre de section à sa première carte (à plat) pour éviter les titres orphelins."""
+    out = []
+    i = 0
+    while i < len(flowables):
+        item = flowables[i]
+        if isinstance(item, Paragraph) and item.style.name == "secTitle" and i + 1 < len(flowables):
+            nxt = flowables[i + 1]
+            content = [item]
+            if isinstance(nxt, KeepTogether):
+                content.extend(getattr(nxt, "_content", [nxt]))
+            else:
+                content.append(nxt)
+            out.append(KeepTogether(content))
+            i += 2
+        else:
+            out.append(item)
+            i += 1
+    return out
+
+
+story = group_sections(story)
 
 doc = SimpleDocTemplate(OUT_PDF, pagesize=A4,
                         leftMargin=ML, rightMargin=MR, topMargin=MT, bottomMargin=MB,
-                        title="Formulaire — Condensateur, Bobine, Diode, Transistor",
+                        title="Formulaire — Résistance, Condensateur, Bobine, Diode, Transistor",
                         author="Recueil technique")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print("written", OUT_PDF)
