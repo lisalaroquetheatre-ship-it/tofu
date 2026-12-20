@@ -39,6 +39,7 @@ os.makedirs(FORM_DIR, exist_ok=True)
 OUT_PDF = os.environ.get(
     "COMPOSANTS_OUT", os.path.join(HERE, "COMPOSANT_CLAIR.pdf")
 )
+FORMULA_FS = float(os.environ.get("FORMULA_FS", "13"))
 
 # ------------------------------------------------------------------ fontes
 FONT_DIR = os.path.join(HERE, "fonts")
@@ -217,7 +218,7 @@ def flatten(flowable):
 story = []
 for index, ch in enumerate(chapters):
     band = chapter_band(ch["num"], ch["title"], ch["subtitle"])
-    cards = [formula_card(*card) for card in ch["cards"]]
+    cards = [formula_card(*card, fs=FORMULA_FS) for card in ch["cards"]]
     if cards:
         story.append(KeepTogether(flatten(band) + flatten(cards[0])))
         story.extend(cards[1:])
