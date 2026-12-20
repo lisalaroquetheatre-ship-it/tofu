@@ -1,0 +1,526 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[sfdefault]{roboto}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning,calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{graphicx}
+
+\definecolor{petrol}{HTML}{1F4E5F}
+\definecolor{ocre}{HTML}{8C583A}
+\definecolor{sapin}{HTML}{2E5A44}
+\definecolor{encre}{HTML}{24221D}
+\definecolor{gristitre}{HTML}{6D6A61}
+\definecolor{ligne}{HTML}{D6E4F0}
+\definecolor{forceColor}{HTML}{C0392B}
+\definecolor{vitesseColor}{HTML}{1F6B67}
+\definecolor{accelColor}{HTML}{D9A33A}
+\definecolor{vigilancebg}{HTML}{FFF4E0}
+\definecolor{vigilanceborder}{HTML}{D9A33A}
+
+\tikzset{
+  axe/.style={->,>=stealth,thick,draw=encre},
+  vecF/.style={->,>=stealth,thick,draw=forceColor},
+  vecV/.style={->,>=stealth,thick,draw=vitesseColor},
+  vecA/.style={->,>=stealth,thick,draw=accelColor},
+  point/.style={circle,fill=encre,inner sep=1.2pt},
+  label/.style={font=\small}
+}
+
+\newcommand{\Chapitre}[4]{%
+  \begin{tcolorbox}[colback=#4,colframe=#4,arc=3mm,boxrule=0pt,left=4mm,right=4mm,top=3mm,bottom=3mm]
+    \noindent\begin{minipage}[t]{0.12\textwidth}\fontsize{26}{28}\selectfont\bfseries\color{white}#1\end{minipage}\hfill
+    \begin{minipage}[t]{0.85\textwidth}\fontsize{16}{19}\selectfont\bfseries\color{white}#2\par
+      {\small\color{white}#3\par}\end{minipage}
+  \end{tcolorbox}\vspace{4mm}}
+
+\newcommand{\SousSection}[2]{\par\vspace{3mm}{\large\bfseries\color{petrol}#1\quad #2\par}\vspace{1mm}}
+
+\newcommand{\FormuleBloc}[5]{%
+  \par\smallskip
+  \noindent
+  \begin{minipage}[t]{0.65\textwidth}
+    \centering{\large\(\displaystyle #2\)}\par
+    \vspace{2pt}{\bfseries #1\par}
+    \vspace{1pt}{\small\color{gristitre}#3\par}
+    \vspace{2pt}{\small #4\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering #5
+  \end{minipage}
+  \par\smallskip
+  \noindent{\color{ligne}\rule{\textwidth}{0.4pt}}\par\smallskip}
+
+\newtcolorbox{vigilance}{colback=vigilancebg,colframe=vigilanceborder,arc=2mm,boxrule=0.6pt,left=3mm,right=3mm,top=2mm,bottom=2mm}
+\newcommand{\Vigilance}[1]{\begin{vigilance}\textbf{Point de vigilance}\par\smallskip #1\end{vigilance}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gristitre}Recueil technique — mécanique, thermique et hydraulique}
+\fancyhead[R]{\small\color{gristitre}Formulaire d’ingénierie}
+\fancyfoot[C]{\small\color{gristitre}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\SchemaPosition}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$x$};
+  \draw[axe] (0,0)--(0,3) node[below left]{$y$};
+  \node[point] (A) at (0.8,0.7) {}; \node[point] (B) at (3.4,2.1) {};
+  \node[below left] at (A) {$A$}; \node[above right] at (B) {$B$};
+  \draw[vecV,dashed] (A)--(B) node[midway,above]{$\Delta\vec{r}$};
+  \draw[vecF] (A)--(1.8,0.7) node[midway,below]{$\vec{r}_A$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaVitesse}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$t$};
+  \draw[axe] (0,0)--(0,3) node[below left]{$x$};
+  \draw[vecV,thick] (0.4,0.4)--(3.8,2.5) node[midway,above]{$x(t)$};
+  \draw[vecF] (1.2,0.8)--(2.4,1.4) node[midway,below]{$v=\frac{dx}{dt}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaAcceleration}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$t$};
+  \node[point] at (0.6,0) {}; \node[point] at (1.7,0) {}; \node[point] at (3.1,0) {}; \node[point] at (4.2,0) {};
+  \draw[vecV] (0.6,0.7)--(1.7,0.7) node[midway,above]{$\vec{v}_0$};
+  \draw[vecV] (2.4,1.5)--(4.2,1.5) node[midway,above]{$\vec{v}_1$};
+  \node[below] at (2.2,0) {$\vec{a}=\frac{d\vec{v}}{dt}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaMRU}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$x$};
+  \foreach \x in {0.7,1.6,2.5,3.4} {\node[point] at (\x,0) {};}
+  \draw[vecV] (0.7,0.5)--(3.4,0.5) node[midway,above]{$v=\mathrm{constant}$};
+  \node[below] at (2.5,0) {$d=v\,\Delta t$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaMRUA}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$t$};
+  \draw[axe] (0,0)--(0,3) node[below left]{$x$};
+  \draw[vecV,thick] (0.4,0.4) .. controls (1.8,0.5) and (2.8,1.8) .. (3.8,2.6);
+  \draw[vecA] (1.0,0.8)--(2.2,1.8) node[midway,below]{$a=\mathrm{constant}$};
+  \node[below] at (2.2,0) {$x(t)=x_0+v_0t+\frac{1}{2}at^2$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaArret}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(5,0);
+  \draw[fill=encre] (0.4,-0.25) rectangle (1.4,0.25);
+  \draw[vecV] (1.4,0)--(2.4,0) node[midway,above]{$v_0$};
+  \draw[vecF] (2.4,-0.5)--(4.4,-0.5) node[midway,below]{$d_{\mathrm{freinage}}$};
+  \draw[vecA] (1.4,0.5)--(2.4,0.5) node[midway,above]{$d_{\mathrm{reaction}}=v_0t_r$};
+  \node[below] at (3.4,-0.9) {$d_{\mathrm{arret}}=d_{\mathrm{reaction}}+d_{\mathrm{freinage}}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaDemiTour}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$x$};
+  \draw[vecV] (0.6,0.5)--(2.4,0.5) node[midway,above]{$v_0$};
+  \draw[vecA,thick] (2.4,0.5) .. controls (3.4,1.4) and (3.4,-0.8) .. (2.4,-0.5);
+  \draw[vecV] (2.4,-0.5)--(0.8,-0.5) node[midway,below]{$-v_0$};
+  \node[point] at (2.4,0) {}; \node[above] at (2.4,0) {$x_d$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPoids}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (1.2,0.8) rectangle (2.8,1.8);
+  \draw[axe] (0.5,0.8)--(3.5,0.8);
+  \draw[vecF] (2,0.8)--(2,-0.8) node[midway,right]{$P=mg$};
+  \draw[vecV] (2,0.8)--(2,2.4) node[midway,right]{$N$};
+  \node[below] at (2,0.2) {$m$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPFD}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (1.4,0.8) rectangle (2.6,1.8);
+  \draw[vecF] (2.6,1.3)--(4.2,1.3) node[midway,above]{$\sum\vec{F}$};
+  \draw[vecA] (2,0.8)--(2,-0.4) node[midway,right]{$\vec{a}$};
+  \node[below] at (2,0.2) {$m$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaFrottement}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (1.4,1) rectangle (2.6,2);
+  \draw[axe] (0.5,1)--(3.5,1);
+  \draw[vecV] (2.6,1.5)--(4,1.5) node[midway,above]{$\vec{v}$};
+  \draw[vecF] (1.4,1.5)--(0.2,1.5) node[midway,above]{$F_f=\mu N$};
+  \draw[vecA] (2,1)--(2,2.6) node[midway,right]{$N$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaRessort}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.4,0.5)--(0.4,2.5);
+  \draw[thick] (0.4,1.5)--(0.8,1.2)--(1.2,1.8)--(1.6,1.2)--(2,1.8)--(2.4,1.5);
+  \draw[fill=ligne] (2.4,1) rectangle (3.4,2);
+  \draw[vecF] (3.4,1.5)--(4.4,1.5) node[midway,above]{$\vec{F}_R=-k\vec{x}$};
+  \draw[vecV] (2.4,0.6)--(3.4,0.6) node[midway,below]{$x$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaTravail}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[vecV] (0.5,0.5)--(3.8,0.5) node[midway,below]{$\vec{d}$};
+  \draw[vecF] (0.5,0.5)--(2.8,2.2) node[midway,above]{$\vec{F}$};
+  \draw[thick] (1.4,0.5) arc (0:35:0.9);
+  \node at (1.8,0.9) {$\alpha$};
+  \node[below] at (2.2,0) {$W=\vec{F}\cdot\vec{d}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPuissance}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[vecV] (0.5,0.5)--(3.8,0.5) node[midway,below]{$\vec{v}$};
+  \draw[vecF] (0.5,0.5)--(2.8,2.2) node[midway,above]{$\vec{F}$};
+  \draw[thick] (1.4,0.5) arc (0:35:0.9);
+  \node at (1.8,0.9) {$\alpha$};
+  \node[below] at (2.2,0) {$p(t)=\vec{F}\cdot\vec{v}=Fv\cos\alpha$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaEnergie}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=vitesseColor!30] (0.5,0.5) rectangle (1.2,2.5);
+  \draw[fill=accelColor!30] (1.5,0.5) rectangle (2.2,1.8);
+  \draw[fill=forceColor!20] (2.5,0.5) rectangle (3.2,1.3);
+  \node[below] at (0.85,0.2) {$E_c$}; \node[below] at (1.85,0.2) {$E_{pp}$}; \node[below] at (2.85,0.2) {$E_{pe}$};
+  \draw[vecV] (3.8,0.5)--(3.8,2.8) node[midway,right]{$E_m$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaAngle}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0,0) circle (2.2);
+  \draw[vecF] (0,0)--(2.2,0) node[midway,below]{$R$};
+  \draw[vecV] (0,0)--(1.55,1.55);
+  \draw[thick] (0.8,0) arc (0:45:0.8);
+  \node at (1.1,0.35) {$\theta$};
+  \node[above right] at (1.55,1.55) {$s=R\theta$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaRotation}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (2,1.5) circle (1.5);
+  \draw[vecV,thick] (2,1.5) arc (0:110:1.5);
+  \node at (3.8,2.8) {$\omega=\frac{d\theta}{dt}$};
+  \draw[vecA] (2,1.5)--(3.4,0.4) node[midway,below]{$\alpha=\frac{d\omega}{dt}$};
+  \node[point] at (2,1.5) {};
+\end{tikzpicture}}
+
+\newcommand{\SchemaMoment}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.5,0.5)--(4.2,0.5);
+  \node[point] at (1.2,0.5) {}; \node[below] at (1.2,0.2) {$O$};
+  \draw[vecF] (3.6,0.5)--(3.6,2.4) node[midway,right]{$\vec{F}$};
+  \draw[vecV,dashed] (1.2,0.5)--(3.6,0.5) node[midway,below]{$r$};
+  \draw[vecA,dashed] (3.6,0.5)--(3.6,1.5) node[midway,right]{$d$};
+  \node[below] at (2.4,0) {$\Gamma=Fr\sin\alpha=Fd$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaInertie}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (2,1.5) circle (1.8);
+  \node[point] at (2,1.5) {};
+  \foreach \a in {0,90,180,270} {\node[point] at (\a:1.4) {};}
+  \draw[vecF] (2,1.5)--(3.4,1.5) node[midway,below]{$r_i$};
+  \node[below] at (2,0) {$J=\sum_i m_i r_i^2$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaMomentCinetique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (2,1.5) circle (1.5);
+  \draw[vecV,thick] (2,1.5) arc (0:120:1.5);
+  \draw[vecF] (2,1.5)--(2,3.4) node[midway,right]{$\vec{L}=J\vec{\omega}$};
+  \node[point] at (2,1.5) {};
+\end{tikzpicture}}
+
+\newcommand{\SchemaTranslationRotation}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (1.8,1.5) circle (1.4);
+  \draw[vecF] (1.8,1.5)--(3.2,1.5) node[midway,below]{$R$};
+  \draw[vecV] (3.2,1.5)--(4.4,1.5) node[midway,above]{$v=R\omega$};
+  \draw[vecA] (1.8,1.5) arc (0:100:1.4);
+  \node at (0.2,3) {$a=R\alpha$}; \node at (0.2,2.3) {$s=R\theta$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPasserelle}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne,rounded corners=2pt] (1.2,0.8) rectangle (3.2,2.2);
+  \node at (2.2,1.5) {Moteur};
+  \draw[vecF] (0.2,1.5)--(1.2,1.5) node[midway,above]{$E,I$};
+  \draw[vecV] (3.2,1.5)--(4.4,1.5) node[midway,above]{$\Gamma,\omega$};
+  \draw[vecA] (2.2,0.8)--(2.2,0.1) node[midway,right]{$P_{\mathrm{pertes}}$};
+  \node[below] at (2.2,-0.6) {$\eta=\frac{P_{\mathrm{meca}}}{P_{\mathrm{elec}}}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaTemperature}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (1.5,0.3) rectangle (2.1,3);
+  \draw[fill=forceColor!40] (1.65,0.5) rectangle (1.95,2.2);
+  \draw[vecF] (2.5,0.8)--(2.5,2.6) node[midway,right]{$T$};
+  \node[left] at (1.2,2.4) {$K$}; \node[left] at (1.2,1.4) {$^\circ C$};
+  \node[below] at (2,0) {$T=\theta+273{,}15$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaChaleur}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (1.2,0.8) rectangle (2.8,1.8);
+  \draw[vecF] (0.2,1.3)--(1.2,1.3) node[midway,above]{$Q$};
+  \draw[vecA] (2.8,1.3)--(4,2.2) node[midway,above]{$\Delta T$};
+  \node[below] at (2,0.2) {$Q=mc\,\Delta T$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaCapacite}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (0.8,0.8) rectangle (1.8,1.8);
+  \draw[fill=ligne] (2.8,0.8) rectangle (3.8,1.8);
+  \node at (1.3,1.3) {$m$}; \node at (3.3,1.3) {$M$};
+  \draw[vecF] (1.8,1.3)--(2.8,1.3) node[midway,above]{$Q$};
+  \node[below] at (2.3,0.2) {$C=mc$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaLatent}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[axe] (0,0)--(4.5,0) node[below left]{$Q$};
+  \draw[axe] (0,0)--(0,3) node[below left]{$T$};
+  \draw[vecF,thick] (0.4,0.5)--(1.8,1.8)--(3.2,1.8)--(4.1,2.7);
+  \node[above] at (2.5,1.8) {$Q=mL$};
+  \node[below] at (2.5,0) {changement d’état};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPuissanceThermique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[vecF] (0.5,1.5)--(3.8,1.5) node[midway,above]{$Q$};
+  \draw[axe] (0.5,0.5)--(3.8,0.5) node[midway,below]{$t$};
+  \node[below] at (2.2,0) {$P=\frac{Q}{t}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaRendementThermique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[vecF] (0.2,1.5)--(1.5,1.5) node[midway,above]{$P_{\mathrm{abs}}$};
+  \draw[vecV] (1.5,1.5)--(3.5,2.3) node[midway,above]{$P_{\mathrm{utile}}$};
+  \draw[vecA] (1.5,1.5)--(3.5,0.7) node[midway,below]{$P_{\mathrm{pertes}}$};
+  \node[below] at (2.5,0) {$\eta=\frac{P_{\mathrm{utile}}}{P_{\mathrm{abs}}}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPression}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.8,0.5) rectangle (3.8,2.5);
+  \draw[fill=vitesseColor!20] (0.8,0.5) rectangle (3.8,1.5);
+  \draw[vecF] (2.3,2.5)--(2.3,3.4) node[midway,right]{$F$};
+  \draw[vecV] (1.2,1.5)--(3.4,1.5) node[midway,above]{$S$};
+  \node[below] at (2.3,0) {$p=\frac{F}{S}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaHydrostatique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (1,0.3) rectangle (3.5,3);
+  \draw[fill=vitesseColor!20] (1,0.3) rectangle (3.5,2.2);
+  \draw[vecV,dashed] (1,2.2)--(3.5,2.2) node[midway,above]{$p_0$};
+  \draw[vecF] (3.8,2.2)--(3.8,0.5) node[midway,right]{$h$};
+  \node[below] at (2.2,0) {$p=p_0+\rho gh$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaDebit}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.5,0.8)--(4.2,0.8); \draw[thick] (0.5,2)--(4.2,2);
+  \draw[vecV] (1,1.4)--(3.8,1.4) node[midway,above]{$v$};
+  \draw[vecF] (2.2,0.8)--(2.2,2) node[midway,right]{$S$};
+  \node[below] at (2.2,0.2) {$Q_v=Sv=\frac{V}{t}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaDebitMassique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.5,0.8)--(4.2,0.8); \draw[thick] (0.5,2)--(4.2,2);
+  \foreach \x in {1,1.7,2.4,3.1,3.8} {\node[point] at (\x,1.4) {};}
+  \draw[vecV] (1,1.4)--(3.8,1.4) node[midway,above]{$Q_v$};
+  \node[below] at (2.2,0.2) {$Q_m=\rho Q_v$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPuissanceHydraulique}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[vecV] (0.5,2.8)--(0.5,0.5) node[midway,right]{$H$};
+  \draw[fill=ligne] (1.2,0.5) rectangle (2.8,1.5);
+  \node at (2,1) {Turbine};
+  \draw[vecF] (2.8,1)--(4.2,1) node[midway,above]{$P_h$};
+  \node[below] at (2,0) {$P_h=\rho gQ_vH=pQ_v$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaAbsorbe}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne,rounded corners=2pt] (1.2,0.8) rectangle (3.2,2.2);
+  \node at (2.2,1.5) {Pompe};
+  \draw[vecF] (0.2,1.5)--(1.2,1.5) node[midway,above]{$P_{\mathrm{abs}}$};
+  \draw[vecV] (3.2,1.5)--(4.4,1.5) node[midway,above]{$P_h$};
+  \node[below] at (2.2,0.2) {$P_{\mathrm{abs}}=\frac{P_h}{\eta}$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaCascade}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne] (0.3,0.8) rectangle (1.3,1.8); \node at (0.8,1.3) {$\eta_1$};
+  \draw[fill=ligne] (1.8,0.8) rectangle (2.8,1.8); \node at (2.3,1.3) {$\eta_2$};
+  \draw[fill=ligne] (3.3,0.8) rectangle (4.3,1.8); \node at (3.8,1.3) {$\eta_3$};
+  \draw[vecV] (1.3,1.3)--(1.8,1.3); \draw[vecV] (2.8,1.3)--(3.3,1.3);
+  \node[below] at (2.3,0.2) {$\eta_{\mathrm{global}}=\prod_i\eta_i$};
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Huge\bfseries\color{petrol}RECUEIL TECHNIQUE\par}
+\vspace{0.8cm}
+{\LARGE\bfseries Formulaire de mécanique, thermique et hydraulique\par}
+\vspace{0.6cm}
+{\large Cinématique · translation · rotation · thermique · hydraulique\par}
+\vspace{1cm}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+  \draw[axe] (0,0)--(8,0);
+  \draw[vecV] (1,0)--(4,0) node[midway,above]{$v$};
+  \draw[vecF] (4,0)--(4,2) node[midway,right]{$\vec{F}$};
+  \draw[thick] (5.5,0) circle (1.2);
+  \draw[vecA] (5.5,0) arc (0:120:1.2);
+  \node at (6.8,1.8) {$\omega$};
+\end{tikzpicture}
+\vfill
+{\large Codes, formules, définitions et schémas vectoriels\par}
+\vspace{0.5cm}
+{\small Ordre logique : grandeurs de base $\rightarrow$ lois complexes $\rightarrow$ couplages\par}
+\end{titlepage}
+
+\Chapitre{01}{Cinématique — MRU et MRUA}{Position, déplacement, vitesse, accélération, arrêt et demi-tour}{petrol}
+
+\SousSection{1A}{Grandeurs du mouvement}
+\FormuleBloc{Position d’un point}{\vec{r}=\overrightarrow{OA}}{m}{Position du point A dans le repère d’origine O.}{\SchemaPosition}
+\FormuleBloc{Déplacement entre deux positions}{\Delta\vec{r}=\vec{r}_{B}-\vec{r}_{A}}{m}{Vecteur reliant la position initiale A à la position finale B.}{\SchemaPosition}
+\FormuleBloc{Vitesse moyenne}{v_{\mathrm{moy}}=\frac{\Delta r}{\Delta t}}{m/s ; m ; s}{Rapport entre la distance parcourue et la durée totale.}{\SchemaVitesse}
+\FormuleBloc{Vitesse instantanée}{\vec{v}(t)=\frac{d\vec{r}}{dt}}{m/s}{Dérivée de la position par rapport au temps.}{\SchemaVitesse}
+\FormuleBloc{Accélération moyenne}{\vec{a}_{\mathrm{moy}}=\frac{\Delta\vec{v}}{\Delta t}}{m/s²}{Variation de la vitesse pendant l’intervalle de temps.}{\SchemaAcceleration}
+\FormuleBloc{Accélération instantanée}{\vec{a}(t)=\frac{d\vec{v}}{dt}}{m/s²}{Dérivée de la vitesse par rapport au temps.}{\SchemaAcceleration}
+
+\SousSection{1B}{MRU et MRUA}
+\FormuleBloc{MRU — équation horaire}{x(t)=x_{0}+v(t-t_{0})}{m ; m ; m/s ; s}{Position en mouvement rectiligne uniforme, à vitesse constante.}{\SchemaMRU}
+\FormuleBloc{MRU — distance}{d=v\,\Delta t}{m ; m/s ; s}{Distance proportionnelle à la durée à vitesse constante.}{\SchemaMRU}
+\FormuleBloc{MRUA — vitesse}{v(t)=v_{0}+a(t-t_{0})}{m/s ; m/s ; m/s² ; s}{Vitesse à accélération constante.}{\SchemaMRUA}
+\FormuleBloc{MRUA — position}{x(t)=x_{0}+v_{0}(t-t_{0})+\frac{1}{2}a(t-t_{0})^{2}}{m ; m ; m/s ; m/s² ; s}{Équation horaire d’un mouvement uniformément varié.}{\SchemaMRUA}
+\FormuleBloc{MRUA — relation sans temps}{v^{2}-v_{0}^{2}=2a(x-x_{0})}{m²/s² ; m/s ; m/s² ; m}{Relation indépendante du temps, avec accélération constante.}{\SchemaMRUA}
+
+\SousSection{1C}{Arrêt et demi-tour}
+\FormuleBloc{Distance de réaction}{d_{\mathrm{reaction}}=v_{0}t_{r}}{m ; m/s ; s}{Distance parcourue pendant le temps de réaction.}{\SchemaArret}
+\FormuleBloc{Distance de freinage}{d_{\mathrm{freinage}}=\frac{v_{0}^{2}}{2a}}{m ; m/s ; m/s²}{Distance nécessaire pour annuler la vitesse avec décélération constante a.}{\SchemaArret}
+\FormuleBloc{Distance d’arrêt}{d_{\mathrm{arret}}=v_{0}t_{r}+\frac{v_{0}^{2}}{2a}}{m ; m/s ; s ; m/s²}{Somme de la distance de réaction et de la distance de freinage.}{\SchemaArret}
+\FormuleBloc{Demi-tour — temps}{t_{d}=-\frac{v_{0}}{a}}{s ; m/s ; m/s²}{Temps d’annulation de la vitesse lorsque a est de sens opposé à v0.}{\SchemaDemiTour}
+\FormuleBloc{Demi-tour — position}{x_{d}=x_{0}-\frac{v_{0}^{2}}{2a}}{m ; m ; m/s ; m/s²}{Position à l’inversion du mouvement, pour a de sens opposé à v0.}{\SchemaDemiTour}
+
+\Vigilance{En MRUA, l’accélération est constante et les conditions initiales sont les mêmes dans les trois relations. Les unités doivent être homogènes.}
+
+\Vigilance{La distance de freinage utilise la valeur absolue de la décélération. Ne pas confondre temps de réaction et temps de freinage.}
+
+\Chapitre{02}{Mécanique de translation}{Forces, mouvement, travail, puissance et énergie}{ocre}
+
+\SousSection{2A}{Forces et mouvement}
+\FormuleBloc{Masse et poids}{P=mg}{N ; kg ; m/s²}{Force d’attraction terrestre appliquée à la masse m.}{\SchemaPoids}
+\FormuleBloc{Quantité de mouvement}{\vec{p}=m\vec{v}}{kg·m/s}{Grandeur vectorielle associée à la masse et à la vitesse.}{\SchemaPFD}
+\FormuleBloc{PFD — masse constante}{\sum\vec{F}=m\vec{a}}{N ; kg ; m/s²}{Principe fondamental dans un référentiel galiléen, à masse constante.}{\SchemaPFD}
+\FormuleBloc{PFD — forme générale}{\sum\vec{F}=\frac{d\vec{p}}{dt}}{N}{Forme générale valable même lorsque la masse varie.}{\SchemaPFD}
+\FormuleBloc{Frottement sec de Coulomb}{F_{f}=\mu N}{N}{Modèle de Coulomb ; μ dépend des matériaux et de l’état des surfaces.}{\SchemaFrottement}
+\FormuleBloc{Ressort linéaire}{\vec{F}_{R}=-k\vec{x}}{N ; N/m ; m}{Force de rappel proportionnelle au déplacement, dans le domaine élastique.}{\SchemaRessort}
+
+\SousSection{2B}{Travail, puissance et énergie}
+\FormuleBloc{Travail d’une force constante}{W=\vec{F}\cdot\vec{d}=Fd\cos\alpha}{J ; N ; m}{Seule la composante de la force dans le déplacement travaille.}{\SchemaTravail}
+\FormuleBloc{Puissance mécanique moyenne}{P_{\mathrm{moy}}=\frac{W}{\Delta t}}{W ; J ; s}{Énergie transférée par unité de temps.}{\SchemaPuissance}
+\FormuleBloc{Puissance mécanique instantanée}{p(t)=\vec{F}\cdot\vec{v}=Fv\cos\alpha}{W}{Puissance fournie par une force à un instant donné.}{\SchemaPuissance}
+\FormuleBloc{Énergie cinétique}{E_{c}=\frac{1}{2}mv^{2}}{J ; kg ; m/s}{Énergie liée au mouvement de translation.}{\SchemaEnergie}
+\FormuleBloc{Énergie potentielle de pesanteur}{E_{pp}=mgh}{J}{Énergie de pesanteur par rapport à une altitude de référence.}{\SchemaEnergie}
+\FormuleBloc{Énergie potentielle élastique}{E_{pe}=\frac{1}{2}kx^{2}}{J}{Énergie stockée dans un ressort déformé.}{\SchemaEnergie}
+\FormuleBloc{Énergie mécanique}{E_{m}=E_{c}+E_{pp}+E_{pe}}{J}{Somme des énergies cinétique et potentielles.}{\SchemaEnergie}
+\FormuleBloc{Théorème de l’énergie mécanique}{W_{nc}=\Delta E_{m}}{J}{Le travail des forces non conservatives modifie l’énergie mécanique.}{\SchemaEnergie}
+
+\Vigilance{Les vecteurs force et accélération ont le même sens dans le PFD à masse constante. Le frottement s’oppose au mouvement.}
+
+\Vigilance{L’énergie potentielle dépend d’une référence choisie ; seule une variation d’énergie potentielle est physiquement significative.}
+
+\Chapitre{03}{Mécanique de rotation et passerelles}{Angles, moments, inertie, rotation et couplage électromécanique}{ocre}
+
+\SousSection{3A}{Grandeurs de rotation}
+\FormuleBloc{Angle au centre}{\theta=\frac{s}{R}}{rad ; m ; m}{Angle en radians ; s est la longueur d’arc.}{\SchemaAngle}
+\FormuleBloc{Vitesse angulaire moyenne}{\omega_{\mathrm{moy}}=\frac{\Delta\theta}{\Delta t}}{rad/s}{Variation de l’angle pendant l’intervalle de temps.}{\SchemaRotation}
+\FormuleBloc{Vitesse angulaire instantanée}{\omega(t)=\frac{d\theta}{dt}}{rad/s}{Dérivée de l’angle par rapport au temps.}{\SchemaRotation}
+\FormuleBloc{Accélération angulaire}{\alpha(t)=\frac{d\omega}{dt}}{rad/s²}{Dérivée de la vitesse angulaire par rapport au temps.}{\SchemaRotation}
+
+\SousSection{3B}{Moments et dynamique de rotation}
+\FormuleBloc{Moment — définition vectorielle}{\vec{\Gamma}=\vec{r}\times\vec{F}}{N·m}{Moment d’une force par rapport à un point.}{\SchemaMoment}
+\FormuleBloc{Moment — module et bras de levier}{\Gamma=Fd=Fr\sin\alpha}{N·m}{d est le bras de levier, distance perpendiculaire à la ligne d’action.}{\SchemaMoment}
+\FormuleBloc{Moment d’inertie discret}{J=\sum_{i}m_{i}r_{i}^{2}}{kg·m²}{Moment d’inertie d’un solide discret par rapport à un axe.}{\SchemaInertie}
+\FormuleBloc{Moment d’inertie continu}{J=\int r^{2}\,\mathrm{d}m}{kg·m²}{Forme continue du moment d’inertie autour de l’axe.}{\SchemaInertie}
+\FormuleBloc{PFD en rotation}{\sum\Gamma_{\mathrm{ext}}=J\alpha}{N·m ; kg·m² ; rad/s²}{Principe fondamental en rotation autour d’un axe fixe.}{\SchemaRotation}
+\FormuleBloc{Moment cinétique}{L=J\omega}{kg·m²/s}{Moment cinétique d’un solide en rotation autour d’un axe fixe.}{\SchemaMomentCinetique}
+\FormuleBloc{Énergie cinétique de rotation}{E_{c,\mathrm{rot}}=\frac{1}{2}J\omega^{2}}{J}{Énergie associée à la rotation du solide.}{\SchemaRotation}
+\FormuleBloc{Lien vitesse — translation et rotation}{v=R\omega}{m/s ; m ; rad/s}{Vitesse tangentielle d’un point à la périphérie d’un rouet sans glissement.}{\SchemaTranslationRotation}
+\FormuleBloc{Lien accélération — translation et rotation}{a=R\alpha}{m/s²}{Accélération tangentielle liée à l’accélération angulaire.}{\SchemaTranslationRotation}
+\FormuleBloc{Lien angle — translation et rotation}{s=R\theta}{m ; m ; rad}{Longueur d’arc avec θ exprimé en radians.}{\SchemaTranslationRotation}
+
+\SousSection{3C}{Passerelle électromécanique}
+\FormuleBloc{Couple moteur}{\Gamma=K_{T}I}{N·m ; N·m/A ; A}{Couple proportionnel au courant dans le modèle linéaire d’une machine à courant continu.}{\SchemaPasserelle}
+\FormuleBloc{Force électromotrice}{E=K_{E}\omega}{V ; V·s/rad ; rad/s}{Fém proportionnelle à la vitesse de rotation.}{\SchemaPasserelle}
+\FormuleBloc{Puissance mécanique}{P_{\mathrm{meca}}=\Gamma\omega}{W}{Puissance mécanique fournie par le couple moteur.}{\SchemaPasserelle}
+\FormuleBloc{Bilan électromécanique}{P_{\mathrm{meca}}=P_{\mathrm{elec}}-P_{\mathrm{pertes}}}{W}{Puissance mécanique disponible après déduction des pertes.}{\SchemaPasserelle}
+\FormuleBloc{Rendement électromécanique}{\eta=\frac{P_{\mathrm{meca}}}{P_{\mathrm{elec}}}}{sans unité}{Rapport entre puissance mécanique utile et puissance électrique absorbée.}{\SchemaPasserelle}
+
+\Vigilance{Les angles doivent être en radians dans les liens $v=R\omega$, $a=R\alpha$ et $s=R\theta$. Le moment d’inertie dépend de l’axe choisi.}
+
+\Vigilance{Dans le modèle linéaire, $K_{T}$ et $K_{E}$ sont liés par les unités du système. Le rendement reste inférieur ou égal à 1.}
+
+\Chapitre{04}{Thermique}{Température absolue, chaleur sensible, latente et rendement}{sapin}
+
+\SousSection{4A}{Température et chaleur}
+\FormuleBloc{Conversion Celsius — kelvin}{T=\theta+273{,}15}{K ; °C}{Conversion d’une température Celsius en température absolue kelvin.}{\SchemaTemperature}
+\FormuleBloc{Chaleur sensible}{Q=mc\Delta T}{J ; kg ; J/(kg·K) ; K}{Énergie nécessaire pour changer la température sans changement d’état.}{\SchemaChaleur}
+\FormuleBloc{Capacité thermique}{C=mc}{J/K}{Capacité thermique d’un corps de masse m et de capacité massique c.}{\SchemaCapacite}
+\FormuleBloc{Chaleur avec capacité thermique}{Q=C\Delta T}{J ; J/K ; K}{Forme globale lorsque la capacité thermique de l’ensemble est connue.}{\SchemaChaleur}
+\FormuleBloc{Chaleur latente}{Q=mL}{J ; kg ; J/kg}{Énergie échangée lors d’un changement d’état à température constante.}{\SchemaLatent}
+
+\SousSection{4B}{Puissance et rendement thermique}
+\FormuleBloc{Puissance thermique moyenne}{P=\frac{Q}{t}}{W ; J ; s}{Débit d’énergie thermique transférée pendant une durée t.}{\SchemaPuissanceThermique}
+\FormuleBloc{Puissance thermique instantanée}{p(t)=\frac{dQ}{dt}}{W}{Débit instantané d’énergie thermique transférée.}{\SchemaPuissanceThermique}
+\FormuleBloc{Rendement thermique}{\eta=\frac{P_{\mathrm{utile}}}{P_{\mathrm{abs}}}}{sans unité}{Rapport entre l’effet utile et l’énergie ou la puissance absorbée.}{\SchemaRendementThermique}
+
+\Vigilance{Les écarts de température peuvent s’exprimer en kelvins ou en degrés Celsius avec la même valeur numérique. Les lois des gaz exigent des kelvins.}
+
+\Vigilance{Ne pas confondre chaleur sensible et chaleur latente. Le changement d’état se produit à température constante.}
+
+\Chapitre{05}{Hydraulique et rendements en cascade}{Pression, débits, puissances hydrauliques et rendements globaux}{sapin}
+
+\SousSection{5A}{Pression et débits}
+\FormuleBloc{Pression}{p=\frac{F}{S}}{Pa ; N ; m²}{Force normale répartie sur une surface.}{\SchemaPression}
+\FormuleBloc{Loi de l’hydrostatique}{p=p_{0}+\rho g h}{Pa}{Pression à la profondeur h dans un fluide au repos.}{\SchemaHydrostatique}
+\FormuleBloc{Débit volumique — définition}{Q_{v}=\frac{V}{t}}{m³/s ; m³ ; s}{Volume de fluide traversant une section par unité de temps.}{\SchemaDebit}
+\FormuleBloc{Débit volumique — section}{Q_{v}=Sv}{m³/s ; m² ; m/s}{Débit à travers une section S parcourue à vitesse v.}{\SchemaDebit}
+\FormuleBloc{Débit massique}{Q_{m}=\rho Q_{v}}{kg/s ; kg/m³ ; m³/s}{Masse de fluide traversant une section par unité de temps.}{\SchemaDebitMassique}
+
+\SousSection{5B}{Puissance et rendements en cascade}
+\FormuleBloc{Puissance hydraulique — pression}{P_{h}=p\,Q_{v}}{W ; Pa ; m³/s}{Puissance hydraulique associée à une pression et à un débit.}{\SchemaPuissanceHydraulique}
+\FormuleBloc{Puissance hydraulique — hauteur}{P_{h}=\rho gQ_{v}H}{W}{Puissance théorique liée au débit et à la hauteur de chute H.}{\SchemaPuissanceHydraulique}
+\FormuleBloc{Puissance absorbée}{P_{\mathrm{abs}}=\frac{P_{h}}{\eta}}{W}{Puissance à fournir pour obtenir une puissance hydraulique donnée.}{\SchemaAbsorbe}
+\FormuleBloc{Rendement global en cascade}{\eta_{\mathrm{global}}=\prod_{i}\eta_{i}}{sans unité}{Les rendements se multiplient lorsque les conversions sont en série.}{\SchemaCascade}
+\FormuleBloc{Puissance utile globale}{P_{\mathrm{utile}}=\eta_{\mathrm{global}}P_{\mathrm{abs}}}{W}{Puissance disponible après toutes les conversions en cascade.}{\SchemaCascade}
+
+\Vigilance{Convertir les débits en m³/s et les pressions en pascals avant de calculer une puissance.}
+
+\Vigilance{En cascade, les rendements se multiplient. Le rendement global ne peut pas dépasser le plus faible rendement des étapes.}
+
+\vspace{4mm}
+\begin{tcolorbox}[colback=petrol!5,colframe=petrol,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
+\textbf{Bilan général}\par\smallskip
+Ce formulaire relie les grandeurs de base aux lois complexes puis aux couplages : cinématique, translation, rotation, thermique et hydraulique. Convertir les unités SI avant chaque calcul et composer les rendements en cascade lorsque les conversions sont en série.
+\end{tcolorbox}
+
+\end{document}
