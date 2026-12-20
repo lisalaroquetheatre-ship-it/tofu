@@ -25,7 +25,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-                                Image as RLImage, KeepTogether)
+                                Image as RLImage, KeepTogether, PageBreak)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from formulaire_data import CHAPTERS
@@ -232,7 +232,7 @@ def flatten(flowable):
 
 
 story = []
-for ch in chapters:
+for index, ch in enumerate(chapters):
     band = chapter_band(ch["num"], ch["title"], ch["subtitle"])
     cards = [formula_card(t, tex, d, u, n) for (t, tex, d, u, n) in ch["cards"]]
     if cards:
@@ -241,6 +241,8 @@ for ch in chapters:
     else:
         story.append(band)
     story.append(Spacer(1, 16))
+    if index < len(chapters) - 1:
+        story.append(PageBreak())
 
 doc = SimpleDocTemplate(OUT_PDF, pagesize=A4,
                         leftMargin=ML, rightMargin=MR, topMargin=MT, bottomMargin=MB,
