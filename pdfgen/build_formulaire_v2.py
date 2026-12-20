@@ -7,9 +7,8 @@
 - Vraie notation mathematique rendues (fractions empilees, indices, exposants).
 - Carte : formule centree en haut, puis titre court, unites SI,
   explication courte, note de validite / piege d'unites.
-- Formes isolees : juste sous la formule principale, les formes isolees
-  des grandeurs sont rendues en petite police (fs=9 au lieu de 13),
-  donnees dans formulaire_isolations.py (cle "<chapitre>::<titre de carte>").
+- Toutes les variantes et les formes isolées sont des cartes séparées,
+  dédupliquées uniquement lorsque leur écriture est strictement identique.
 """
 import os
 import sys
@@ -31,8 +30,7 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, Tab
                                 Image as RLImage, KeepTogether, PageBreak)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from formulaire_data import CHAPTERS
-from formulaire_isolations import ISOLATIONS
+from formulaire_complete import build_chapters
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
@@ -85,8 +83,6 @@ S = {
     "desc": st("desc", fontSize=8.4, leading=11.5, textColor=INK, spaceAfter=0),
     "note": st("note", fontName="Inter-Italic", fontSize=7.8, leading=10.5,
                textColor=colors.HexColor("#8A5A00"), spaceBefore=2, spaceAfter=0),
-    "isoLabel": st("isoLabel", fontName="Inter-Italic", fontSize=7, leading=9,
-                   textColor=GRAY, spaceBefore=1, spaceAfter=1),
 }
 
 DPI = 400
@@ -152,29 +148,13 @@ def pretty(text):
     return t
 
 
-def isolations_block(lines):
-    """Formes isolees en petite police (fs=9), une ligne LaTeX par rangee."""
-    rows = [[formula_image(line, fs=9, max_width=CW - 34)] for line in lines]
-    t = Table(rows, colWidths=[CW - 24])
-    t.setStyle(TableStyle([
-        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 1),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-    ]))
-    return [Spacer(1, 3), Paragraph("Formes isolées :", S["isoLabel"]), t]
-
-
-def formula_card(title, tex, desc, units, note, fs=13, isolations=None):
-    """Carte : formule centree en haut, formes isolees en petite police,
-    puis titre, unites, explication, note."""
+def formula_card(title, tex, desc, units, note, fs=13):
+    """Carte : une seule formule, puis titre, unites, explication, note."""
     title = pretty(title)
     units = pretty(units)
     desc = pretty(desc)
     note = pretty(note)
-    img = formula_image(tex, fs=fs)
+    img = formula_image(tex, fs=fs, max_width=CW - 24)
     formula_row = Table([[img]], colWidths=[CW - 24])
     formula_row.setStyle(TableStyle([
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
@@ -184,12 +164,9 @@ def formula_card(title, tex, desc, units, note, fs=13, isolations=None):
         ("TOPPADDING", (0, 0), (-1, -1), 0),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
     ]))
-    content = [formula_row]
-    if isolations:
-        content.extend(isolations_block(isolations))
-    content += [Spacer(1, 6),
-                Paragraph(title, S["cardTitle"]),
-                Paragraph(units, S["units"])]
+    content = [formula_row, Spacer(1, 6),
+               Paragraph(title, S["cardTitle"]),
+               Paragraph(units, S["units"])]
     if desc:
         content.append(Paragraph(desc, S["desc"]))
     if note:
@@ -221,37 +198,13 @@ def on_page(canvas, doc):
     canvas.restoreState()
 
 
-# ------------------------------------------------------------------ dedup ecriture strictement identique
-def normalize(tex):
-    return "".join(tex.split())
-
-
-def dedup(chapters):
-    seen = {}
-    removed = []
-    out = []
-    for ch in chapters:
-        cards = []
-        for card in ch["cards"]:
-            title, tex = card[0], card[1]
-            key = normalize(tex)
-            if key in seen:
-                removed.append((ch["title"], title, seen[key]))
-                continue
-            seen[key] = f"{ch['title']} / {title}"
-            cards.append(card)
-        newch = dict(ch)
-        newch["cards"] = cards
-        out.append(newch)
-    return out, removed
-
-
-chapters, removed = dedup(CHAPTERS)
-total_in = sum(len(c["cards"]) for c in CHAPTERS)
-total_out = sum(len(c["cards"]) for c in chapters)
-print(f"cartes input={total_in} output={total_out} supprimees={len(removed)}")
-for ch, title, other in removed:
-    print(f"  SUPPRIMEE [{ch}] '{title}' (doublon de {other})")
+# ------------------------------------------------------------------ cartes completes et deduplication stricte
+chapters, stats = build_chapters()
+print(
+    f"cartes input={stats['input']} output={stats['output']} "
+    f"doublons_base={stats['removed_base']} "
+    f"doublons_isolations={stats['removed_isolations']}"
+)
 
 
 # ------------------------------------------------------------------ construction story
@@ -264,12 +217,7 @@ def flatten(flowable):
 story = []
 for index, ch in enumerate(chapters):
     band = chapter_band(ch["num"], ch["title"], ch["subtitle"])
-    cards = []
-    for card in ch["cards"]:
-        title, tex, desc, units, note = card[:5]
-        isolations = ISOLATIONS.get(f"{ch['num']}::{title}", [])
-        cards.append(formula_card(title, tex, desc, units, note,
-                                  isolations=isolations))
+    cards = [formula_card(*card) for card in ch["cards"]]
     if cards:
         story.append(KeepTogether(flatten(band) + flatten(cards[0])))
         story.extend(cards[1:])

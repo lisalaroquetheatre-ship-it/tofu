@@ -73,7 +73,7 @@ ISOLATIONS = {
         r"Q = C \cdot U \quad ; \quad C = \frac{Q}{U}",
     ],
     "2::Courant instantané": [
-        r"\frac{du(t)}{dt} = \frac{i(t)}{C} \quad ; \quad C = \frac{i(t)}{du(t)/dt}",
+        r"\frac{du(t)}{dt} = \frac{i(t)}{C} \quad ; \quad C = \frac{i(t)}{\frac{du(t)}{dt}}",
     ],
     "2::Tension instantanée": [
         r"C = \frac{\int i(t)\,dt}{u(t) - U_{0}} \quad ; \quad U_{0} = u(t) - \frac{1}{C} \int i(t)\,dt",
@@ -104,12 +104,12 @@ ISOLATIONS = {
         r"R = \frac{\tau}{C} \quad ; \quad C = \frac{\tau}{R}",
     ],
     "2::Charge RC": [
-        r"E = \frac{u_{C}(t)}{1 - e^{-t/\tau}} \quad ; \quad t = -\tau \ln\left(1 - \frac{u_{C}(t)}{E}\right)",
-        r"\tau = \frac{-t}{\ln\left(1 - u_{C}(t)/E\right)}",
+        r"E = \frac{u_{C}(t)}{1 - e^{-\frac{t}{\tau}}} \quad ; \quad t = -\tau \ln\left(1 - \frac{u_{C}(t)}{E}\right)",
+        r"\tau = \frac{-t}{\ln\left(1 - \frac{u_{C}(t)}{E}\right)}",
     ],
     "2::Décharge RC": [
-        r"U_{0} = u_{C}(t) \cdot e^{t/\tau} \quad ; \quad t = -\tau \ln\left(\frac{u_{C}(t)}{U_{0}}\right)",
-        r"\tau = \frac{-t}{\ln\left(u_{C}(t)/U_{0}\right)}",
+        r"U_{0} = u_{C}(t) \cdot e^{\frac{t}{\tau}} \quad ; \quad t = -\tau \ln\left(\frac{u_{C}(t)}{U_{0}}\right)",
+        r"\tau = \frac{-t}{\ln\left(\frac{u_{C}(t)}{U_{0}}\right)}",
     ],
     "2::Réactance capacitive": [
         r"f = \frac{1}{2\pi \cdot X_{C} \cdot C} \quad ; \quad C = \frac{1}{2\pi \cdot f \cdot X_{C}}",
@@ -120,19 +120,19 @@ ISOLATIONS = {
 
     # ============================ 3. BOBINE ============================
     "3::Tension instantanée": [
-        r"\frac{di(t)}{dt} = \frac{u(t)}{L} \quad ; \quad L = \frac{u(t)}{di(t)/dt}",
+        r"\frac{di(t)}{dt} = \frac{u(t)}{L} \quad ; \quad L = \frac{u(t)}{\frac{di(t)}{dt}}",
     ],
     "3::Courant instantané": [
         r"L = \frac{\int u(t)\,dt}{i(t) - I_{0}} \quad ; \quad I_{0} = i(t) - \frac{1}{L} \int u(t)\,dt",
     ],
     "3::Bobine réelle": [
-        r"r = \frac{u(t) - L \cdot di(t)/dt}{i(t)} \quad ; \quad L = \frac{u(t) - r \cdot i(t)}{di(t)/dt}",
+        r"r = \frac{u(t) - L \cdot \frac{di(t)}{dt}}{i(t)} \quad ; \quad L = \frac{u(t) - r \cdot i(t)}{\frac{di(t)}{dt}}",
     ],
     "3::Flux magnétique": [
         r"L = \frac{\Phi}{I} \quad ; \quad I = \frac{\Phi}{L}",
     ],
     "3::Loi de Faraday": [
-        r"N = -\frac{e}{d\Phi/dt} \quad ; \quad \frac{d\Phi}{dt} = -\frac{e}{N}",
+        r"N = -\frac{e}{\frac{d\Phi}{dt}} \quad ; \quad \frac{d\Phi}{dt} = -\frac{e}{N}",
     ],
     "3::Inductance d'un solénoïde": [
         r"\mu_{r} = \frac{L \cdot l}{\mu_{0} \cdot N^{2} \cdot S} \quad ; \quad N = \sqrt{\frac{L \cdot l}{\mu_{0} \mu_{r} S}}",
@@ -152,12 +152,12 @@ ISOLATIONS = {
         r"L = \tau \cdot R \quad ; \quad R = \frac{L}{\tau}",
     ],
     "3::Établissement du courant RL": [
-        r"E = \frac{R \cdot i(t)}{1 - e^{-t/\tau}} \quad ; \quad R = \frac{E \left(1 - e^{-t/\tau}\right)}{i(t)}",
+        r"E = \frac{R \cdot i(t)}{1 - e^{-\frac{t}{\tau}}} \quad ; \quad R = \frac{E \left(1 - e^{-\frac{t}{\tau}}\right)}{i(t)}",
         r"t = -\tau \ln\left(1 - \frac{R \cdot i(t)}{E}\right)",
     ],
     "3::Rupture du courant RL": [
-        r"I_{0} = i(t) \cdot e^{t/\tau} \quad ; \quad t = -\tau \ln\left(\frac{i(t)}{I_{0}}\right)",
-        r"\tau = \frac{-t}{\ln\left(i(t)/I_{0}\right)}",
+        r"I_{0} = i(t) \cdot e^{\frac{t}{\tau}} \quad ; \quad t = -\tau \ln\left(\frac{i(t)}{I_{0}}\right)",
+        r"\tau = \frac{-t}{\ln\left(\frac{i(t)}{I_{0}}\right)}",
     ],
     "3::Réactance inductive": [
         r"f = \frac{X_{L}}{2\pi \cdot L} \quad ; \quad L = \frac{X_{L}}{2\pi \cdot f}",
@@ -171,7 +171,7 @@ ISOLATIONS = {
 
     # ============================ 4. DIODE ============================
     "4::Équation de Shockley": [
-        r"V_{D} = n V_{T} \ln\left(\frac{I_{D}}{I_{S}} + 1\right) \quad ; \quad I_{S} = \frac{I_{D}}{e^{V_{D}/(n V_{T})} - 1}",
+        r"V_{D} = n V_{T} \ln\left(\frac{I_{D}}{I_{S}} + 1\right) \quad ; \quad I_{S} = \frac{I_{D}}{e^{\frac{V_{D}}{n V_{T}}} - 1}",
     ],
     "4::Tension thermique": [
         r"T = \frac{q \cdot V_{T}}{k} \quad ; \quad q = \frac{k \cdot T}{V_{T}}",
@@ -190,7 +190,7 @@ ISOLATIONS = {
         r"I_{\mathrm{LED}} = \frac{V_{CC} - V_{\mathrm{LED}}}{R} \quad ; \quad V_{CC} = R \cdot I_{\mathrm{LED}} + V_{\mathrm{LED}} \quad ; \quad V_{\mathrm{LED}} = V_{CC} - R \cdot I_{\mathrm{LED}}",
     ],
     "4::Courant Zener": [
-        r"R_{S} = \frac{V_{CC} - V_{Z}}{I_{Z} + V_{Z}/R_{\mathrm{charge}}}",
+        r"R_{S} = \frac{V_{CC} - V_{Z}}{I_{Z} + \frac{V_{Z}}{R_{\mathrm{charge}}}}",
         r"V_{CC} = V_{Z} + R_{S}\left(I_{Z} + \frac{V_{Z}}{R_{\mathrm{charge}}}\right)",
     ],
     "4::Puissance Zener": [
