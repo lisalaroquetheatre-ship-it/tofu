@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Formulaire composants — version liste verifiee.
+"""Formulaire composants — liste verifiee, regles strictes.
 
-Meme charte que Formulaire_composants.pdf : bandeaux de chapitres teal fonce,
-cártes non sécables (titre, formule LaTeX, unites SI, explication).
-Supprime uniquement les doublons d'ECRITURE strictement identiques
-(meme expression mathematique), pas les reformulations equivalentes.
+- Une SEULE formule par carte (aucune fusion, aucun ";").
+- Rien enleve, aucune variante sautee.
+- Vraie notation mathematique rendues (fractions empilees, indices, exposants).
+- Carte : formule centree en haut, puis titre court, unites SI,
+  explication courte, note de validite / piege d'unites.
 """
 import os
 import sys
@@ -24,7 +25,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-                                Image as RLImage, KeepTogether, PageBreak)
+                                Image as RLImage, KeepTogether)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from formulaire_data import CHAPTERS
@@ -44,7 +45,6 @@ registerFontFamily("Inter", normal="Inter", bold="Inter-Bold", italic="Inter-Ita
 
 # ------------------------------------------------------------------ couleurs
 TEAL_DARK = colors.HexColor("#12383D")
-BLUE = colors.HexColor("#336B8C")
 INK = colors.HexColor("#24221D")
 GRAY = colors.HexColor("#6D6A61")
 BOX_BG = colors.HexColor("#F4F8FC")
@@ -74,15 +74,17 @@ S = {
     "bandSub": st("bandSub", fontSize=9, leading=12, textColor=colors.HexColor("#E4EDED"),
                   leftIndent=12.7, spaceAfter=0),
     "cardTitle": st("cardTitle", fontName="Inter-Bold", fontSize=9.5, leading=12,
-                    textColor=TEAL_DARK, spaceAfter=3),
+                    textColor=TEAL_DARK, spaceAfter=2),
     "units": st("units", fontSize=7.8, leading=10, textColor=GRAY, spaceAfter=2),
     "desc": st("desc", fontSize=8.4, leading=11.5, textColor=INK, spaceAfter=0),
+    "note": st("note", fontName="Inter-Italic", fontSize=7.8, leading=10.5,
+               textColor=colors.HexColor("#8A5A00"), spaceBefore=2, spaceAfter=0),
 }
 
 DPI = 400
 
 
-def formula_image(tex, fs=12, color=FORMULA_HEX):
+def formula_image(tex, fs=13, color=FORMULA_HEX):
     key = hashlib.md5(f"{tex}|{fs}|{color}".encode()).hexdigest()[:12]
     path = os.path.join(FORM_DIR, key + ".png")
     if not os.path.exists(path):
@@ -116,21 +118,55 @@ def chapter_band(num, title, subtitle=None):
     return KeepTogether([t, Spacer(1, 12)])
 
 
-def formula_card(title, tex, units, desc, fs=10):
-    content = [Paragraph(title, S["cardTitle"]), formula_image(tex, fs=fs)]
-    if units:
-        content.append(Spacer(1, 3))
-        content.append(Paragraph(units, S["units"]))
+import re
+
+
+def pretty(text):
+    """Convertit la notation clavier en notation typographique pour le texte.
+
+    Les indices _x deviennent de vrais indices <sub>x</sub> ; les etoiles
+    deviennent des points de multiplication. Aucun caractere de code ne
+    doit subsister a l'affichage.
+    """
+    if not text:
+        return text
+    t = re.sub(r"\b([A-Za-z]+)_([A-Za-z0-9]+)\b",
+               lambda m: m.group(1) + "<sub>" + m.group(2) + "</sub>", text)
+    t = t.replace("*", "·")
+    t = t.replace("->", "→")
+    return t
+
+
+def formula_card(title, tex, desc, units, note, fs=13):
+    """Carte : formule centree en haut, puis titre, unites, explication, note."""
+    title = pretty(title)
+    units = pretty(units)
+    desc = pretty(desc)
+    note = pretty(note)
+    img = formula_image(tex, fs=fs)
+    formula_row = Table([[img]], colWidths=[CW - 24])
+    formula_row.setStyle(TableStyle([
+        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    content = [formula_row, Spacer(1, 6),
+               Paragraph(title, S["cardTitle"]),
+               Paragraph(units, S["units"])]
     if desc:
-        content.append(Spacer(1, 3))
         content.append(Paragraph(desc, S["desc"]))
+    if note:
+        content.append(Paragraph("Note : " + note, S["note"]))
     t = Table([[content]], colWidths=[CW])
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), BOX_BG),
         ("BOX", (0, 0), (-1, -1), 0.6, BOX_BORDER),
         ("LEFTPADDING", (0, 0), (-1, -1), 10),
         ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
     ]))
     return KeepTogether([t, Spacer(1, 7)])
@@ -156,9 +192,6 @@ def normalize(tex):
     t = tex.replace(" ", "")
     t = t.replace(r"\cdot", "*").replace(r"\times", "*")
     t = t.replace(r"\,", "").replace(r"\!", "")
-    t = t.replace(r"\mathrm{eq}", "eq").replace(r"\mathrm{tot}", "tot")
-    t = t.replace(r"\mathrm{LED}", "LED").replace(r"\mathrm{charge}", "charge")
-    t = t.replace(r"\mathrm{sat}", "sat")
     return t
 
 
@@ -168,13 +201,14 @@ def dedup(chapters):
     out = []
     for ch in chapters:
         cards = []
-        for (title, tex, desc, units) in ch["cards"]:
+        for card in ch["cards"]:
+            title, tex = card[0], card[1]
             key = normalize(tex)
             if key in seen:
                 removed.append((ch["title"], title, seen[key]))
                 continue
             seen[key] = f"{ch['title']} / {title}"
-            cards.append((title, tex, desc, units))
+            cards.append(card)
         newch = dict(ch)
         newch["cards"] = cards
         out.append(newch)
@@ -188,6 +222,7 @@ print(f"cartes input={total_in} output={total_out} supprimees={len(removed)}")
 for ch, title, other in removed:
     print(f"  SUPPRIMEE [{ch}] '{title}' (doublon de {other})")
 
+
 # ------------------------------------------------------------------ construction story
 def flatten(flowable):
     if isinstance(flowable, KeepTogether):
@@ -198,9 +233,8 @@ def flatten(flowable):
 story = []
 for ch in chapters:
     band = chapter_band(ch["num"], ch["title"], ch["subtitle"])
-    cards = [formula_card(t, tex, u, d) for (t, tex, d, u) in ch["cards"]]
+    cards = [formula_card(t, tex, d, u, n) for (t, tex, d, u, n) in ch["cards"]]
     if cards:
-        # attache le bandeau de chapitre a sa premiere carte (évite bandeau orphelin / page quasi vide)
         story.append(KeepTogether(flatten(band) + flatten(cards[0])))
         story.extend(cards[1:])
     else:
