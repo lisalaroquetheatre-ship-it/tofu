@@ -1,0 +1,170 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{top=1.5cm,bottom=1.5cm,left=1.6cm,right=1.6cm}
+\usepackage{xcolor}
+\definecolor{struct}{RGB}{31,56,100}
+\definecolor{light}{RGB}{232,238,248}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{4pt}
+
+\renewcommand{\thesection}{\ifnum\value{section}<10 0\fi\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}\Alph{subsection}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{struct}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{struct}}{\thesubsection}{0.6em}{}
+\titlespacing{\section}{0pt}{8pt}{4pt}
+\titlespacing{\subsection}{0pt}{6pt}{3pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}p{6.2cm}}
+
+\newcommand{\formtable}[1]{%
+\begin{tcolorbox}[colback=white,colframe=struct,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+\begin{tabularx}{\linewidth}{Z Y Y}
+\toprule
+\rowcolor{light}
+\textbf{Formule} & \textbf{Grandeur (unit\'e)} & \textbf{Explication}\\
+\midrule
+#1
+\bottomrule
+\end{tabularx}
+\end{tcolorbox}\medskip}
+
+\begin{document}
+
+\begin{center}
+{\color{struct}\rule{\linewidth}{1.2pt}}\\[2pt]
+{\LARGE\bfseries\color{struct} FORMULAIRE DE PHYSIQUE}\\[2pt]
+{\large M\'ecanique --- Statique et torseurs --- \'Electricit\'e --- Logique binaire}\\[2pt]
+{\color{struct}\rule{\linewidth}{1.2pt}}
+\end{center}
+\medskip
+
+\section{Cin\'ematique du point}
+
+\subsection{Base cart\'esienne}
+\formtable{
+$\vec{v}=\dfrac{d\overrightarrow{OM}}{dt}$ & Vitesse $\vec{v}$ (\si{\m\per\s}) & D\'erivation du vecteur position par rapport au temps $t$ (\si{\s}).\\
+$\begin{aligned}\vec{a}=&\dfrac{d\vec{v}}{dt}\\&=\dfrac{d^{2}\overrightarrow{OM}}{dt^{2}}\end{aligned}$ & Acc\'el\'eration $\vec{a}$ (\si{\m\per\s^2}) & D\'erivation seconde de la position.\\
+$v=\sqrt{v_x^{2}+v_y^{2}+v_z^{2}}$ & Norme $v$ (\si{\m\per\s}) & Norme d'un vecteur de composantes cart\'esiennes.\\
+}
+
+\subsection{Base polaire}
+\formtable{
+$x=r\cos\theta$,\; $y=r\sin\theta$,\; $r=\sqrt{x^{2}+y^{2}}$ & Passage cart\'esien $\longleftrightarrow$ polaire & Coordonn\'ees du point $M$ et rayon vecteur.\\
+$\vec{v}=\dot{r}\,\vec{e}_r+r\dot{\theta}\,\vec{e}_\theta$ & Vitesse $\vec{v}$ (\si{\m\per\s}) & Composantes radiale et orthoradiale de la vitesse.\\
+$\begin{aligned}\vec{a}=&\left(\ddot{r}-r\dot{\theta}^{2}\right)\vec{e}_r\\&+\left(r\ddot{\theta}+2\dot{r}\dot{\theta}\right)\vec{e}_\theta\end{aligned}$ & Acc\'el\'eration $\vec{a}$ (\si{\m\per\s^2}) & Termes centrip\`ete et de Coriolis inclus.\\
+$v=\sqrt{\dot{r}^{2}+r^{2}\dot{\theta}^{2}}$ & Norme $v$ (\si{\m\per\s}) & Base polaire orthonorm\'ee.\\
+$\begin{aligned}\vec{e}_r=&\cos\theta\,\vec{e}_x+\sin\theta\,\vec{e}_y\\\vec{e}_\theta=&-\sin\theta\,\vec{e}_x+\cos\theta\,\vec{e}_y\end{aligned}$ & Base locale $(\vec{e}_r,\vec{e}_\theta)$ & Rotation de la base avec l'angle $\theta$ (\si{\radian}).\\
+}
+
+\subsection{Base de Frenet}
+\formtable{
+$\vec{a}=a_T\vec{T}+a_N\vec{N}$ & D\'ecomposition de $\vec{a}$ & $\vec{T}$ tangent, $\vec{N}$ normal.\\
+$a_T=\dfrac{dv}{dt}$ & Acc\'el\'eration tangentielle (\si{\m\per\s^2}) & Variation de la norme de la vitesse.\\
+$a_N=\dfrac{v^{2}}{R_c}$ & Acc\'el\'eration normale (\si{\m\per\s^2}) & Courbure de la trajectoire.\\
+$R_c=\dfrac{v^{2}}{a_N}$ & Rayon de courbure $R_c$ (\si{\m}) & Rayon du cercle osculateur.\\
+}
+
+\section{Statique et torseurs}
+
+\subsection{Moment d'une force et transport}
+\formtable{
+$\vec{M}_A(\vec{F})=\overrightarrow{AB}\wedge\vec{F}$ & Moment en $A$ (\si{\newton\meter}) & $\vec{F}$ appliqu\'ee en $B$.\\
+$M_{A,z}=xF_y-yF_x$ & Moment suivant $z$ (\si{\newton\meter}) & Cas d'un vecteur position $(x,y,0)$.\\
+$\vec{M}_O=\vec{M}_A+\overrightarrow{OA}\wedge\vec{F}$ & Transport du moment (\si{\newton\meter}) & Changement de point de calcul.\\
+$\vec{M}_A\cdot\overrightarrow{AB}=0$ & Orthogonalit\'e & Le moment est orthogonal \`a la ligne d'action et \`a $\vec{F}$.\\
+}
+
+\subsection{Torseur d'actions m\'ecaniques}
+\formtable{
+$\vec{R}=\vec{F}_1+\vec{F}_2+\cdots+\vec{F}_n$ & R\'esultante $\vec{R}$ (\si{\newton}) & Somme des forces du torseur.\\
+$\{\mathcal{T}\}_O=\left\{\vec{R}\,;\,\vec{M}_O\right\}$ & Torseur au point $O$ & R\'esultante et moment r\'esultant.\\
+$\vec{R}\cdot\vec{M}_O$,\; $\vec{R}\wedge\vec{M}_O$ & Invariants du torseur & Ind\'ependants du point de calcul.\\
+$\begin{aligned}&\vec{R}\cdot\vec{M}_O\neq 0\\&\vec{R}\wedge\vec{M}_O\neq\vec{0}\end{aligned}$ & Torseur quelconque & Ni glisseur, ni couple pur.\\
+$\vec{R}=\vec{0}$,\; $\vec{M}_O\neq\vec{0}$ & Couple pur & Moment constant en tout point.\\
+}
+
+\subsection{Principe fondamental de la statique}
+\formtable{
+$\displaystyle\sum_{i=1}^{n}\vec{F}_i=\vec{0}$ & \'Equilibre des forces & Projection suivant chaque axe.\\
+$\displaystyle\sum_{i=1}^{n}\vec{M}_O(\vec{F}_i)=\vec{0}$ & \'Equilibre des moments & Au point $O$ de son choix.\\
+}
+
+\section{\'Electrocin\'etique --- Rail de Laplace}
+
+\subsection{Loi des mailles et f.\,e.m. induite}
+\formtable{
+$e=-BLv$ & F.\,e.m. de mouvement $e$ (\si{\volt}) & Vitesse $v$ (\si{\m\per\s}), champ $B$ (\si{\tesla}), longueur $L$ (\si{\m}).\\
+$E+e-Ri=0 \;\Rightarrow\; i=\dfrac{E-BLv}{R}$ & Intensit\'e $i$ (\si{\ampere}) & Convention : la f.\,e.m. induite s'oppose \`a la source.\\
+$\displaystyle\sum i_{\text{entr\'ees}}=\sum i_{\text{sorties}}$ & Loi des n\oe uds & Conservation de la charge.\\
+$R_{\text{\'eq}}=R_1+R_2$ & R\'esistance en s\'erie (\si{\ohm}) & Somme des r\'esistances.\\
+$R_{\text{\'eq}}=\dfrac{R_1R_2}{R_1+R_2}$ & R\'esistance en parall\`ele (\si{\ohm}) & Produit sur somme.\\
+$P=UI=\dfrac{U^{2}}{R}$ & Puissance $P$ (\si{\watt}) & Effet Joule.\\
+}
+
+\subsection{Force de Laplace et dynamique}
+\formtable{
+$\begin{aligned}\vec{F}_L=&i\left(\overrightarrow{MN}\wedge\vec{B}\right)\\=&iLB\,\vec{e}_x\end{aligned}$ & Force de Laplace (\si{\newton}) & Perpendiculaire \`a $\overrightarrow{MN}$ et $\vec{B}$.\\
+$m\dot{v}=\dfrac{BL}{R}\left(E-BLv\right)$ & PFD suivant $x$ & Barre de masse $m$ (\si{\kilo\gram}).\\
+$\dot{v}+\dfrac{B^{2}L^{2}}{mR}v=\dfrac{BLE}{mR}$ & \'Equation diff\'erentielle & Forme normale du premier ordre.\\
+$v_{\lim}=\dfrac{E}{BL}$ & Vitesse limite (\si{\m\per\s}) & R\'egime permanent $\dot{v}=0$.\\
+}
+
+\section{Mouvement dans un champ central}
+\formtable{
+$\vec{F}=-\dfrac{k}{r^{2}}\vec{e}_r$ & Force centrale attractive & Constante $k$ (\si{\newton\meter^2}).\\
+$m\left(\ddot{r}-r\dot{\theta}^{2}\right)=-\dfrac{k}{r^{2}}$ & \'Equation radiale du PFD & Projection sur $\vec{e}_r$.\\
+$m\left(r\ddot{\theta}+2\dot{r}\dot{\theta}\right)=0$ & \'Equation orthoradiale & Projection sur $\vec{e}_\theta$.\\
+$L=m r^{2}\dot{\theta}=mrv_\theta=\text{const}$ & Moment cin\'etique $L$ (\si{\kilo\gram\meter^2\per\second}) & Grandeur conserv\'ee.\\
+$E_c=\dfrac{1}{2}m\left(\dot{r}^{2}+r^{2}\dot{\theta}^{2}\right)$ & \'Energie cin\'etique $E_c$ (\si{\joule}) & Vitesse au carr\'e.\\
+$E_p=-\dfrac{k}{r}$ & \'Energie potentielle $E_p$ (\si{\joule}) & Convention $E_p(\infty)=0$.\\
+$E_m=E_c+E_p=\text{const}$ & \'Energie m\'ecanique $E_m$ (\si{\joule}) & Force conservative.\\
+$\begin{aligned}\dot{r}=0&\;\Rightarrow\;E_m=\dfrac{L^{2}}{2mr^{2}}\\ &-\dfrac{k}{r}\end{aligned}$ & Point de rebroussement & Rayon minimal $r_{\min}$.\\
+}
+
+\section{Logique binaire}
+
+\subsection{Alg\`ebre de Boole et Karnaugh}
+\formtable{
+$S=AB+CD+ABC=AB+CD$ & Simplification & Absorption : $AB+ABC=AB$.\\
+$\overline{A}$,\; $A+B$,\; $AB$ & NON, OU, ET & Tables de v\'erit\'e \`a deux variables.\\
+$A\oplus B=\overline{A}B+A\overline{B}$ & OU exclusif (XOR) & Vrai si un seul entrant \`a 1.\\
+$S(A,B,C,D)$ & Table de v\'erit\'e & 16 combinaisons pour 4 variables.\\
+}
+
+\subsection{Conversion de num\'eration}
+\formtable{
+$2026_{10}=0111\,1110\,1010_{2}=7EA_{16}$ & D\'ecimal $\rightarrow$ binaire $\rightarrow$ hexad\'ecimal & Divisions successives par 2, paquets de 4 bits.\\
+}
+
+\subsection{ASCII et parit\'e}
+\formtable{
+$\text{O}=79_{10}=1001111_{2}$ & Code ASCII de O sur 7 bits & Caract\`ere majuscule.\\
+$\text{K}=75_{10}=1001011_{2}$ & Code ASCII de K sur 7 bits & Caract\`ere majuscule.\\
+$p=1$ si nombre impair de 1 & Bit de parit\'e (paire) & Contr\^ole d'erreur, d\'etection partielle.\\
+}
+
+\subsection{NAND universelle}
+\formtable{
+$\overline{A}=\operatorname{NAND}(A,A)$ & Inversion (NON) & Une porte NAND utilis\'ee en inverseur.\\
+$\begin{aligned}AB=\operatorname{NAND}\big(&\operatorname{NAND}(A,B),\\&\operatorname{NAND}(A,B)\big)\end{aligned}$ & Produit ET & Deux \'etages de NAND.\\
+$\begin{aligned}A+B=\operatorname{NAND}\big(&\operatorname{NAND}(A,A),\\&\operatorname{NAND}(B,B)\big)\end{aligned}$ & Somme OU & Trois \'etages de NAND.\\
+}
+
+\end{document}
