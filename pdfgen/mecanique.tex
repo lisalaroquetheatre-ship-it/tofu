@@ -13,6 +13,7 @@
 \usepackage{tabularx}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{needspace}
 \usepackage{graphicx}
 
 \definecolor{petrol}{HTML}{1F4E5F}
@@ -43,7 +44,7 @@
       {\small\color{white}#3\par}\end{minipage}
   \end{tcolorbox}\vspace{4mm}}
 
-\newcommand{\SousSection}[2]{\par\vspace{3mm}{\large\bfseries\color{petrol}#1\quad #2\par}\vspace{1mm}}
+\newcommand{\SousSection}[2]{\par\Needspace{5cm}\vspace{3mm}{\large\bfseries\color{petrol}#1\quad #2\par}\vspace{1mm}}
 
 \newcommand{\FormuleBloc}[5]{%
   \par\smallskip
@@ -65,7 +66,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{gristitre}Recueil technique — mécanique, thermique et hydraulique}
+\fancyhead[L]{\small\color{gristitre}Recueil technique — cinématique, mécanique et thermodynamique}
 \fancyhead[R]{\small\color{gristitre}Formulaire d’ingénierie}
 \fancyfoot[C]{\small\color{gristitre}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -84,7 +85,7 @@
 \begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
   \draw[axe] (0,0)--(4.5,0) node[below left]{$t$};
   \draw[axe] (0,0)--(0,3) node[below left]{$x$};
-  \draw[vecV,thick] (0.4,0.4)--(3.8,2.5) node[midway,above]{$x(t)$};
+  \draw[vecV,thick] (0.4,0.4)--(3.8,2.5) node[midway,above]{$x_t$};
   \draw[vecF] (1.2,0.8)--(2.4,1.4) node[midway,below]{$v=\frac{dx}{dt}$};
 \end{tikzpicture}}
 
@@ -107,11 +108,11 @@
 
 \newcommand{\SchemaMRUA}{%
 \begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
-  \draw[axe] (0,0)--(4.5,0) node[below left]{$t$};
+  \draw[axe] (0,0)--(4.5,0) node[above right]{$t$};
   \draw[axe] (0,0)--(0,3) node[below left]{$x$};
   \draw[vecV,thick] (0.4,0.4) .. controls (1.8,0.5) and (2.8,1.8) .. (3.8,2.6);
   \draw[vecA] (1.0,0.8)--(2.2,1.8) node[midway,below]{$a=\mathrm{constant}$};
-  \node[below] at (2.2,0) {$x(t)=x_0+v_0t+\frac{1}{2}at^2$};
+  \node[below] at (2.2,0) {$x_t=x_0+v_0t+\frac{1}{2}at^2$};
 \end{tikzpicture}}
 
 \newcommand{\SchemaArret}{%
@@ -183,7 +184,7 @@
   \draw[vecF] (0.5,0.5)--(2.8,2.2) node[midway,above]{$\vec{F}$};
   \draw[thick] (1.4,0.5) arc (0:35:0.9);
   \node at (1.8,0.9) {$\alpha$};
-  \node[below] at (2.2,0) {$p(t)=\vec{F}\cdot\vec{v}=Fv\cos\alpha$};
+  \node[below] at (2.2,0) {$p_t=\vec{F}\cdot\vec{v}=Fv\cos\alpha$};
 \end{tikzpicture}}
 
 \newcommand{\SchemaEnergie}{%
@@ -371,6 +372,44 @@
   \node[below] at (2.3,0.2) {$\eta_{\mathrm{global}}=\prod_i\eta_i$};
 \end{tikzpicture}}
 
+\newcommand{\SchemaContinuite}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (0.3,0.8)--(2,0.8); \draw[thick] (0.3,2)--(2,2);
+  \draw[thick] (2,0.5)--(4.2,0.5); \draw[thick] (2,2.3)--(4.2,2.3);
+  \draw[vecV] (0.6,1.4)--(1.7,1.4) node[midway,above]{$v_1$};
+  \draw[vecV] (2.5,1.4)--(3.9,1.4) node[midway,above]{$v_2$};
+  \node at (1.1,2.4) {$S_1$}; \node at (3.4,2.7) {$S_2$};
+  \node[below] at (2.2,0) {$S_1v_1=S_2v_2$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaGazParfait}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (1,0.4) rectangle (3.4,2.8);
+  \draw[fill=ligne] (1.4,2.2) rectangle (3,2.5);
+  \foreach \x in {1.5,2.1,2.7} {\node[point] at (\x,1.2) {};}
+  \draw[vecF] (3.4,1.5)--(4.4,1.5) node[midway,above]{$P$};
+  \draw[vecV] (1,0.4)--(0.2,0.4) node[midway,below]{$V$};
+  \node[below] at (2.2,0) {$PV=nRT$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaPremierPrincipe}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[fill=ligne,rounded corners=2pt] (1.2,0.8) rectangle (3.2,2.2);
+  \node at (2.2,1.5) {$\Delta U$};
+  \draw[vecF] (0.2,1.5)--(1.2,1.5) node[midway,above]{$Q$};
+  \draw[vecV] (3.2,1.5)--(4.4,1.5) node[midway,above]{$W$};
+  \node[below] at (2.2,0.2) {$\Delta U=Q+W$};
+\end{tikzpicture}}
+
+\newcommand{\SchemaTravailPression}{%
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth]
+  \draw[thick] (1,0.4) rectangle (3.4,2.8);
+  \draw[fill=ligne] (1.4,2.2) rectangle (3,2.5);
+  \draw[vecF] (2.2,2.8)--(2.2,3.6) node[midway,right]{$P$};
+  \draw[vecV] (3.4,1.5)--(4.4,1.5) node[midway,above]{$\Delta V$};
+  \node[below] at (2.2,0) {$W=-P\Delta V$};
+\end{tikzpicture}}
+
 \begin{document}
 
 \begin{titlepage}
@@ -378,9 +417,9 @@
 \vspace*{1.5cm}
 {\Huge\bfseries\color{petrol}RECUEIL TECHNIQUE\par}
 \vspace{0.8cm}
-{\LARGE\bfseries Formulaire de mécanique, thermique et hydraulique\par}
+{\LARGE\bfseries Formulaire de cinématique, mécanique et thermodynamique\par}
 \vspace{0.6cm}
-{\large Cinématique · translation · rotation · thermique · hydraulique\par}
+{\large MRU · MRUA · translation · rotation · hydraulique · thermodynamique\par}
 \vspace{1cm}
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
   \draw[axe] (0,0)--(8,0);
@@ -396,139 +435,176 @@
 {\small Ordre logique : grandeurs de base $\rightarrow$ lois complexes $\rightarrow$ couplages\par}
 \end{titlepage}
 
-\Chapitre{01}{Cinématique — MRU et MRUA}{Position, déplacement, vitesse, accélération, arrêt et demi-tour}{petrol}
+\Chapitre{01}{MRU — Mouvement rectiligne uniforme}{Vitesse, distance, définition différentielle et intégrale}{petrol}
 
-\SousSection{1A}{Grandeurs du mouvement}
-\FormuleBloc{Position d’un point}{\vec{r}=\overrightarrow{OA}}{m}{Position du point A dans le repère d’origine O.}{\SchemaPosition}
-\FormuleBloc{Déplacement entre deux positions}{\Delta\vec{r}=\vec{r}_{B}-\vec{r}_{A}}{m}{Vecteur reliant la position initiale A à la position finale B.}{\SchemaPosition}
-\FormuleBloc{Vitesse moyenne}{v_{\mathrm{moy}}=\frac{\Delta r}{\Delta t}}{m/s ; m ; s}{Rapport entre la distance parcourue et la durée totale.}{\SchemaVitesse}
-\FormuleBloc{Vitesse instantanée}{\vec{v}(t)=\frac{d\vec{r}}{dt}}{m/s}{Dérivée de la position par rapport au temps.}{\SchemaVitesse}
-\FormuleBloc{Accélération moyenne}{\vec{a}_{\mathrm{moy}}=\frac{\Delta\vec{v}}{\Delta t}}{m/s²}{Variation de la vitesse pendant l’intervalle de temps.}{\SchemaAcceleration}
-\FormuleBloc{Accélération instantanée}{\vec{a}(t)=\frac{d\vec{v}}{dt}}{m/s²}{Dérivée de la vitesse par rapport au temps.}{\SchemaAcceleration}
+\SousSection{1A}{Vitesse et distance}
+\FormuleBloc{MRU — vitesse de base}{v=\frac{d}{t}}{m·s$^{-1}$, m, s}{Vitesse constante dans un mouvement rectiligne uniforme.}{\SchemaMRU}
+\FormuleBloc{MRU — distance}{d=vt}{m, m·s$^{-1}$, s}{Distance parcourue à vitesse constante.}{\SchemaMRU}
+\FormuleBloc{MRU — temps}{t=\frac{d}{v}}{s, m, m·s$^{-1}$}{Durée nécessaire pour parcourir une distance à vitesse constante.}{\SchemaMRU}
 
-\SousSection{1B}{MRU et MRUA}
-\FormuleBloc{MRU — équation horaire}{x(t)=x_{0}+v(t-t_{0})}{m ; m ; m/s ; s}{Position en mouvement rectiligne uniforme, à vitesse constante.}{\SchemaMRU}
-\FormuleBloc{MRU — distance}{d=v\,\Delta t}{m ; m/s ; s}{Distance proportionnelle à la durée à vitesse constante.}{\SchemaMRU}
-\FormuleBloc{MRUA — vitesse}{v(t)=v_{0}+a(t-t_{0})}{m/s ; m/s ; m/s² ; s}{Vitesse à accélération constante.}{\SchemaMRUA}
-\FormuleBloc{MRUA — position}{x(t)=x_{0}+v_{0}(t-t_{0})+\frac{1}{2}a(t-t_{0})^{2}}{m ; m ; m/s ; m/s² ; s}{Équation horaire d’un mouvement uniformément varié.}{\SchemaMRUA}
-\FormuleBloc{MRUA — relation sans temps}{v^{2}-v_{0}^{2}=2a(x-x_{0})}{m²/s² ; m/s ; m/s² ; m}{Relation indépendante du temps, avec accélération constante.}{\SchemaMRUA}
+\SousSection{1B}{Formes dérivées et intégrales}
+\FormuleBloc{Vitesse — définition différentielle}{v=\frac{\mathrm{d}x}{\mathrm{d}t}}{m·s$^{-1}$}{Dérivée de la position par rapport au temps.}{\SchemaVitesse}
+\FormuleBloc{Position — intégrale de la vitesse}{x=\int v\,\mathrm{d}t}{m}{Position obtenue par intégration de la vitesse.}{\SchemaVitesse}
+\FormuleBloc{Accélération — définition}{a=\frac{\mathrm{d}v}{\mathrm{d}t}}{m·s$^{-2}$}{Dérivée de la vitesse par rapport au temps.}{\SchemaAcceleration}
+\FormuleBloc{MRU — accélération nulle}{a=0}{m·s$^{-2}$}{En MRU, la vitesse est constante donc l’accélération est nulle.}{\SchemaAcceleration}
 
-\SousSection{1C}{Arrêt et demi-tour}
-\FormuleBloc{Distance de réaction}{d_{\mathrm{reaction}}=v_{0}t_{r}}{m ; m/s ; s}{Distance parcourue pendant le temps de réaction.}{\SchemaArret}
-\FormuleBloc{Distance de freinage}{d_{\mathrm{freinage}}=\frac{v_{0}^{2}}{2a}}{m ; m/s ; m/s²}{Distance nécessaire pour annuler la vitesse avec décélération constante a.}{\SchemaArret}
-\FormuleBloc{Distance d’arrêt}{d_{\mathrm{arret}}=v_{0}t_{r}+\frac{v_{0}^{2}}{2a}}{m ; m/s ; s ; m/s²}{Somme de la distance de réaction et de la distance de freinage.}{\SchemaArret}
-\FormuleBloc{Demi-tour — temps}{t_{d}=-\frac{v_{0}}{a}}{s ; m/s ; m/s²}{Temps d’annulation de la vitesse lorsque a est de sens opposé à v0.}{\SchemaDemiTour}
-\FormuleBloc{Demi-tour — position}{x_{d}=x_{0}-\frac{v_{0}^{2}}{2a}}{m ; m ; m/s ; m/s²}{Position à l’inversion du mouvement, pour a de sens opposé à v0.}{\SchemaDemiTour}
-
-\Vigilance{En MRUA, l’accélération est constante et les conditions initiales sont les mêmes dans les trois relations. Les unités doivent être homogènes.}
-
-\Vigilance{La distance de freinage utilise la valeur absolue de la décélération. Ne pas confondre temps de réaction et temps de freinage.}
+\Vigilance{En MRU, la vitesse est constante et l’accélération est nulle. Les unités doivent être homogènes dans chaque relation.}
 
 \clearpage
 
-\Chapitre{02}{Mécanique de translation}{Forces, mouvement, travail, puissance et énergie}{ocre}
+\Chapitre{02}{MRUA et MRUV}{Vitesse, position, relation sans temps et formes intégrales}{petrol}
 
-\SousSection{2A}{Forces et mouvement}
-\FormuleBloc{Masse et poids}{P=mg}{N ; kg ; m/s²}{Force d’attraction terrestre appliquée à la masse m.}{\SchemaPoids}
-\FormuleBloc{Quantité de mouvement}{\vec{p}=m\vec{v}}{kg·m/s}{Grandeur vectorielle associée à la masse et à la vitesse.}{\SchemaPFD}
-\FormuleBloc{PFD — masse constante}{\sum\vec{F}=m\vec{a}}{N ; kg ; m/s²}{Principe fondamental dans un référentiel galiléen, à masse constante.}{\SchemaPFD}
-\FormuleBloc{PFD — forme générale}{\sum\vec{F}=\frac{d\vec{p}}{dt}}{N}{Forme générale valable même lorsque la masse varie.}{\SchemaPFD}
-\FormuleBloc{Frottement sec de Coulomb}{F_{f}=\mu N}{N}{Modèle de Coulomb ; μ dépend des matériaux et de l’état des surfaces.}{\SchemaFrottement}
-\FormuleBloc{Ressort linéaire}{\vec{F}_{R}=-k\vec{x}}{N ; N/m ; m}{Force de rappel proportionnelle au déplacement, dans le domaine élastique.}{\SchemaRessort}
+\SousSection{2A}{Vitesse en fonction du temps}
+\FormuleBloc{MRUA — vitesse}{v=v_0+at}{m·s$^{-1}$, m·s$^{-1}$, m·s$^{-2}$, s}{Vitesse à accélération constante.}{\SchemaMRUA}
+\FormuleBloc{MRUA — accélération}{a=\frac{v-v_0}{t}}{m·s$^{-2}$}{Accélération à partir des vitesses initiale et finale.}{\SchemaMRUA}
+\FormuleBloc{MRUA — temps}{t=\frac{v-v_0}{a}}{s}{Durée pour passer de la vitesse initiale à la vitesse finale.}{\SchemaMRUA}
+\FormuleBloc{MRUA — vitesse initiale}{v_0=v-at}{m·s$^{-1}$}{Vitesse initiale à partir de la vitesse finale.}{\SchemaMRUA}
 
-\SousSection{2B}{Travail, puissance et énergie}
-\FormuleBloc{Travail d’une force constante}{W=\vec{F}\cdot\vec{d}=Fd\cos\alpha}{J ; N ; m}{Seule la composante de la force dans le déplacement travaille.}{\SchemaTravail}
-\FormuleBloc{Puissance mécanique moyenne}{P_{\mathrm{moy}}=\frac{W}{\Delta t}}{W ; J ; s}{Énergie transférée par unité de temps.}{\SchemaPuissance}
-\FormuleBloc{Puissance mécanique instantanée}{p(t)=\vec{F}\cdot\vec{v}=Fv\cos\alpha}{W}{Puissance fournie par une force à un instant donné.}{\SchemaPuissance}
-\FormuleBloc{Énergie cinétique}{E_{c}=\frac{1}{2}mv^{2}}{J ; kg ; m/s}{Énergie liée au mouvement de translation.}{\SchemaEnergie}
-\FormuleBloc{Énergie potentielle de pesanteur}{E_{pp}=mgh}{J}{Énergie de pesanteur par rapport à une altitude de référence.}{\SchemaEnergie}
-\FormuleBloc{Énergie potentielle élastique}{E_{pe}=\frac{1}{2}kx^{2}}{J}{Énergie stockée dans un ressort déformé.}{\SchemaEnergie}
-\FormuleBloc{Énergie mécanique}{E_{m}=E_{c}+E_{pp}+E_{pe}}{J}{Somme des énergies cinétique et potentielles.}{\SchemaEnergie}
-\FormuleBloc{Théorème de l’énergie mécanique}{W_{nc}=\Delta E_{m}}{J}{Le travail des forces non conservatives modifie l’énergie mécanique.}{\SchemaEnergie}
+\SousSection{2B}{Position en fonction du temps}
+\FormuleBloc{MRUA — position}{d=v_0t+\frac{1}{2}at^{2}}{m, m·s$^{-1}$, m·s$^{-2}$, s}{Déplacement à accélération constante.}{\SchemaMRUA}
+\FormuleBloc{MRUA — accélération si vitesse initiale nulle}{a=\frac{2d}{t^{2}}}{m·s$^{-2}$}{Accélération lorsque la vitesse initiale est nulle.}{\SchemaMRUA}
+\FormuleBloc{MRUA — temps si vitesse initiale nulle}{t=\sqrt{\frac{2d}{a}}}{s}{Temps de déplacement lorsque la vitesse initiale est nulle.}{\SchemaMRUA}
+
+\SousSection{2C}{Formule sans le temps}
+\FormuleBloc{MRUA — relation sans temps}{v^{2}=v_0^{2}+2ad}{m²·s$^{-2}$}{Relation indépendante du temps.}{\SchemaMRUA}
+\FormuleBloc{MRUA — vitesse finale}{v=\sqrt{v_0^{2}+2ad}}{m·s$^{-1}$}{Vitesse finale à partir de la relation sans temps.}{\SchemaMRUA}
+\FormuleBloc{MRUA — vitesse initiale}{v_0=\sqrt{v^{2}-2ad}}{m·s$^{-1}$}{Vitesse initiale à partir de la relation sans temps.}{\SchemaMRUA}
+\FormuleBloc{MRUA — accélération sans temps}{a=\frac{v^{2}-v_0^{2}}{2d}}{m·s$^{-2}$}{Accélération à partir des vitesses et de la distance.}{\SchemaMRUA}
+\FormuleBloc{MRUA — distance sans temps}{d=\frac{v^{2}-v_0^{2}}{2a}}{m}{Distance à partir des vitesses et de l’accélération.}{\SchemaMRUA}
+
+\SousSection{2D}{Formes dérivées et intégrales}
+\FormuleBloc{MRUA — accélération et dérivée seconde}{a=\frac{\mathrm{d}v}{\mathrm{d}t}=\frac{\mathrm{d}^{2}x}{\mathrm{d}t^{2}}}{m·s$^{-2}$}{Accélération comme dérivée de la vitesse et dérivée seconde de la position.}{\SchemaAcceleration}
+\FormuleBloc{MRUA — relation spatiale}{a=v\frac{\mathrm{d}v}{\mathrm{d}x}}{m·s$^{-2}$}{Accélération exprimée en fonction de la position.}{\SchemaMRUA}
+\FormuleBloc{MRUA — intégrale énergétique}{\int_{v_0}^{v}v\,\mathrm{d}v=\int_{x_0}^{x}a\,\mathrm{d}x}{m²·s$^{-2}$}{Intégrale reliant les variations de vitesse et de position.}{\SchemaMRUA}
+
+\Vigilance{En MRUA, l’accélération est constante et les conditions initiales sont les mêmes dans les relations. La relation sans le temps est particulièrement utile pour les problèmes de freinage.}
+
+\clearpage
+
+\Chapitre{03}{Mécanique de translation et lois de Newton}{PFD, poids, travail, énergie cinétique et puissance}{ocre}
+
+\SousSection{3A}{PFD et poids}
+\FormuleBloc{PFD — force}{F=ma}{N, kg, m·s$^{-2}$}{Principe fondamental de la dynamique à masse constante.}{\SchemaPFD}
+\FormuleBloc{PFD — masse}{m=\frac{F}{a}}{kg}{Masse à partir de la force et de l’accélération.}{\SchemaPFD}
+\FormuleBloc{PFD — accélération}{a=\frac{F}{m}}{m·s$^{-2}$}{Accélération à partir de la force et de la masse.}{\SchemaPFD}
+\FormuleBloc{Masse et poids}{P=mg}{N, kg, m·s$^{-2}$}{Force d’attraction terrestre appliquée à la masse m.}{\SchemaPoids}
+\FormuleBloc{Poids — masse}{m=\frac{P}{g}}{kg}{Masse à partir du poids et de la gravité.}{\SchemaPoids}
+\FormuleBloc{Poids — gravité}{g=\frac{P}{m}}{m·s$^{-2}$}{Gravité à partir du poids et de la masse.}{\SchemaPoids}
+
+\SousSection{3B}{Travail et énergie}
+\FormuleBloc{Travail d’une force}{W=Fd\cos\theta}{J, N, m}{Travail d’une force constante formant un angle θ avec le déplacement.}{\SchemaTravail}
+\FormuleBloc{Travail — force}{F=\frac{W}{d\cos\theta}}{N}{Force à partir du travail, de la distance et de l’angle.}{\SchemaTravail}
+\FormuleBloc{Travail — distance}{d=\frac{W}{F\cos\theta}}{m}{Distance à partir du travail, de la force et de l’angle.}{\SchemaTravail}
+\FormuleBloc{Travail — angle}{\cos\theta=\frac{W}{Fd}}{sans unité}{Cosinus de l’angle entre force et déplacement.}{\SchemaTravail}
+\FormuleBloc{Énergie cinétique}{E_c=\frac{1}{2}mv^{2}}{J, kg, m·s$^{-1}$}{Énergie associée au mouvement de translation.}{\SchemaEnergie}
+\FormuleBloc{Énergie cinétique — masse}{m=\frac{2E_c}{v^{2}}}{kg}{Masse à partir de l’énergie cinétique et de la vitesse.}{\SchemaEnergie}
+\FormuleBloc{Énergie cinétique — vitesse}{v=\sqrt{\frac{2E_c}{m}}}{m·s$^{-1}$}{Vitesse à partir de l’énergie cinétique et de la masse.}{\SchemaEnergie}
+
+\SousSection{3C}{Puissance mécanique}
+\FormuleBloc{Puissance — travail et temps}{P=\frac{W}{t}}{W, J, s}{Puissance moyenne à partir du travail et de la durée.}{\SchemaPuissance}
+\FormuleBloc{Puissance — force et vitesse}{P=Fv}{W, N, m·s$^{-1}$}{Puissance instantanée d’une force appliquée à une vitesse.}{\SchemaPuissance}
+\FormuleBloc{Puissance — travail}{W=Pt}{J}{Travail à partir de la puissance et du temps.}{\SchemaPuissance}
+\FormuleBloc{Puissance — temps}{t=\frac{W}{P}}{s}{Temps à partir du travail et de la puissance.}{\SchemaPuissance}
+\FormuleBloc{Puissance — force}{F=\frac{P}{v}}{N}{Force à partir de la puissance et de la vitesse.}{\SchemaPuissance}
+\FormuleBloc{Puissance — vitesse}{v=\frac{P}{F}}{m·s$^{-1}$}{Vitesse à partir de la puissance et de la force.}{\SchemaPuissance}
 
 \Vigilance{Les vecteurs force et accélération ont le même sens dans le PFD à masse constante. Le frottement s’oppose au mouvement.}
 
-\Vigilance{L’énergie potentielle dépend d’une référence choisie ; seule une variation d’énergie potentielle est physiquement significative.}
+\Vigilance{L’énergie potentielle dépend d’une référence choisie. Seule une variation d’énergie potentielle est physiquement significative.}
 
 \clearpage
 
-\Chapitre{03}{Mécanique de rotation et passerelles}{Angles, moments, inertie, rotation et couplage électromécanique}{ocre}
+\Chapitre{04}{Mécanique de rotation}{Liens linéaires et angulaires, moments, inertie, énergie et puissance}{ocre}
 
-\SousSection{3A}{Grandeurs de rotation}
-\FormuleBloc{Angle au centre}{\theta=\frac{s}{R}}{rad ; m ; m}{Angle en radians ; s est la longueur d’arc.}{\SchemaAngle}
-\FormuleBloc{Vitesse angulaire moyenne}{\omega_{\mathrm{moy}}=\frac{\Delta\theta}{\Delta t}}{rad/s}{Variation de l’angle pendant l’intervalle de temps.}{\SchemaRotation}
-\FormuleBloc{Vitesse angulaire instantanée}{\omega(t)=\frac{d\theta}{dt}}{rad/s}{Dérivée de l’angle par rapport au temps.}{\SchemaRotation}
-\FormuleBloc{Accélération angulaire}{\alpha(t)=\frac{d\omega}{dt}}{rad/s²}{Dérivée de la vitesse angulaire par rapport au temps.}{\SchemaRotation}
+\SousSection{4A}{Liens linéaires et angulaires}
+\FormuleBloc{Rotation — lien linéaire et angulaire}{v=\omega r}{m·s$^{-1}$, rad·s$^{-1}$, m}{Vitesse tangentielle d’un point à distance r de l’axe.}{\SchemaTranslationRotation}
+\FormuleBloc{Rotation — vitesse angulaire}{\omega=\frac{v}{r}}{rad·s$^{-1}$}{Vitesse angulaire à partir de la vitesse tangentielle et du rayon.}{\SchemaTranslationRotation}
+\FormuleBloc{Rotation — rayon}{r=\frac{v}{\omega}}{m}{Rayon à partir de la vitesse tangentielle et de la vitesse angulaire.}{\SchemaTranslationRotation}
 
-\SousSection{3B}{Moments et dynamique de rotation}
-\FormuleBloc{Moment — définition vectorielle}{\vec{\Gamma}=\vec{r}\times\vec{F}}{N·m}{Moment d’une force par rapport à un point.}{\SchemaMoment}
-\FormuleBloc{Moment — module et bras de levier}{\Gamma=Fd=Fr\sin\alpha}{N·m}{d est le bras de levier, distance perpendiculaire à la ligne d’action.}{\SchemaMoment}
-\FormuleBloc{Moment d’inertie discret}{J=\sum_{i}m_{i}r_{i}^{2}}{kg·m²}{Moment d’inertie d’un solide discret par rapport à un axe.}{\SchemaInertie}
-\FormuleBloc{Moment d’inertie continu}{J=\int r^{2}\,\mathrm{d}m}{kg·m²}{Forme continue du moment d’inertie autour de l’axe.}{\SchemaInertie}
-\FormuleBloc{PFD en rotation}{\sum\Gamma_{\mathrm{ext}}=J\alpha}{N·m ; kg·m² ; rad/s²}{Principe fondamental en rotation autour d’un axe fixe.}{\SchemaRotation}
-\FormuleBloc{Moment cinétique}{L=J\omega}{kg·m²/s}{Moment cinétique d’un solide en rotation autour d’un axe fixe.}{\SchemaMomentCinetique}
-\FormuleBloc{Énergie cinétique de rotation}{E_{c,\mathrm{rot}}=\frac{1}{2}J\omega^{2}}{J}{Énergie associée à la rotation du solide.}{\SchemaRotation}
-\FormuleBloc{Lien vitesse — translation et rotation}{v=R\omega}{m/s ; m ; rad/s}{Vitesse tangentielle d’un point à la périphérie d’un rouet sans glissement.}{\SchemaTranslationRotation}
-\FormuleBloc{Lien accélération — translation et rotation}{a=R\alpha}{m/s²}{Accélération tangentielle liée à l’accélération angulaire.}{\SchemaTranslationRotation}
-\FormuleBloc{Lien angle — translation et rotation}{s=R\theta}{m ; m ; rad}{Longueur d’arc avec θ exprimé en radians.}{\SchemaTranslationRotation}
+\SousSection{4B}{Moment et dynamique de rotation}
+\FormuleBloc{Moment d’une force}{M=Fd\sin\alpha}{N·m}{Moment avec d distance au point de rotation et α angle entre r et F.}{\SchemaMoment}
+\FormuleBloc{Moment — force}{F=\frac{M}{d\sin\alpha}}{N}{Force à partir du moment, de la distance et de l’angle.}{\SchemaMoment}
+\FormuleBloc{Moment — distance}{d=\frac{M}{F\sin\alpha}}{m}{Distance au point de rotation à partir du moment.}{\SchemaMoment}
+\FormuleBloc{PFD en rotation}{M=J\alpha}{N·m, kg·m², rad·s$^{-2}$}{Principe fondamental de la dynamique en rotation.}{\SchemaRotation}
+\FormuleBloc{PFD rotation — moment d’inertie}{J=\frac{M}{\alpha}}{kg·m²}{Moment d’inertie à partir du moment et de l’accélération angulaire.}{\SchemaInertie}
+\FormuleBloc{PFD rotation — accélération angulaire}{\alpha=\frac{M}{J}}{rad·s$^{-2}$}{Accélération angulaire à partir du moment et de l’inertie.}{\SchemaRotation}
 
-\SousSection{3C}{Passerelle électromécanique}
-\FormuleBloc{Couple moteur}{\Gamma=K_{T}I}{N·m ; N·m/A ; A}{Couple proportionnel au courant dans le modèle linéaire d’une machine à courant continu.}{\SchemaPasserelle}
-\FormuleBloc{Force électromotrice}{E=K_{E}\omega}{V ; V·s/rad ; rad/s}{Fém proportionnelle à la vitesse de rotation.}{\SchemaPasserelle}
-\FormuleBloc{Puissance mécanique}{P_{\mathrm{meca}}=\Gamma\omega}{W}{Puissance mécanique fournie par le couple moteur.}{\SchemaPasserelle}
-\FormuleBloc{Bilan électromécanique}{P_{\mathrm{meca}}=P_{\mathrm{elec}}-P_{\mathrm{pertes}}}{W}{Puissance mécanique disponible après déduction des pertes.}{\SchemaPasserelle}
-\FormuleBloc{Rendement électromécanique}{\eta=\frac{P_{\mathrm{meca}}}{P_{\mathrm{elec}}}}{sans unité}{Rapport entre puissance mécanique utile et puissance électrique absorbée.}{\SchemaPasserelle}
+\SousSection{4C}{Énergie et puissance en rotation}
+\FormuleBloc{Énergie cinétique de rotation}{E_{cr}=\frac{1}{2}J\omega^{2}}{J, kg·m², rad·s$^{-1}$}{Énergie associée à la rotation.}{\SchemaEnergie}
+\FormuleBloc{Énergie rotation — moment d’inertie}{J=\frac{2E_{cr}}{\omega^{2}}}{kg·m²}{Moment d’inertie à partir de l’énergie et de la vitesse angulaire.}{\SchemaInertie}
+\FormuleBloc{Énergie rotation — vitesse angulaire}{\omega=\sqrt{\frac{2E_{cr}}{J}}}{rad·s$^{-1}$}{Vitesse angulaire à partir de l’énergie et de l’inertie.}{\SchemaRotation}
+\FormuleBloc{Puissance en rotation}{P=M\omega}{W, N·m, rad·s$^{-1}$}{Puissance fournie par un moment et une vitesse angulaire.}{\SchemaPasserelle}
+\FormuleBloc{Puissance rotation — moment}{M=\frac{P}{\omega}}{N·m}{Moment à partir de la puissance et de la vitesse angulaire.}{\SchemaPasserelle}
+\FormuleBloc{Puissance rotation — vitesse angulaire}{\omega=\frac{P}{M}}{rad·s$^{-1}$}{Vitesse angulaire à partir de la puissance et du moment.}{\SchemaPasserelle}
 
-\Vigilance{Les angles doivent être en radians dans les liens $v=R\omega$, $a=R\alpha$ et $s=R\theta$. Le moment d’inertie dépend de l’axe choisi.}
+\Vigilance{Les angles doivent être en radians dans les liens v = Rω, a = Rα et s = Rθ. Le moment d’inertie dépend de l’axe choisi.}
 
-\Vigilance{Dans le modèle linéaire, $K_{T}$ et $K_{E}$ sont liés par les unités du système. Le rendement reste inférieur ou égal à 1.}
+\Vigilance{Dans le modèle linéaire d’une machine, les constantes de couple et de force électromotrice sont liées par les unités du système.}
 
 \clearpage
 
-\Chapitre{04}{Thermique}{Température absolue, chaleur sensible, latente et rendement}{sapin}
+\Chapitre{05}{Hydraulique}{Pression, débits, pression hydrostatique et continuité}{sapin}
 
-\SousSection{4A}{Température et chaleur}
-\FormuleBloc{Conversion Celsius — kelvin}{T=\theta+273{,}15}{K ; °C}{Conversion d’une température Celsius en température absolue kelvin.}{\SchemaTemperature}
-\FormuleBloc{Chaleur sensible}{Q=mc\Delta T}{J ; kg ; J/(kg·K) ; K}{Énergie nécessaire pour changer la température sans changement d’état.}{\SchemaChaleur}
-\FormuleBloc{Capacité thermique}{C=mc}{J/K}{Capacité thermique d’un corps de masse m et de capacité massique c.}{\SchemaCapacite}
-\FormuleBloc{Chaleur avec capacité thermique}{Q=C\Delta T}{J ; J/K ; K}{Forme globale lorsque la capacité thermique de l’ensemble est connue.}{\SchemaChaleur}
-\FormuleBloc{Chaleur latente}{Q=mL}{J ; kg ; J/kg}{Énergie échangée lors d’un changement d’état à température constante.}{\SchemaLatent}
+\SousSection{5A}{Pression et débit}
+\FormuleBloc{Pression}{P=\frac{F}{S}}{Pa, N, m²}{Force normale répartie sur une surface.}{\SchemaPression}
+\FormuleBloc{Pression — force}{F=PS}{N}{Force à partir de la pression et de la surface.}{\SchemaPression}
+\FormuleBloc{Pression — surface}{S=\frac{F}{P}}{m²}{Surface à partir de la force et de la pression.}{\SchemaPression}
+\FormuleBloc{Débit volumique — section}{Q=Sv}{m³·s$^{-1}$, m², m·s$^{-1}$}{Débit à travers une section S à vitesse v.}{\SchemaDebit}
+\FormuleBloc{Débit volumique — volume et temps}{Q=\frac{V}{t}}{m³·s$^{-1}$, m³, s}{Volume de fluide par unité de temps.}{\SchemaDebit}
+\FormuleBloc{Débit — surface}{S=\frac{Q}{v}}{m²}{Section à partir du débit et de la vitesse.}{\SchemaDebit}
+\FormuleBloc{Débit — vitesse}{v=\frac{Q}{S}}{m·s$^{-1}$}{Vitesse à partir du débit et de la section.}{\SchemaDebit}
+\FormuleBloc{Débit — volume}{V=Qt}{m³}{Volume à partir du débit et du temps.}{\SchemaDebit}
+\FormuleBloc{Débit — temps}{t=\frac{V}{Q}}{s}{Temps à partir du volume et du débit.}{\SchemaDebit}
 
-\SousSection{4B}{Puissance et rendement thermique}
-\FormuleBloc{Puissance thermique moyenne}{P=\frac{Q}{t}}{W ; J ; s}{Débit d’énergie thermique transférée pendant une durée t.}{\SchemaPuissanceThermique}
-\FormuleBloc{Puissance thermique instantanée}{p(t)=\frac{dQ}{dt}}{W}{Débit instantané d’énergie thermique transférée.}{\SchemaPuissanceThermique}
-\FormuleBloc{Rendement thermique}{\eta=\frac{P_{\mathrm{utile}}}{P_{\mathrm{abs}}}}{sans unité}{Rapport entre l’effet utile et l’énergie ou la puissance absorbée.}{\SchemaRendementThermique}
+\SousSection{5B}{Pression hydrostatique et continuité}
+\FormuleBloc{Pression hydrostatique}{P=\rho gh}{Pa}{Pression due à la profondeur h dans un fluide au repos.}{\SchemaHydrostatique}
+\FormuleBloc{Hydrostatique — hauteur}{h=\frac{P}{\rho g}}{m}{Hauteur à partir de la pression, de la masse volumique et de la gravité.}{\SchemaHydrostatique}
+\FormuleBloc{Hydrostatique — masse volumique}{\rho=\frac{P}{gh}}{kg·m$^{-3}$}{Masse volumique à partir de la pression et de la hauteur.}{\SchemaHydrostatique}
+\FormuleBloc{Hydrostatique — gravité}{g=\frac{P}{\rho h}}{m·s$^{-2}$}{Gravité à partir de la pression, de la masse volumique et de la hauteur.}{\SchemaHydrostatique}
+\FormuleBloc{Continuité — équation}{S_1v_1=S_2v_2}{m³·s$^{-1}$}{Conservation du débit volumique dans un conduit.}{\SchemaContinuite}
+\FormuleBloc{Continuité — vitesse dans la seconde section}{v_2=\frac{S_1v_1}{S_2}}{m·s$^{-1}$}{Vitesse dans la seconde section du conduit.}{\SchemaContinuite}
+\FormuleBloc{Continuité — section de sortie}{S_2=\frac{S_1v_1}{v_2}}{m²}{Section de sortie à partir de la continuité.}{\SchemaContinuite}
 
-\Vigilance{Les écarts de température peuvent s’exprimer en kelvins ou en degrés Celsius avec la même valeur numérique. Les lois des gaz exigent des kelvins.}
+\Vigilance{Convertir les débits en m³·s$^{-1}$ et les pressions en pascals avant de calculer une puissance.}
 
-\Vigilance{Ne pas confondre chaleur sensible et chaleur latente. Le changement d’état se produit à température constante.}
+\Vigilance{Dans l’équation de continuité, le débit volumique reste constant si le fluide est incompressible et le régime permanent.}
 
 \clearpage
 
-\Chapitre{05}{Hydraulique et rendements en cascade}{Pression, débits, puissances hydrauliques et rendements globaux}{sapin}
+\Chapitre{06}{Thermodynamique}{Chaleur sensible, latente, gaz parfaits et premier principe}{sapin}
 
-\SousSection{5A}{Pression et débits}
-\FormuleBloc{Pression}{p=\frac{F}{S}}{Pa ; N ; m²}{Force normale répartie sur une surface.}{\SchemaPression}
-\FormuleBloc{Loi de l’hydrostatique}{p=p_{0}+\rho g h}{Pa}{Pression à la profondeur h dans un fluide au repos.}{\SchemaHydrostatique}
-\FormuleBloc{Débit volumique — définition}{Q_{v}=\frac{V}{t}}{m³/s ; m³ ; s}{Volume de fluide traversant une section par unité de temps.}{\SchemaDebit}
-\FormuleBloc{Débit volumique — section}{Q_{v}=Sv}{m³/s ; m² ; m/s}{Débit à travers une section S parcourue à vitesse v.}{\SchemaDebit}
-\FormuleBloc{Débit massique}{Q_{m}=\rho Q_{v}}{kg/s ; kg/m³ ; m³/s}{Masse de fluide traversant une section par unité de temps.}{\SchemaDebitMassique}
+\SousSection{6A}{Chaleur sensible et latente}
+\FormuleBloc{Chaleur sensible}{Q=mc\Delta T}{J, kg, J·kg$^{-1}$·K$^{-1}$, K}{Énergie nécessaire pour changer la température sans changement d’état.}{\SchemaChaleur}
+\FormuleBloc{Chaleur sensible — masse}{m=\frac{Q}{c\Delta T}}{kg}{Masse à partir de la chaleur, de la capacité massique et de la variation de température.}{\SchemaChaleur}
+\FormuleBloc{Chaleur sensible — capacité massique}{c=\frac{Q}{m\Delta T}}{J·kg$^{-1}$·K$^{-1}$}{Capacité massique à partir de la chaleur, de la masse et de ΔT.}{\SchemaChaleur}
+\FormuleBloc{Chaleur sensible — variation de température}{\Delta T=\frac{Q}{mc}}{K}{Variation de température à partir de la chaleur et de la capacité thermique.}{\SchemaChaleur}
+\FormuleBloc{Chaleur latente}{Q=mL}{J, kg, J·kg$^{-1}$}{Énergie échangée lors d’un changement d’état.}{\SchemaLatent}
+\FormuleBloc{Chaleur latente — masse}{m=\frac{Q}{L}}{kg}{Masse à partir de la chaleur latente et de L.}{\SchemaLatent}
+\FormuleBloc{Chaleur latente — chaleur spécifique}{L=\frac{Q}{m}}{J·kg$^{-1}$}{Chaleur latente massique à partir de la chaleur et de la masse.}{\SchemaLatent}
 
-\SousSection{5B}{Puissance et rendements en cascade}
-\FormuleBloc{Puissance hydraulique — pression}{P_{h}=p\,Q_{v}}{W ; Pa ; m³/s}{Puissance hydraulique associée à une pression et à un débit.}{\SchemaPuissanceHydraulique}
-\FormuleBloc{Puissance hydraulique — hauteur}{P_{h}=\rho gQ_{v}H}{W}{Puissance théorique liée au débit et à la hauteur de chute H.}{\SchemaPuissanceHydraulique}
-\FormuleBloc{Puissance absorbée}{P_{\mathrm{abs}}=\frac{P_{h}}{\eta}}{W}{Puissance à fournir pour obtenir une puissance hydraulique donnée.}{\SchemaAbsorbe}
-\FormuleBloc{Rendement global en cascade}{\eta_{\mathrm{global}}=\prod_{i}\eta_{i}}{sans unité}{Les rendements se multiplient lorsque les conversions sont en série.}{\SchemaCascade}
-\FormuleBloc{Puissance utile globale}{P_{\mathrm{utile}}=\eta_{\mathrm{global}}P_{\mathrm{abs}}}{W}{Puissance disponible après toutes les conversions en cascade.}{\SchemaCascade}
+\SousSection{6B}{Gaz parfaits et premier principe}
+\FormuleBloc{Gaz parfaits — équation d’état}{PV=nRT}{Pa·m³, mol, J·mol$^{-1}$·K$^{-1}$, K}{Loi des gaz parfaits reliant pression, volume, quantité de matière et température.}{\SchemaGazParfait}
+\FormuleBloc{Gaz parfaits — pression}{P=\frac{nRT}{V}}{Pa}{Pression à partir de la quantité de matière, de la constante des gaz, de la température et du volume.}{\SchemaGazParfait}
+\FormuleBloc{Gaz parfaits — volume}{V=\frac{nRT}{P}}{m³}{Volume à partir de la pression, de la quantité de matière et de la température.}{\SchemaGazParfait}
+\FormuleBloc{Gaz parfaits — température}{T=\frac{PV}{nR}}{K}{Température absolue à partir de la pression, du volume et de la quantité de matière.}{\SchemaGazParfait}
+\FormuleBloc{Gaz parfaits — quantité de matière}{n=\frac{PV}{RT}}{mol}{Quantité de matière à partir de la pression, du volume et de la température.}{\SchemaGazParfait}
+\FormuleBloc{Premier principe — énergie interne}{\Delta U=Q+W}{J}{Variation d’énergie interne égale à la chaleur reçue plus le travail reçu.}{\SchemaPremierPrincipe}
+\FormuleBloc{Premier principe — chaleur}{Q=\Delta U-W}{J}{Chaleur à partir de la variation d’énergie interne et du travail.}{\SchemaPremierPrincipe}
+\FormuleBloc{Premier principe — travail}{W=\Delta U-Q}{J}{Travail à partir de la variation d’énergie interne et de la chaleur.}{\SchemaPremierPrincipe}
 
-\Vigilance{Convertir les débits en m³/s et les pressions en pascals avant de calculer une puissance.}
+\SousSection{6C}{Travail des forces de pression}
+\FormuleBloc{Travail des forces de pression}{W=-P\Delta V}{J, Pa, m³}{Travail reçu par un gaz lors d’une variation de volume.}{\SchemaTravailPression}
+\FormuleBloc{Travail pression — pression}{P=-\frac{W}{\Delta V}}{Pa}{Pression à partir du travail et de la variation de volume.}{\SchemaTravailPression}
+\FormuleBloc{Travail pression — variation de volume}{\Delta V=-\frac{W}{P}}{m³}{Variation de volume à partir du travail et de la pression.}{\SchemaTravailPression}
 
-\Vigilance{En cascade, les rendements se multiplient. Le rendement global ne peut pas dépasser le plus faible rendement des étapes.}
+\Vigilance{Les écarts de température peuvent s’exprimer en kelvins ou en degrés Celsius avec la même valeur numérique. Les lois des gaz parfaits exigent des kelvins.}
+
+\Vigilance{Dans le premier principe, les signes de Q et W dépendent de la convention choisie. Ici, Q est la chaleur reçue et W le travail reçu par le système.}
 
 \vspace{4mm}
 \begin{tcolorbox}[colback=petrol!5,colframe=petrol,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
 \textbf{Bilan général}\par\smallskip
-Ce formulaire relie les grandeurs de base aux lois complexes puis aux couplages : cinématique, translation, rotation, thermique et hydraulique. Convertir les unités SI avant chaque calcul et composer les rendements en cascade lorsque les conversions sont en série.
+Ce formulaire relie les grandeurs de base aux lois complexes puis aux couplages : MRU, MRUA, translation, rotation, hydraulique et thermodynamique. Convertir les unités SI avant chaque calcul et composer les rendements en cascade lorsque les conversions sont en série.
 \end{tcolorbox}
 
 \end{document}
