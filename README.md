@@ -137,3 +137,21 @@ RECUEIL_VECT_SRC=/chemin/source.pdf python3 pdfgen/build_recueil_vectoriel.py
 Sortie personnalisable avec `RECUEIL_VECT_OUT=/chemin/sortie.pdf`
 (valeur par défaut : `pdfgen/Recueil_vectoriel_et_mecanique.pdf`, qui remplace la version
 de 26 pages tidligere, conservée dans l'historique git).
+
+## Formulaire de physique (source LaTeX)
+
+`pdfgen/formulaire_physique.tex` — formulaire de physique de 3 pages au format A4 (corps 9 pt,
+classe `extarticle`) : cinématique du point (bases cartésienne, polaire, de Frenet), statique et
+torseurs (moment, transport, PFS), électrocinétique / rail de Laplace (loi des mailles, force de
+Laplace, PFD), mouvement dans un champ central (moment cinétique, énergies) et logique binaire
+(algèbre de Boole, conversions, ASCII/parité, NAND). Les formules sont présentées dans des tableaux
+encadrés à trois colonnes (formule, grandeur-unité, explication), avec `amsmath`, `siunitx`,
+`tabularx`, `booktabs` et `tcolorbox`. Le PDF compilé est versionné dans
+`pdfgen/formulaire_physique.pdf`.
+
+```bash
+cd pdfgen && pdflatex -interaction=nonstopmode formulaire_physique.tex
+```
+
+Prérequis : une distribution LaTeX avec `extsizes` (classe `extarticle`, option 9 pt), `tcolorbox`
+et `siunitx`. Sortie personnalisable avec `pdflatex -output-directory=/chemin formulaire_physique.tex`.
