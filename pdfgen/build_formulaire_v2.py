@@ -130,10 +130,11 @@ def pretty(text):
     """
     if not text:
         return text
-    t = re.sub(r"\b([A-Za-z]+)_([A-Za-z0-9]+)\b",
+    t = re.sub(r"\b([A-Za-zεμρφταβωπΩΦ]+)_([A-Za-z0-9]+)\b",
                lambda m: m.group(1) + "<sub>" + m.group(2) + "</sub>", text)
     t = t.replace("*", "·")
     t = t.replace("->", "→")
+    t = t.replace(" ; ", ", ")
     return t
 
 
