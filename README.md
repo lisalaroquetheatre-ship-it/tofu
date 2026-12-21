@@ -171,6 +171,6 @@ cd pdfgen && pdflatex -interaction=nonstopmode recueil_exercices.tex
 
 Même prérequis LaTeX que pour `formulaire_physique.tex` (`extsizes`, `tcolorbox`, `siunitx`).
 Notes de relecture : la force de Laplace du rail est écrite dans la configuration transversale
-`overrightarrow(MN) = L e_y` (cohérente avec le PFD suivant $x$), et deux erreurs de calcul du
-corrigé source de l'exercice sur le champ central (rayon minimal et accessibilité de $r=2$ m) sont
+`overrightarrow(MN) = L e_y` (cohérente avec le PFD suivant x), et deux erreurs de calcul du
+corrigé source de l'exercice sur le champ central (rayon minimal et accessibilité de r = 2 m) sont
 recalculées et signalées dans le document.
