@@ -155,3 +155,22 @@ cd pdfgen && pdflatex -interaction=nonstopmode formulaire_physique.tex
 
 Prérequis : une distribution LaTeX avec `extsizes` (classe `extarticle`, option 9 pt), `tcolorbox`
 et `siunitx`. Sortie personnalisable avec `pdflatex -output-directory=/chemin formulaire_physique.tex`.
+
+## Recueil d'exercices (source LaTeX)
+
+`pdfgen/recueil_exercices.tex` — recueil de 12 exercices de physique avec leurs corrigés détaillés,
+sur 8 pages au format A4 (corps 9 pt, classe `extarticle`) : graphe vitesse-temps, cinématique
+cartésienne/polaire, poutres (appuis et encastrement), torseurs, rail de Laplace, mouvement spiral,
+trajectoire parabolique, logique binaire (table de vérité, Karnaugh, ASCII, parité, NAND), champ
+central et circuit linéaire. Chaque exercice est présenté en deux blocs : **Énoncé** puis
+**Corrigé** encadré. Le PDF compilé est versionné dans `pdfgen/recueil_exercices.pdf`.
+
+```bash
+cd pdfgen && pdflatex -interaction=nonstopmode recueil_exercices.tex
+```
+
+Même prérequis LaTeX que pour `formulaire_physique.tex` (`extsizes`, `tcolorbox`, `siunitx`).
+Notes de relecture : la force de Laplace du rail est écrite dans la configuration transversale
+`overrightarrow(MN) = L e_y` (cohérente avec le PFD suivant $x$), et deux erreurs de calcul du
+corrigé source de l'exercice sur le champ central (rayon minimal et accessibilité de $r=2$ m) sont
+recalculées et signalées dans le document.
