@@ -6,7 +6,9 @@ Le document reprend les parties, les vingt-trois méthodes et les schémas du
 fichier texte_ingenierie.txt. La charte utilise les polices Inter et la palette
 teal du recueil vectoriel du dépôt. Chaque méthode commence sur une nouvelle
 page ; les cartes de schéma sont maintenues ensemble lorsqu'elles tiennent sur
-une page. Le sommaire est calculé en deux passes pour contenir les bons numéros.
+une page. Les trente-neuf schémas sont dessinés par figs_texte_ingenierie.py
+(dossier assets/texte_ingenierie) puis insérés en tête de leur carte. Le
+sommaire est calculé en deux passes pour contenir les bons numéros.
 
 Usage :
     python3 pdfgen/build_texte_ingenierie.py
@@ -26,10 +28,12 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "texte_ingenierie.txt"
+FIG_DIR = HERE / "assets" / "texte_ingenierie"
 OUT = Path(os.environ.get("TEXTES_OUT", HERE / "Recueil_texte_ingenierie.pdf"))
 
 FONT_DIR = HERE / "fonts"
@@ -57,7 +61,7 @@ PAGE_W, PAGE_H = A4
 ML = MR = 46
 CW = PAGE_W - ML - MR
 BOTTOM = 42
-HEADER = "Recueil de démarche d'ingénierie — version texte sans formules"
+HEADER = "Recueil de démarche d'ingénierie — schémas illustrés"
 
 BODY_FONT = "Inter"
 BODY_SIZE = 9.1
@@ -184,7 +188,7 @@ class RecueilRenderer:
         self.output = output
         self.page_map = page_map or {}
         self.c = canvas.Canvas(str(output), pagesize=A4)
-        self.c.setTitle("Recueil de démarche d'ingénierie — version texte")
+        self.c.setTitle("Recueil de démarche d'ingénierie — schémas illustrés")
         self.c.setAuthor("Recueil technique")
         self.page_no = 0
         self.y = PAGE_H - 58
@@ -236,7 +240,7 @@ class RecueilRenderer:
         self.c.setFillColor(colors.HexColor("#D7E7E5"))
         self.c.drawString(ML, PAGE_H - 225, "Toutes les parties, méthodes et consignes texte")
         self.c.setFont("Inter", 10)
-        self.c.drawString(ML, PAGE_H - 248, "Version sans formules, avec titres et pages organisés")
+        self.c.drawString(ML, PAGE_H - 248, "Les trente-neuf schémas des six parties sont dessinés")
         self.c.setStrokeColor(GOLD)
         self.c.setLineWidth(1)
         self.c.line(ML, PAGE_H - 275, PAGE_W - MR, PAGE_H - 275)
@@ -257,7 +261,7 @@ class RecueilRenderer:
             y -= 7
         self.c.setFillColor(colors.HexColor("#A5C4C2"))
         self.c.setFont("Inter-Italic", 8.5)
-        self.c.drawString(ML, 48, "Document texte : les expressions mathématiques et l'annexe de formules sont exclues.")
+        self.c.drawString(ML, 48, "Schémas dessinés d'après les fiches de révision ; les développements mathématiques restent dans le formulaire.")
 
     def summary_entry(self, x: float, y: float, width: float, label: str, page: str,
                       kind: str = "method") -> float:
@@ -325,8 +329,8 @@ class RecueilRenderer:
         self.y = min(bottom_left, bottom_right) - 12
         self.c.setFont("Inter-Italic", 7.8)
         self.c.setFillColor(GRAY)
-        note = ("Version texte : les formules, les notations de calcul et l'annexe mathématique "
-                "ne sont pas reproduites. Chaque méthode commence sur une nouvelle page.")
+        note = ("Chaque méthode commence sur une nouvelle page ; chaque schéma est illustré "
+                "par un dessin tiré des fiches de révision.")
         for line in wrap_text(note, "Inter-Italic", 7.8, CW):
             self.y -= 11
             self.c.drawString(ML, self.y, line)
@@ -393,9 +397,21 @@ class RecueilRenderer:
             return BODY_FONT, BODY_SIZE, BODY_LEADING, INK, False
         return BODY_FONT, 8.7, 12.0, INK, True
 
+    def schema_image_size(self, schema: Schema, width: float):
+        path = FIG_DIR / f"schema_{schema.number:02d}.png"
+        if not path.exists():
+            return None
+        image = ImageReader(str(path))
+        w, h = image.getSize()
+        draw_w = width - 24
+        return image, draw_w, draw_w * h / w
+
     def schema_height(self, schema: Schema, width: float) -> float:
         title_lines = wrap_text(f"Schéma {schema.number} — {schema.title}", "Inter-Bold", 11.2, width - 20)
         height = len(title_lines) * 14 + 10
+        image_size = self.schema_image_size(schema, width)
+        if image_size is not None:
+            height += image_size[2] + 10
         for line in schema.lines:
             font, size, leading, _, bullet = self.schema_line_style(line)
             height += text_height(line, font, size, leading, width - 20 - (12 if bullet else 0)) + 3
@@ -412,6 +428,14 @@ class RecueilRenderer:
             # Bloc exceptionnellement long : on coupe entre deux lignes, avec un titre de continuation.
             self.draw_paragraph(f"Schéma {schema.number} — {schema.title}", "Inter-Bold", 11.2, 14,
                                 TEAL_DARK, space_after=7)
+            image_size = self.schema_image_size(schema, width)
+            if image_size is not None:
+                image, draw_w, draw_h = image_size
+                if self.y - draw_h < BOTTOM:
+                    self.start_page()
+                x = ML + 8 + (width - 16 - draw_w) / 2
+                self.c.drawImage(image, x, self.y - draw_h, width=draw_w, height=draw_h)
+                self.y -= draw_h + 8
             for line in schema.lines:
                 font, size, leading, color, bullet = self.schema_line_style(line)
                 self.draw_paragraph(line, font, size, leading, color, bullet, x=ML + 8, width=width)
@@ -433,6 +457,13 @@ class RecueilRenderer:
             self.y -= 14
             self.c.drawString(ML + 4, self.y, line)
         self.y -= 5
+        image_size = self.schema_image_size(schema, width)
+        if image_size is not None:
+            image, draw_w, draw_h = image_size
+            self.y -= 4
+            x = ML + 4 + (width - 20 - draw_w) / 2
+            self.c.drawImage(image, x, self.y - draw_h, width=draw_w, height=draw_h)
+            self.y -= draw_h + 6
         for line in schema.lines:
             font, size, leading, color, bullet = self.schema_line_style(line)
             lines = wrap_text(line, font, size, width - 20 - (12 if bullet else 0))
@@ -507,7 +538,19 @@ class RecueilRenderer:
         return parse_document().intro[0] if parse_document().intro else "INTRODUCTION"
 
 
+def ensure_figures() -> None:
+    expected = [FIG_DIR / f"schema_{number:02d}.png" for number in range(1, 40)]
+    if all(path.exists() for path in expected):
+        return
+    try:
+        import figs_texte_ingenierie
+    except ImportError:
+        return
+    figs_texte_ingenierie.generate_all()
+
+
 def build(output: Path, page_map: dict | None = None) -> dict:
+    ensure_figures()
     renderer = RecueilRenderer(output, page_map)
     return renderer.build()
 
