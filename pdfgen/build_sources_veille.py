@@ -415,6 +415,8 @@ class FicheRenderer:
                 self.note(label, texte, kind)
         self.etapes()
         self.favoris()
+        render_partie1(self)
+        render_partie2(self)
         self.finish()
 
 
@@ -424,6 +426,293 @@ def main() -> None:
     renderer.build()
     print(f"PDF écrit : {OUT}")
     print(f"Pages : {renderer.page_no}")
+
+
+
+
+# ---------------------------------------------------------- formules mathématiques
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from reportlab.lib.utils import ImageReader
+
+FIG_DIR = HERE / "assets" / "sources_veille"
+FORMULA_DPI = 220
+
+
+def formula_image(tex: str, name: str):
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    path = FIG_DIR / f"{name}.png"
+    if not path.exists():
+        fig = plt.figure(figsize=(0.01, 0.01))
+        fig.text(0, 0, tex, fontsize=14, color="#24221D")
+        fig.savefig(path, dpi=FORMULA_DPI, bbox_inches="tight", pad_inches=0.04)
+        plt.close(fig)
+    return ImageReader(str(path))
+
+
+def formula_size(image, max_width: float):
+    w, h = image.getSize()
+    width = w * 72 / FORMULA_DPI
+    height = h * 72 / FORMULA_DPI
+    if width > max_width:
+        ratio = max_width / width
+        width *= ratio
+        height *= ratio
+    return width, height
+
+
+def formula_height(tex: str, name: str, max_width: float) -> float:
+    _, height = formula_size(formula_image(tex, name), max_width)
+    return height + 5
+
+
+def draw_formula(renderer, tex: str, name: str, max_width: float, x: float | None = None) -> None:
+    image = formula_image(tex, name)
+    if x is None:
+        x = ML
+        max_width = CW
+    width, height = formula_size(image, max_width)
+    if renderer.y - height < BOTTOM:
+        renderer.start_page()
+    renderer.c.drawImage(image, x + (max_width - width) / 2, renderer.y - height,
+                         width=width, height=height)
+    renderer.y -= height + 5
+
+
+QUESTIONS = [
+    {
+        "titre": "1 · Optimisation de la Matrice de Décision (aide au choix)",
+        "blocs": [
+            ("texte", "Contexte : Tu as identifié 3 solutions techniques (moteurs A, B, C) lors de ta "
+                      "veille. Tu dois justifier ton choix."),
+            ("label", "Notations"),
+            ("formule", r"$S_j\ \mathrm{solution}\quad (j \in \{A,B,C\}) \qquad n\ \mathrm{nombre\ de\ critères}$", "q1_n1"),
+            ("formule", r"$p_i\ \mathrm{poids\ du\ critère}\ i \qquad \sum_i p_i = 1$", "q1_n2"),
+            ("formule", r"$n_{j,i}\ \mathrm{note\ de\ la\ solution}\ j\ \mathrm{pour\ le\ critère}\ i$", "q1_n3"),
+            ("label", "Question"),
+            ("texte", "Calculez le score global de chaque solution. Si le poids du critère « Bruit » "
+                      "augmente de 20 % au détriment de celui du critère « Prix », la solution "
+                      "optimale change-t-elle ?"),
+            ("label", "Formule à utiliser"),
+            ("formule", r"$N_j = \sum_{i=1}^{n} \left(p_i \times n_{j,i}\right)$", "q1_f"),
+        ],
+    },
+    {
+        "titre": "2 · Analyse de Sensibilité d'un Écart (validation d'exigence)",
+        "blocs": [
+            ("texte", "Contexte : Ta veille t'a donné une valeur théorique pour un capteur, mais tes "
+                      "mesures sur le prototype diffèrent."),
+            ("label", "Notations"),
+            ("formule", r"$\Delta = x_{mes} - x_{th} \qquad e = \frac{|\Delta|}{x_{th}} \times 100$", "q2_n"),
+            ("label", "Question"),
+            ("texte", "L'exigence 1.2 impose une vitesse d'air de 1,5 m/s. Si la mesure donne 1,35 m/s, "
+                      "l'écart relatif est-il acceptable si le cahier des charges tolère une marge "
+                      "d'erreur de 10 % ?"),
+            ("label", "Formule à utiliser"),
+            ("formule", r"$e = \frac{|1{,}35 - 1{,}5|}{1{,}5} \times 100 = 10\ \%$", "q2_f"),
+            ("texte", "C'est la limite exacte : acceptable mais à surveiller."),
+        ],
+    },
+    {
+        "titre": "3 · Fiabilité de l'Information (probabilités croisées)",
+        "blocs": [
+            ("texte", "Contexte : Tu trouves une information technique sur un forum (fiabilité estimée "
+                      "à 0,4) et la même information dans une datasheet constructeur (fiabilité 0,95)."),
+            ("label", "Notations"),
+            ("formule", r"$P_1 = 0{,}4\ \mathrm{(forum)} \qquad P_2 = 0{,}95\ \mathrm{(datasheet\ constructeur)}$", "q3_n"),
+            ("label", "Question"),
+            ("texte", "Quelle est la probabilité que l'information soit correcte si l'on considère "
+                      "qu'elle est validée dès qu'au moins une des deux sources est fiable ?"),
+            ("label", "Formule à utiliser (probabilité de l'union)"),
+            ("formule", r"$P_{vrai} = 1 - (1 - P_1)(1 - P_2)$", "q3_f1"),
+            ("formule", r"$= 1 - (0{,}6 \times 0{,}05) = 1 - 0{,}03 = 0{,}97$", "q3_f2"),
+            ("texte", "soit 97 % de confiance."),
+        ],
+    },
+    {
+        "titre": "4 · Optimisation du Temps de Veille (recherche opérationnelle)",
+        "blocs": [
+            ("texte", "Contexte : Tu as un temps limité de 4 h pour ta veille. Consulter une source "
+                      "prend 20 min et l analyser 40 min."),
+            ("label", "Notations"),
+            ("formule", r"$T_{max} = 4\ \mathrm{h} \qquad t_c = 20\ \mathrm{min} \qquad t_a = 40\ \mathrm{min} \qquad Q = k \cdot x_a$", "q4_n"),
+            ("label", "Question"),
+            ("texte", "Si la qualité de ta veille est proportionnelle au nombre de sources analysées, "
+                      "quel est le nombre maximal de sources à collecter et à analyser pour maximiser "
+                      "la qualité sous la contrainte de temps ?"),
+            ("label", "Formule à utiliser (contrainte linéaire)"),
+            ("formule", r"$t_c \cdot x_c + t_a \cdot x_a \leq T_{max} \;\Rightarrow\; 20\,x_c + 40\,x_a \leq 240$", "q4_f1"),
+            ("formule", r"$x_c = x_a \;\Rightarrow\; 60\,x_a \leq 240 \;\Rightarrow\; x_a = 4$", "q4_f2"),
+            ("texte", "Soit 4 sources analysées (et 4 collectées) pour maximiser la qualité de la veille."),
+        ],
+    },
+]
+
+
+def question_height(question: dict, width: float) -> float:
+    total = 22
+    total += len(wrap_text(question["titre"], "Inter-Bold", 10.8, width)) * 13.5 + 6
+    for bloc in question["blocs"]:
+        kind, content = bloc[0], bloc[1]
+        name = bloc[2] if len(bloc) > 2 else ""
+        if kind == "label":
+            total += 16
+        elif kind == "texte":
+            total += len(wrap_text(content, "Inter", 8.8, width)) * 11.8 + 4
+        elif kind == "formule":
+            total += formula_height(content, name, width)
+    return total
+
+
+def render_question(renderer, question: dict) -> None:
+    width = CW - 34
+    height = question_height(question, width)
+    full = PAGE_H - 56 - BOTTOM
+    if height <= full and renderer.y - height < BOTTOM:
+        renderer.start_page()
+    c = renderer.c
+    card = height <= full
+    if card:
+        top = renderer.y
+        bottom = top - height
+        c.setFillColor(CARD_BG)
+        c.setStrokeColor(CARD_BORDER)
+        c.setLineWidth(0.65)
+        c.roundRect(ML, bottom, CW, height, 4, fill=1, stroke=1)
+        c.setFillColor(TEAL)
+        c.rect(ML, bottom, 3.5, height, fill=1, stroke=0)
+        renderer.y = top - 10
+    x = ML + 16
+    c.setFillColor(TEAL_DARK)
+    c.setFont("Inter-Bold", 10.8)
+    for line in wrap_text(question["titre"], "Inter-Bold", 10.8, width):
+        renderer.y -= 13.5
+        c.drawString(x, renderer.y, line)
+    renderer.y -= 6
+    for bloc in question["blocs"]:
+        kind, content = bloc[0], bloc[1]
+        name = bloc[2] if len(bloc) > 2 else ""
+        if kind == "label":
+            renderer.y -= 3
+            c.setFont("Inter-Bold", 8.8)
+            c.setFillColor(TEAL)
+            c.drawString(x, renderer.y - 8.8, content + " :")
+            renderer.y -= 16
+        elif kind == "texte":
+            c.setFont("Inter", 8.8)
+            c.setFillColor(INK)
+            for line in wrap_text(content, "Inter", 8.8, width):
+                renderer.y -= 11.8
+                c.drawString(x, renderer.y, line)
+            renderer.y -= 4
+        elif kind == "formule":
+            draw_formula(renderer, content, name, width, x)
+    if card:
+        renderer.y = bottom - 12
+    else:
+        renderer.y -= 8
+
+
+def render_partie1(renderer) -> None:
+    renderer.start_page()
+    renderer.band("PARTIE 1 · QUESTIONS DE RÉFÉRENCE (notations mathématiques)")
+    renderer.paragraph("La veille technologique produit des données brutes, mais c'est l'évaluation "
+                       "mathématique de ces données qui permet de prendre une décision d'ingénieur. "
+                       "Voici 4 questions types pour structurer ton analyse.",
+                       "Inter", 9.2, 12.6, GRAY, space_after=10)
+    for question in QUESTIONS:
+        render_question(renderer, question)
+
+
+PILIERS = [
+    ("1", "L'Anticipation plutôt que la Réaction (le Radar)",
+     "La première vertu de la veille est de projeter l'ingénieur dans le futur. Il ne s'agit pas "
+     "seulement de résoudre le problème d'aujourd'hui, mais de comprendre les tendances de demain. "
+     "L'ingénieur ne subit pas l'obsolescence : il la prédit. En analysant les brevets (via l'INPI "
+     "ou Espacenet) et les publications scientifiques, il identifie les technologies émergentes "
+     "avant qu'elles ne deviennent des standards. C'est ce qui permet de passer d'une innovation "
+     "incrémentale (améliorer une batterie) à une innovation de rupture (changer de principe physique)."),
+    ("2", "La Réduction de l'Incertitude et du Risque (le Bouclier)",
+     "Innover, c'est prendre des risques, et la veille est l'outil qui permet de les réduire. Sa "
+     "philosophie est celle de l'humilité intellectuelle : « ne pas réinventer la roue ». En "
+     "s'appuyant sur l'existant (l'état de l'art), l'ingénieur évite les erreurs déjà commises par "
+     "d'autres. Elle transforme l'inconnu en connu : chaque datasheet consultée, chaque norme "
+     "(ISO/AFNOR) vérifiée est une brique qui solidifie le projet et rend les choix techniques "
+     "(comme un moteur 5 V) rationnels, documentés et défendables."),
+    ("3", "L'Amélioration Continue et Itérative (le Moteur)",
+     "La philosophie de la veille est cyclique et itérative (Cibler → Collecter → Analyser → Diffuser "
+     "→ Exploiter). Elle ne s'arrête jamais : chaque décision d'ingénierie (Exploiter) fait naître de "
+     "nouvelles contraintes, qui exigent à leur tour de nouvelles informations (Cibler). C'est le "
+     "pendant informationnel de la roue de Deming (PDCA). Tant que le produit n'est pas en fin de vie, "
+     "la veille continue pour l'améliorer, le fiabiliser ou l'adapter."),
+]
+
+
+def render_pilier(renderer, number: str, titre: str, texte: str) -> None:
+    width = CW - 56
+    titre_lines = wrap_text(titre, "Inter-Bold", 10.6, width)
+    texte_lines = wrap_text(texte, "Inter", 9.0, width)
+    height = len(titre_lines) * 13.5 + 4 + len(texte_lines) * 12.2 + 16
+    if renderer.y - height < BOTTOM:
+        renderer.start_page()
+    c = renderer.c
+    top = renderer.y
+    c.setFillColor(GOLD)
+    c.circle(ML + 12, top - 12, 9, fill=1, stroke=0)
+    c.setFillColor(WHITE)
+    c.setFont("Inter-Bold", 10)
+    c.drawCentredString(ML + 12, top - 15.5, number)
+    c.setFillColor(TEAL_DARK)
+    c.setFont("Inter-Bold", 10.6)
+    y = top
+    for line in titre_lines:
+        y -= 13.5
+        c.drawString(ML + 32, y, line)
+    y -= 4
+    c.setFillColor(INK)
+    c.setFont("Inter", 9.0)
+    for line in texte_lines:
+        y -= 12.2
+        c.drawString(ML + 32, y, line)
+    renderer.y = top - height - 8
+
+
+def render_partie2(renderer) -> None:
+    renderer.start_page()
+    renderer.band("PARTIE 2 · LA PHILOSOPHIE GLOBALE DE LA VEILLE TECHNOLOGIQUE")
+    renderer.paragraph("L'Intelligence Stratégique au service de l'Innovation",
+                       "Inter-Bold", 13, 16, TEAL_DARK, space_after=8)
+    renderer.paragraph("La veille technologique n'est pas une simple « recherche sur Internet ». C'est "
+                       "une démarche d'intelligence stratégique continue qui constitue le fondement de "
+                       "la culture de l'ingénieur. Sa philosophie repose sur trois piliers fondamentaux :",
+                       "Inter", 9.2, 12.6, INK, space_after=10)
+    for number, titre, texte in PILIERS:
+        render_pilier(renderer, number, titre, texte)
+    resume = ("La veille technologique est le passage obligé de la donnée brute à la décision éclairée. "
+              "Elle différencie le bricoleur (qui agit par intuition et tâtonnement) de l'ingénieur "
+              "(qui agit par preuve, analyse et anticipation). Pour un futur étudiant en MPSI, "
+              "maîtriser la veille, c'est accepter que la connaissance n'est jamais figée : "
+              "l'excellence technique naît de la curiosité méthodique.")
+    lines = wrap_text(resume, "Inter-Italic", 9.2, CW - 28)
+    height = len(lines) * 12.4 + 32
+    if renderer.y - height < BOTTOM:
+        renderer.start_page()
+    c = renderer.c
+    c.setFillColor(GOLD_BG)
+    c.setStrokeColor(GOLD)
+    c.setLineWidth(0.8)
+    c.roundRect(ML, renderer.y - height, CW, height, 4, fill=1, stroke=1)
+    c.setFillColor(TEAL_DARK)
+    c.setFont("Inter-Bold", 10)
+    c.drawString(ML + 14, renderer.y - 18, "En résumé")
+    c.setFont("Inter-Italic", 9.2)
+    c.setFillColor(INK)
+    y = renderer.y - 30
+    for line in lines:
+        c.drawString(ML + 14, y - 9.2, line)
+        y -= 12.4
+    renderer.y -= height + 10
 
 
 if __name__ == "__main__":
