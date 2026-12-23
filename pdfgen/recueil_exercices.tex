@@ -1,0 +1,646 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{top=1.5cm,bottom=1.5cm,left=1.6cm,right=1.6cm}
+\usepackage{xcolor}
+\definecolor{struct}{RGB}{31,56,100}
+\definecolor{light}{RGB}{232,238,248}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=1.5em
+
+\renewcommand{\thesection}{\ifnum\value{section}<10 0\fi\arabic{section}}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{struct}}{\thesection}{0.6em}{}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+
+\newcommand{\enonce}{\par\medskip\textcolor{struct}{\bfseries Énoncé}\par\smallskip}
+\newcommand{\corrige}{\par\medskip
+\begin{tcolorbox}[colback=light,colframe=struct,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+\textcolor{struct}{\bfseries Corrigé}\par\smallskip}
+\newcommand{\fincorrige}{\end{tcolorbox}\medskip}
+
+\begin{document}
+
+\begin{center}
+{\color{struct}\rule{\linewidth}{1.2pt}}\\[2pt]
+{\LARGE\bfseries\color{struct} RECUEIL D'EXERCICES}\\[2pt]
+{\large Physique --- Mécanique, électricité, logique binaire}\\[2pt]
+{\large Énoncés et corrigés détaillés (12 exercices)}\\[2pt]
+{\color{struct}\rule{\linewidth}{1.2pt}}
+\end{center}
+\medskip
+
+ Lorsque l'énoncé ne définit pas assez précisément un montage ou une convention de signe,
+ le corrigé le signale au lieu d'inventer une donnée.
+
+\section{Lecture d'un graphe vitesse--temps}
+
+\enonce
+Un cycliste se déplace en ligne droite. On relève sa vitesse $v$ (en \si{\m\per\s}) aux instants
+$t$ (en \si{\s}) suivants :
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$t$ (\si{\s}) & $0$ & $2$ & $4$ & $6$ & $8$\\
+\midrule
+$v$ (\si{\m\per\s}) & $0$ & $4$ & $8$ & $8$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Donner les coordonnées $(t\,;\,v)$ du départ, de la fin de l'accélération et de la fin du trajet.
+\item Indiquer le moment où la vitesse est maximale et donner cette vitesse.
+\item Calculer l'accélération moyenne sur les phases $[0\,;\,4]$, $[4\,;\,6]$ et $[6\,;\,8]$ \si{\s},
+ avec $a = \dfrac{v_2 - v_1}{t_2 - t_1}$.
+\item Indiquer pendant quelle phase le cycliste freine.
+\end{enumerate}
+
+\corrige
+\begin{enumerate}
+\item Départ : $(0\,;\,0)$. Fin de l'accélération : $(4\,;\,8)$. Fin du trajet : $(8\,;\,2)$.
+\item La vitesse maximale est \SI{8}{\m\per\s}. Elle est maintenue entre \SI{4}{\s} et \SI{6}{\s}.
+\item Phase 1 : $a = \dfrac{8 - 0}{4 - 0} = +\SI{2}{\m\per\s^2}$.
+ Phase 2 : $a = \dfrac{8 - 8}{6 - 4} = 0$.
+ Phase 3 : $a = \dfrac{2 - 8}{8 - 6} = -\SI{3}{\m\per\s^2}$.
+\item Le cycliste freine pendant la phase 3 : sa vitesse diminue et l'accélération moyenne est négative.
+\end{enumerate}
+\fincorrige
+
+\section{Cinématique dans les bases cartésienne et polaire}
+
+\enonce
+Un point $M$ est décrit de deux façons indépendantes.
+
+En cartésien : $\overrightarrow{OM}(t) = 3t^{2}\,\vec{e}_x + (2t + 1)\,\vec{e}_y$.
+
+En polaire : $r(t) = 2t$ et $\theta(t) = 3t$.
+
+\paragraph{Partie A --- cartésien}
+\begin{enumerate}
+\item Déterminer $\vec{v}(t) = \dfrac{d\overrightarrow{OM}}{dt}$.
+\item Déterminer $\vec{a}(t) = \dfrac{d\vec{v}}{dt}$.
+\item Calculer $\vec{v}$ et $\vec{a}$ à $t = \SI{2}{\s}$.
+\end{enumerate}
+\paragraph{Partie B --- polaire}
+\begin{enumerate}
+\itemsep0pt
+\setcounter{enumi}{3}
+\item Calculer $\dot{r}$, $\ddot{r}$, $\dot{\theta}$ et $\ddot{\theta}$.
+\item Écrire $\vec{v}(t)$ dans la base $(\vec{e}_r\,;\,\vec{e}_\theta)$.
+\item Écrire $\vec{a}(t)$ dans la base $(\vec{e}_r\,;\,\vec{e}_\theta)$.
+\end{enumerate}
+
+\corrige
+Attention : les lois cartésienne et polaire données sont deux descriptions indépendantes ; elles ne
+décrivent pas nécessairement la même trajectoire.
+
+\paragraph{Partie A}
+$\overrightarrow{OM}(t) = 3t^{2}\vec{e}_x + (2t+1)\vec{e}_y$, donc
+$\vec{v}(t) = 6t\,\vec{e}_x + 2\,\vec{e}_y$, puis $\vec{a}(t) = 6\,\vec{e}_x$.
+
+À $t = \SI{2}{\s}$ : $\vec{v} = 12\vec{e}_x + 2\vec{e}_y$ \si{\m\per\s} et
+$\vec{a} = 6\vec{e}_x$ \si{\m\per\s^2}. La norme de $\vec{v}$ vaut
+$\sqrt{12^{2} + 2^{2}} = \sqrt{148} \approx \SI{12,17}{\m\per\s}$.
+
+\paragraph{Partie B}
+$r = 2t \Rightarrow \dot{r} = 2$ et $\ddot{r} = 0$ ; $\theta = 3t \Rightarrow \dot{\theta} = 3$
+et $\ddot{\theta} = 0$.
+
+Formule polaire : $\vec{v} = \dot{r}\,\vec{e}_r + r\dot{\theta}\,\vec{e}_\theta$, donc
+$\vec{v}(t) = 2\,\vec{e}_r + 6t\,\vec{e}_\theta$.
+
+Formule polaire : $\vec{a} = \left(\ddot{r} - r\dot{\theta}^{2}\right)\vec{e}_r
++ \left(r\ddot{\theta} + 2\dot{r}\dot{\theta}\right)\vec{e}_\theta$.
+
+Donc $\vec{a} = \left(0 - 2t \times 9\right)\vec{e}_r + \left(0 + 2 \times 2 \times 3\right)\vec{e}_\theta$,
+soit $\vec{a}(t) = -18t\,\vec{e}_r + 12\,\vec{e}_\theta$ \si{\m\per\s^2}.
+\fincorrige
+
+\section{Poutre en équilibre avec deux appuis}
+
+\enonce
+Une poutre horizontale $AB$ est soumise à trois actions. On prend $\vec{e}_x$ horizontal vers la
+droite et $\vec{e}_y$ vertical vers le haut.
+
+Données : $AG = \SI{2}{\m}$ ; $AC = \SI{4}{\m}$ ; $AB = \SI{3}{\m}$. Poids $\vec{P} = \SI{-100}{\newton}\,\vec{e}_y$
+appliqué en $G$ ; force appliquée en $C$ : $\vec{F} = 60\vec{e}_x + 60\vec{e}_y$ \si{\newton}.
+
+Réaction en $A$ : $\vec{R}_A = X_A\vec{e}_x + Y_A\vec{e}_y$ ; réaction en $B$ : $\vec{R}_B = Y_B\vec{e}_y$.
+
+\begin{enumerate}
+\item Calculer les moments en $A$ du poids et de la force $\vec{F}$.
+\item Écrire les équations de somme des forces suivant $x$ et $y$.
+\item Écrire l'équation des moments en $A$ et calculer $Y_B$.
+\item Calculer $X_A$ et $Y_A$.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Moments en $A$}
+Pour un vecteur position $(x,0,0)$ et une force $(F_x,F_y,0)$, le moment suivant $z$ vaut
+$M_{A,z} = xF_y$.
+
+Poids : $M_{A,z}(\vec{P}) = 2 \times (-100) = \SI{-200}{\newton\meter}$.
+
+Force $\vec{F}$ : $M_{A,z}(\vec{F}) = 4 \times 60 = +\SI{240}{\newton\meter}$.
+
+Réaction en $B$ : $M_{A,z}(\vec{R}_B) = 3Y_B$.
+
+\paragraph{2. Équilibre des forces}
+Suivant $x$ : $X_A + 60 = 0$, donc $X_A = \SI{-60}{\newton}$.
+
+Suivant $y$ : $Y_A + Y_B - 100 + 60 = 0$, donc $Y_A + Y_B = \SI{40}{\newton}$.
+
+\paragraph{3. Équilibre des moments en $A$}
+$-200 + 240 + 3Y_B = 0 \Rightarrow 3Y_B = -40 \Rightarrow Y_B = \SI{-13,33}{\newton}$.
+
+\paragraph{4. Réaction en $A$}
+$Y_A = 40 - Y_B = \SI{53,33}{\newton}$. Ainsi
+$\vec{R}_A = -60\vec{e}_x + 53,33\vec{e}_y$ \si{\newton}.
+
+Le signe négatif de $Y_B$ indique que la réaction réelle est dirigée vers le bas : cela peut signaler
+que l'appui simple décrit ne peut pas, physiquement, maintenir le contact dans cette configuration.
+\fincorrige
+
+\section{Résultante et moment résultant d'un torseur}
+
+\enonce
+Dans un repère orthonormé $(O\,;\,\vec{e}_x\,;\,\vec{e}_y\,;\,\vec{e}_z)$, un solide reçoit deux actions :
+
+Poids appliqué en $G(2\,;\,0\,;\,0)$ : $\vec{P} = -10\vec{e}_y$ \si{\newton}.
+
+Force appliquée en $A(0\,;\,1\,;\,2)$ : $\vec{F} = 5\vec{e}_x + 5\vec{e}_z$ \si{\newton}.
+
+\begin{enumerate}
+\item Calculer la résultante $\vec{R} = \vec{P} + \vec{F}$.
+\item Calculer les moments de chaque force en $O$, puis le moment total $\vec{M}_O$.
+\item Écrire le torseur total en $O$.
+\item Calculer $\vec{R}\cdot\vec{M}_O$ et $\vec{R}\wedge\vec{M}_O$, puis qualifier le torseur.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Résultatante}
+$\vec{P} = (0\,;\,-10\,;\,0)$, $\vec{F} = (5\,;\,0\,;\,5)$. Donc
+$\vec{R} = (5\,;\,-10\,;\,5)$ \si{\newton}.
+
+\paragraph{2. Moments en $O$}
+$\overrightarrow{OG} = (2\,;\,0\,;\,0)$, $\overrightarrow{OG}\wedge\vec{P} = (0\,;\,0\,;\,-20)$ \si{\newton\meter}.
+
+$\overrightarrow{OA} = (0\,;\,1\,;\,2)$, $\overrightarrow{OA}\wedge\vec{F} = (5\,;\,10\,;\,-5)$ \si{\newton\meter}.
+
+Donc $\vec{M}_O = (5\,;\,10\,;\,-25)$ \si{\newton\meter}.
+
+\paragraph{3. Torseur}
+$\{\mathcal{T}\}_O = \left\{\vec{R} = (5\,;\,-10\,;\,5)\ \text{N}\,;\,
+\vec{M}_O = (5\,;\,10\,;\,-25)\ \text{N}\cdot\text{m}\right\}$.
+
+\paragraph{4. Nature}
+$\vec{R}\cdot\vec{M}_O = 5\times5 + (-10)\times10 + 5\times(-25) = -150 \neq 0$ :
+$\vec{R}$ et $\vec{M}_O$ ne sont pas orthogonaux.
+
+$\vec{R}\wedge\vec{M}_O = (200\,;\,150\,;\,100) \neq \vec{0}$ : ils ne sont pas parallèles.
+
+Le torseur est un \textbf{torseur quelconque} (ni glisseur, ni couple pur).
+\fincorrige
+
+\section{Moment d'une force et transport du moment}
+
+\enonce
+Dans un repère orthonormé, $A(1\,;\,2\,;\,-1)$, $B(3\,;\,0\,;\,2)$. Une force appliquée en $B$ vaut
+$\vec{F} = 4\vec{e}_x - 2\vec{e}_y + 6\vec{e}_z$ \si{\newton}.
+
+\begin{enumerate}
+\item Calculer $\overrightarrow{AB}$.
+\item Calculer $\vec{M}_A(\vec{F}) = \overrightarrow{AB}\wedge\vec{F}$.
+\item Vérifier que ce moment est orthogonal à $\overrightarrow{AB}$ et à $\vec{F}$.
+\item Calculer le moment en $O$ par transport : $\vec{M}_O = \vec{M}_A + \overrightarrow{OA}\wedge\vec{F}$.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Vecteur $\overrightarrow{AB}$}
+$\overrightarrow{AB} = B - A = (3-1\,;\,0-2\,;\,2-(-1)) = (2\,;\,-2\,;\,3)$ \si{\m}.
+
+\paragraph{2. Moment en $A$}
+$\overrightarrow{AB}\wedge\vec{F} = (2\,;\,-2\,;\,3)\wedge(4\,;\,-2\,;\,6) = (-6\,;\,0\,;\,4)$ \si{\newton\meter}.
+
+\paragraph{3. Orthogonalité}
+$\vec{M}_A\cdot\overrightarrow{AB} = (-6)\times2 + 0\times(-2) + 4\times3 = 0$.
+
+$\vec{M}_A\cdot\vec{F} = (-6)\times4 + 0\times(-2) + 4\times6 = 0$. Le moment est bien orthogonal
+aux deux vecteurs.
+
+\paragraph{4. Transport en $O$}
+$\overrightarrow{OA}\wedge\vec{F} = (1\,;\,2\,;\,-1)\wedge(4\,;\,-2\,;\,6) = (10\,;\,-10\,;\,-10)$ \si{\newton\meter}.
+
+$\vec{M}_O = (-6\,;\,0\,;\,4) + (10\,;\,-10\,;\,-10) = (4\,;\,-10\,;\,-6)$ \si{\newton\meter}.
+\fincorrige
+
+\section{Poutre encastrée --- Principe fondamental de la statique}
+
+\enonce
+Une barre est encastrée en $A$. Les points sont $A(0\,;\,0\,;\,0)$, $G(2\,;\,0\,;\,0)$, $C(4\,;\,0\,;\,0)$.
+
+Poids en $G$ : $\vec{P} = -P\vec{e}_y$. Force en $C$ : $\vec{F} = F_x\vec{e}_x - F_y\vec{e}_y$.
+Action de l'encastrement : $\vec{R}_A = X_A\vec{e}_x + Y_A\vec{e}_y$ et couple $C_A\vec{e}_z$.
+
+\begin{enumerate}
+\item Donner $\overrightarrow{AG}$ et $\overrightarrow{AC}$.
+\item Calculer les moments en $A$ du poids et de la force $\vec{F}$.
+\item Écrire les torseurs des trois actions en $A$.
+\item Appliquer le PFS et donner les trois équations permettant de déterminer $X_A$, $Y_A$ et $C_A$.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Vecteurs position}
+$\overrightarrow{AG} = (2\,;\,0\,;\,0)$ \si{\m} et $\overrightarrow{AC} = (4\,;\,0\,;\,0)$ \si{\m}.
+
+\paragraph{2. Moments}
+$\vec{M}_A(\vec{P}) = \overrightarrow{AG}\wedge\vec{P} = (2\vec{e}_x)\wedge(-P\vec{e}_y) = -2P\vec{e}_z$.
+
+$\vec{M}_A(\vec{F}) = \overrightarrow{AC}\wedge\vec{F} = (4\vec{e}_x)\wedge(F_x\vec{e}_x - F_y\vec{e}_y)
+= -4F_y\vec{e}_z$. La composante $F_x$ ne crée pas de moment car sa ligne d'action est colinéaire à
+$\overrightarrow{AC}$.
+
+\paragraph{3. Torseurs en $A$}
+Poids : résultante $(0\,;\,-P\,;\,0)$, moment $(0\,;\,0\,;\,-2P)$.
+
+Force : résultante $(F_x\,;\,-F_y\,;\,0)$, moment $(0\,;\,0\,;\,-4F_y)$.
+
+Encastrement : résultante $(X_A\,;\,Y_A\,;\,0)$, moment $(0\,;\,0\,;\,C_A)$.
+
+\paragraph{4. Équations du PFS}
+$\sum \vec{F} = \vec{0}$ suivant $x$ : $X_A + F_x = 0 \Rightarrow X_A = -F_x$.
+
+Suivant $y$ : $Y_A - P - F_y = 0 \Rightarrow Y_A = P + F_y$.
+
+$\sum M_{A,z} = 0$ : $C_A - 2P - 4F_y = 0 \Rightarrow C_A = 2P + 4F_y$.
+\fincorrige
+
+\section{Rail de Laplace --- Électricité et dynamique}
+
+\enonce
+Une barre conductrice $MN$ de longueur $L$ glisse suivant $\vec{e}_x$. Le circuit comporte un
+générateur $E$ et une résistance totale $R$. Le courant $i$ va de $M$ vers $N$. Le champ est
+$\vec{B} = B\vec{e}_z$ et $\overrightarrow{MN} = L\vec{e}_y$ (barre transversale au mouvement).
+La f.é.m. induite est $e = -BLv$.
+
+La barre a une masse $m$, $\overrightarrow{OG} = x\vec{e}_x$. Son poids est $-mg\vec{e}_z$. La force de
+Laplace est $\vec{F}_L = i\left(\overrightarrow{MN}\wedge\vec{B}\right)$. Les rails exercent une
+réaction verticale $R_z\vec{e}_z$.
+
+\begin{enumerate}
+\item Écrire la loi des mailles et exprimer $i(t)$.
+\item Calculer la force de Laplace et sa direction.
+\item Calculer les moments en $O$ du poids et de la force de Laplace.
+\item Écrire les torseurs des actions en $O$.
+\item Barre bloquée : $\dot{x} = 0$. Ajouter $\vec{F}_{\text{ext}} = -F\vec{e}_x$ et écrire l'équilibre.
+\item Barre libre : appliquer le PFD suivant $x$ et établir l'équation différentielle vérifiée par $v = \dot{x}$.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Loi électrique}
+Avec la convention indiquée et $e = -BLv$, la maille s'écrit $E + e - Ri = 0$, donc
+$i = \dfrac{E - BLv}{R}$. Cette convention suppose que la f.é.m. induite s'oppose à la source.
+
+\paragraph{2. Force de Laplace}
+$\vec{F}_L = i\left(\overrightarrow{MN}\wedge\vec{B}\right)
+= i\left(L\vec{e}_y\wedge B\vec{e}_z\right) = iLB\,\vec{e}_x$,
+car $\vec{e}_y\wedge\vec{e}_z = \vec{e}_x$. Pour $i$, $L$ et $B$ positifs, elle est dirigée suivant
+$+\vec{e}_x$. (C'est la configuration transversale $\overrightarrow{MN}=L\vec{e}_y$ qui rend la force de
+Laplace colinéaire au mouvement, comme le demande la question 6.)
+
+\paragraph{3. Moments en $O$}
+$\overrightarrow{OG}\wedge\vec{P} = (x\vec{e}_x)\wedge(-mg\vec{e}_z) = +mgx\,\vec{e}_y$.
+
+$\overrightarrow{OG}\wedge\vec{F}_L = \vec{0}$ car les vecteurs sont colinéaires.
+
+\paragraph{4. Torseurs en $O$}
+Poids : résultante $-mg\vec{e}_z$ ; moment $+mgx\,\vec{e}_y$. Force de Laplace : résultante $iLB\vec{e}_x$ ;
+moment nul. Réaction : résultante $R_z\vec{e}_z$ ; moment nul (selon le modèle donné).
+
+\paragraph{5. Cas bloqué}
+$v = 0 \Rightarrow i = E/R$. Équilibre suivant $x$ : $iLB - F = 0$, donc $F = \dfrac{BLE}{R}$.
+Suivant $z$ : $R_z - mg = 0$, donc $R_z = mg$.
+
+\paragraph{6. Cas du mouvement}
+Suivant $x$, le PFD donne $m\dot{v} = iLB$. En remplaçant $i$ :
+$m\dot{v} = \dfrac{BL}{R}\left(E - BLv\right)$.
+
+Donc $\dot{v} + \dfrac{B^{2}L^{2}}{mR}v = \dfrac{BLE}{mR}$. La vitesse limite vaut
+$v_{\lim} = \dfrac{E}{BL}$, si les paramètres sont constants.
+
+Remarque : le moment dynamique au point $O$ doit être écrit avec le moment cinétique au point $O$.
+Pour une translation de $G$ sur l'axe $x$, le moment de la quantité de mouvement en $O$ est nul ici
+si la vitesse et $\overrightarrow{OG}$ sont colinéaires.
+\fincorrige
+
+\section{Mouvement spiral --- Cinématique polaire et base de Frenet}
+
+\enonce
+Pour $t \geq 0$, un point $M$ suit $r(t) = r_0\,\mathrm{e}^{\alpha t}$ et $\theta(t) = \omega t$,
+avec $r_0$, $\alpha$ et $\omega$ strictement positifs.
+
+\begin{enumerate}
+\item Donner $x(t)$ et $y(t)$, puis éliminer $t$ pour obtenir $r(\theta)$. Nommer la courbe.
+\item Calculer $\dot{r}$, $\ddot{r}$, $\dot{\theta}$ et $\ddot{\theta}$.
+\item Déterminer $\vec{v}$ et sa norme.
+\item Déterminer $\vec{a}$.
+\item Donner le vecteur tangent unitaire $\vec{T}$.
+\item Montrer que l'angle entre $\overrightarrow{OM}$ et $\vec{v}$ est constant.
+\item Calculer $a_T$, $a_N$ et le rayon de courbure $R_c$.
+\item Étudier le cas $\alpha = 0$.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Trajectoire}
+$x = r\cos\theta = r_0\mathrm{e}^{\alpha t}\cos(\omega t)$,
+$y = r_0\mathrm{e}^{\alpha t}\sin(\omega t)$. Comme $t = \theta/\omega$,
+$r(\theta) = r_0\mathrm{e}^{\left(\alpha/\omega\right)\theta}$ : c'est une \textbf{spirale logarithmique}.
+
+\paragraph{2. Dérivées}
+$\dot{r} = \alpha r$, $\ddot{r} = \alpha^{2}r$, $\dot{\theta} = \omega$, $\ddot{\theta} = 0$.
+
+\paragraph{3. Vitesse}
+$\vec{v} = \dot{r}\vec{e}_r + r\dot{\theta}\vec{e}_\theta = r\left(\alpha\vec{e}_r + \omega\vec{e}_\theta\right)$.
+
+$v = \sqrt{\dot{r}^{2} + r^{2}\dot{\theta}^{2}} = r\sqrt{\alpha^{2} + \omega^{2}}$.
+
+\paragraph{4. Accélération}
+$\vec{a} = \left(\ddot{r} - r\omega^{2}\right)\vec{e}_r + \left(2\dot{r}\omega\right)\vec{e}_\theta
+= r\left(\alpha^{2} - \omega^{2}\right)\vec{e}_r + 2\alpha\omega r\,\vec{e}_\theta$.
+
+\paragraph{5. Tangente unitaire}
+$\vec{T} = \dfrac{\vec{v}}{v} = \dfrac{\alpha\vec{e}_r + \omega\vec{e}_\theta}{\sqrt{\alpha^{2} + \omega^{2}}}$.
+
+\paragraph{6. Angle constant}
+$\overrightarrow{OM} = r\vec{e}_r$. Donc
+$\cos\beta = \dfrac{\overrightarrow{OM}\cdot\vec{v}}{rv} = \dfrac{\alpha}{\sqrt{\alpha^{2} + \omega^{2}}}$,
+constant. L'angle $\beta$ ne dépend donc pas du temps.
+
+\paragraph{7. Accélérations et courbure}
+$a_T = \dfrac{dv}{dt} = \alpha r\sqrt{\alpha^{2} + \omega^{2}}$.
+
+La norme de $\vec{a}$ vaut
+$r\sqrt{\left(\alpha^{2}-\omega^{2}\right)^{2} + 4\alpha^{2}\omega^{2}} = r\left(\alpha^{2} + \omega^{2}\right)$.
+
+$a_N = \sqrt{a^{2} - a_T^{2}} = r\omega\sqrt{\alpha^{2} + \omega^{2}}$.
+
+$R_c = \dfrac{v^{2}}{a_N} = \dfrac{r\sqrt{\alpha^{2} + \omega^{2}}}{\omega}$.
+
+\paragraph{8. Cas $\alpha = 0$}
+$r = r_0$ constant : mouvement circulaire uniforme.
+$\vec{v} = r_0\omega\vec{e}_\theta$, $\vec{a} = -r_0\omega^{2}\vec{e}_r$, $v = r_0\omega$ et $R_c = r_0$.
+\fincorrige
+
+\section{Mouvement défini par $x(t)$ et $y(t)$}
+
+\enonce
+Dans le plan, $\overrightarrow{OM}(t) = 2t\,\vec{e}_x + \left(-t^{2} + 4t\right)\vec{e}_y$, avec $t \geq 0$.
+
+\begin{enumerate}
+\item Déterminer la position initiale.
+\item Déterminer $\vec{v}(t)$.
+\item Déterminer $\vec{a}(t)$ et dire si elle est constante.
+\item Calculer $\vec{v}$ et sa norme à $t = \SI{2}{\s}$.
+\item Éliminer $t$ pour obtenir $y(x)$ et identifier la trajectoire.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Position initiale}
+À $t = 0$ : $x = 0$ et $y = 0$. Donc $M_0 = (0\,;\,0)$.
+
+\paragraph{2. Vitesse}
+$\vec{v}(t) = 2\vec{e}_x + (-2t + 4)\vec{e}_y$ \si{\m\per\s}.
+
+\paragraph{3. Accélération}
+$\vec{a}(t) = -2\vec{e}_y$ \si{\m\per\s^2}. Elle est constante.
+
+\paragraph{4. À $t = \SI{2}{\s}$}
+$\vec{v}(2) = 2\vec{e}_x$ \si{\m\per\s}. Sa norme vaut \SI{2}{\m\per\s}.
+
+\paragraph{5. Équation de trajectoire}
+$x = 2t \Rightarrow t = x/2$. Donc
+$y = -\left(x/2\right)^{2} + 4\left(x/2\right) = -\dfrac{x^{2}}{4} + 2x$. C'est une \textbf{parabole}.
+\fincorrige
+
+\section{Système de contrôle d'accès --- Logique binaire}
+
+\enonce
+Un laboratoire sécurise l'accès à une salle serveur avec quatre entrées binaires : $A$ (badge valide),
+$B$ (PIN correct), $C$ (reconnaissance faciale réussie), $D$ (horaire autorisé). $1$ signifie vrai et
+$0$ faux.
+
+La porte s'ouvre si : badge ET PIN sont valides ; OU reconnaissance faciale ET horaire autorisé ;
+OU badge, PIN et reconnaissance faciale sont tous valides.
+
+\begin{enumerate}
+\item Écrire $S(A,B,C,D)$, dresser la table de vérité complète et lister les combinaisons ouvrant la
+porte. Convertir $2026$ en binaire sur $12$ bits puis en hexadécimal.
+\item Construire le tableau de Karnaugh à $4$ variables et simplifier $S$.
+\item Coder « OK » en ASCII sur $7$ bits ; décoder \texttt{01001111 01001011} ; inverser le $3$e bit du
+premier caractère et identifier le nouveau caractère.
+\item Ajouter une parité paire aux codes de O et K ; vérifier \texttt{11001111} ; réaliser
+$S' = AB + CD + ACD$ uniquement avec NAND et expliquer l'universalité de NAND.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Fonction et table de vérité}
+La fonction est $S = AB + CD + ABC$. Or $AB + ABC = AB$ (absorption), donc $S = AB + CD$.
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$A$ & $B$ & $C$ & $D$ & $S$\\
+\midrule
+$0$& $0$& $0$& $0$& $0$\\ $0$& $0$& $0$& $1$& $0$\\
+$0$& $0$& $1$& $0$& $0$\\ $0$& $0$& $1$& $1$& $1$\\
+$0$& $1$& $0$& $0$& $0$\\ $0$& $1$& $0$& $1$& $0$\\
+$0$& $1$& $1$& $0$& $0$\\ $0$& $1$& $1$& $1$& $1$\\
+$1$& $0$& $0$& $0$& $0$\\ $1$& $0$& $0$& $1$& $0$\\
+$1$& $0$& $1$& $0$& $0$\\ $1$& $0$& $1$& $1$& $1$\\
+$1$& $1$& $0$& $0$& $1$\\ $1$& $1$& $0$& $1$& $1$\\
+$1$& $1$& $1$& $0$& $1$\\ $1$& $1$& $1$& $1$& $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La porte s'ouvre pour les combinaisons $0011$, $0111$, $1011$, $1100$, $1101$, $1110$ et $1111$
+(ordre $A\,B\,C\,D$).
+
+$2026_{10} = 0111\,1110\,1010_{2}$ sur $12$ bits $= 7EA_{16}$. Regrouper les bits par paquets de $4$
+facilite la lecture et la représentation des données.
+
+\paragraph{2. Karnaugh}
+Avec l'ordre Gray $00$, $01$, $11$, $10$ sur les lignes $AB$ et colonnes $CD$, les $1$ forment deux
+groupes de $4$ : le bloc $A=B=1$ donne $AB$ ; le bloc $C=D=1$ donne $CD$. La forme minimale est
+$S = AB + CD$.
+
+La simplification élimine le terme $ABC$ et évite une porte ET supplémentaire.
+
+\paragraph{3. ASCII et transmission}
+$\text{O} = 79_{10} = 1001111_{2}$ ($7$ bits). $\text{K} = 75_{10} = 1001011_{2}$ ($7$ bits).
+La séquence \texttt{01001111 01001011} correspond en octets ASCII à O puis K.
+
+Inverser le $3$e bit en comptant depuis la gauche dans \texttt{01001111} donne
+\texttt{01101111} $= 111_{10}$, soit le caractère ASCII « o » minuscule.
+
+\paragraph{4. Parité et NAND}
+O : \texttt{1001111} contient $5$ bits à $1$, donc bit de parité $1$ :
+\texttt{11001111} si le bit de parité est placé à gauche. K : \texttt{1001011} contient $4$ bits à $1$,
+donc parité $0$ : \texttt{01001011}.
+
+\texttt{11001111} contient $6$ bits à $1$ : parité paire correcte. Cela ne prouve pas l'absence
+d'erreur : un nombre pair de bits inversés peut ne pas être détecté.
+
+Pour $S' = AB + CD + ACD$, poser $X = \operatorname{NAND}(A,B)$,
+$Y = \operatorname{NAND}(C,D)$, $Z = \operatorname{NAND}(A,C,D)$, puis
+$S' = \operatorname{NAND}(X,Y,Z)$. Cela demande $4$ NAND si une NAND à $3$ entrées est disponible.
+Avec uniquement des NAND à $2$ entrées, décomposer les produits et la somme en plusieurs étages.
+
+NAND est universelle :
+$\overline{A} = \operatorname{NAND}(A,A)$,
+$AB = \operatorname{NAND}\left(\operatorname{NAND}(A,B)\,;\,\operatorname{NAND}(A,B)\right)$,
+$A + B = \operatorname{NAND}\left(\operatorname{NAND}(A,A)\,;\,\operatorname{NAND}(B,B)\right)$.
+Donc $\operatorname{NOR}(A,B) = \overline{A+B}$ se réalise en inversant la sortie OU avec une NAND
+utilisée en inverseur.
+\fincorrige
+
+\section{Mouvement dans un champ central --- Repères polaire et cartésien, PFD}
+
+\enonce
+Une particule de masse $m = \SI{2}{\kilo\gram}$ est soumise à une force centrale attractive
+$\vec{F} = -\dfrac{k}{r^{2}}\vec{e}_r$, avec $k = \SI{8}{\newton\meter^2}$. À $t = 0$ :
+$r_0 = \SI{4}{\m}$, $\theta_0 = 0$, $v_{r,0} = 0$ et $v_{\theta,0} = \SI{3}{\m\per\s}$.
+
+\begin{enumerate}
+\item Rappeler les passages cartésien/polaire, les bases unitaires, puis les expressions de $\vec{v}$
+et $\vec{a}$. Déterminer $\dot{r}$ et $\dot{\theta}$ à l'instant initial.
+\item Projeter le PFD sur $\vec{e}_r$ et $\vec{e}_\theta$ ; identifier la grandeur conservée et écrire
+l'équation radiale.
+\item Écrire les énergies cinétique, potentielle et mécanique ; calculer $E_m$ initiale et le rayon
+minimal.
+\item À $r = \SI{2}{\m}$ et $\theta = \pi/3$, calculer $x$, $y$, $\dot{r}$ et $v_\theta$ ; expliquer
+l'intérêt du repère polaire.
+\end{enumerate}
+
+\corrige
+\paragraph{1. Changement de repère et cinématique}
+$x = r\cos\theta$ ; $y = r\sin\theta$ ; $r = \sqrt{x^{2}+y^{2}}$. Pour l'angle, utiliser
+$\operatorname{atan2}(y,x)$ afin de choisir le bon quadrant.
+
+$\vec{e}_r = \cos\theta\,\vec{e}_x + \sin\theta\,\vec{e}_y$ ;
+$\vec{e}_\theta = -\sin\theta\,\vec{e}_x + \cos\theta\,\vec{e}_y$.
+
+$\vec{v} = \dot{r}\vec{e}_r + r\dot{\theta}\vec{e}_\theta$ ;
+$\vec{a} = \left(\ddot{r}-r\dot{\theta}^{2}\right)\vec{e}_r
++ \left(r\ddot{\theta}+2\dot{r}\dot{\theta}\right)\vec{e}_\theta$.
+
+Conditions initiales : $v_r = \dot{r} = 0$ et
+$v_\theta = r\dot{\theta} \Rightarrow \dot{\theta}_0 = \dfrac{3}{4} = \SI{0,75}{\radian\per\second}$.
+
+\paragraph{2. PFD et conservation}
+Radialement : $m\left(\ddot{r}-r\dot{\theta}^{2}\right) = -\dfrac{k}{r^{2}}$.
+Orthoradialement : $m\left(r\ddot{\theta}+2\dot{r}\dot{\theta}\right) = 0$.
+
+L'équation orthoradiale équivaut à $\dfrac{d\left(r^{2}\dot{\theta}\right)}{dt} = 0$. Le moment
+cinétique $L = mr^{2}\dot{\theta} = mrv_\theta$ est constant.
+
+$L = 2\times4\times3 = \SI{24}{\kilo\gram\meter^2\per\second}$. Ainsi
+$\dot{\theta} = \dfrac{L}{mr^{2}}$ et $m\ddot{r} = \dfrac{L^{2}}{mr^{3}} - \dfrac{k}{r^{2}}$.
+
+\paragraph{3. Énergie}
+$E_c = \dfrac{1}{2}m\left(\dot{r}^{2} + r^{2}\dot{\theta}^{2}\right)$. Pour $F_r = -k/r^{2}$,
+$E_p = -\dfrac{k}{r}$ en prenant $E_p(\infty)=0$.
+
+À l'instant initial : $E_c = \dfrac{1}{2}\times2\times3^{2} = \SI{9}{\joule}$ ;
+$E_p = -\dfrac{8}{4} = \SI{-2}{\joule}$. Donc $E_m = \SI{7}{\joule}$. L'énergie mécanique se conserve
+car la force est conservative.
+
+L'équation radiale de l'énergie s'écrit, avec les valeurs numériques (unités SI) :
+$\dot{r}^{2} + \dfrac{144}{r^{2}} - \dfrac{8}{r} = 7$, car $\dfrac{L^{2}}{2m} = 144$.
+
+Au point de rebroussement radial, $\dot{r} = 0$ :
+$7r^{2} + 8r - 144 = 0$. Le discriminant vaut $64 + 4032 = 4096 = 64^{2}$ et la racine positive est
+$r = \dfrac{-8 + 64}{14} = \SI{4}{\m}$.
+
+C'est le rayon minimal $r_{\min} = r_0$, déjà imposé par les conditions initiales : pour $r < 4$,
+l'énergie potentielle effective dépasse $E_m$ (zone interdite) ; pour $r > 4$, elle reste accessible et
+la particule s'éloigne à l'infini ($E_m > 0$).
+
+\paragraph{4. Retour en cartésien et incohérence des données}
+À $r = 2$ m, $\theta = \pi/3$ :
+$x = 2\cos(\pi/3) = \SI{1}{\m}$ ; $y = 2\sin(\pi/3) = \sqrt{3} \approx \SI{1,732}{\m}$.
+
+Pour la vitesse, l'énergie impose :
+$\dot{r}^{2} = 7 - \dfrac{144}{2^{2}} + \dfrac{8}{2} = 7 - 36 + 4 = -25 < 0$, ce qui est impossible.
+De façon équivalente, $v_\theta = \dfrac{L}{mr} = \dfrac{24}{4} = \SI{6}{\m\per\s}$ et
+$E_m = \dot{r}^{2} + v_\theta^{2} - 4$.
+
+Les données $r = \SI{2}{\m}$ sont donc incompatibles avec l'énergie initiale : la particule ne peut pas
+atteindre $r = \SI{2}{\m}$ dans ce mouvement. (Le corrigé source contenait une erreur de calcul sur
+ce point ; les valeurs ci-dessus sont recalculées.)
+
+Le repère polaire est adapté car la force est toujours radiale : sa composante orthoradiale est nulle
+et le moment cinétique se conserve.
+\fincorrige
+
+\section{Circuit linéaire avec source de tension et source de courant}
+
+\enonce
+Données annoncées : $E = \SI{12}{\volt}$ ; $R_1 = \SI{4}{\ohm}$ ; $R_2 = \SI{6}{\ohm}$ ;
+$R_3 = \SI{3}{\ohm}$ ; $I_0 = \SI{2}{\ampere}$. $R_1$ et $R_2$ sont annoncées en série, cet ensemble
+en parallèle avec $R_3$, et la source de courant $I_0$ est branchée en parallèle avec $R_3$.
+
+\begin{enumerate}
+\item Déterminer la résistance équivalente vue par $E$ et le courant total fourni par $E$.
+\item Déterminer $I_1$, $I_2$ et $I_3$ et vérifier la loi des nœuds.
+\item Déterminer $U_1$, $U_2$ et $U_3$ et exprimer $U_3$ en fonction de $E$, $I_0$ constant.
+\item Tracer $U_3(E)$ pour $E$ de $0$ à $20$ V ; déterminer le maximum de puissance dans $R_3$ ;
+étudier le doublement de toutes les résistances.
+\end{enumerate}
+
+\corrige
+\textbf{Attention :} l'énoncé ne permet pas une correction numérique unique. Il ne précise pas le sens
+de la flèche de $I_0$ et la description du montage est ambiguë : si $I_0$ est en parallèle avec $R_3$,
+$R_1$ et $R_2$ ne sont plus simplement une série de résistances seules.
+
+\paragraph{Résistance équivalente vue par $E$}
+Pour calculer la résistance équivalente vue par une source, on annule les autres sources indépendantes :
+une source de courant idéale est remplacée par un circuit ouvert. Le réseau résistif devient alors
+$R_3$ en parallèle avec $\left(R_1+R_2\right)$.
+
+$R_{\text{éq}} = \dfrac{R_3\left(R_1+R_2\right)}{R_1+R_2+R_3}
+= \dfrac{3\times10}{13} = \dfrac{30}{13} \approx \SI{2,31}{\ohm}$.
+
+La contribution de la source $E$ au courant total vaut
+$I_E = \dfrac{E}{R_{\text{éq}}} = \dfrac{12\times13}{30} = \SI{5,2}{\ampere}$. Ce n'est pas nécessairement
+le courant réel total en présence simultanée de $I_0$.
+
+\paragraph{Pourquoi les autres réponses sont indéterminées}
+La tension $U_3$ et les courants de branche dépendent du sens de $I_0$ et du schéma exact des nœuds.
+Sans schéma ou convention de sens, on ne peut pas donner un signe fiable ni tracer $U_3(E)$.
+
+\paragraph{Puissance dans $R_3$}
+$P_3 = \dfrac{U_3^{2}}{R_3}$. Pour déterminer son maximum sur $0 \leq E \leq 20$ V, il faut d'abord
+connaître l'expression correcte $U_3(E)$.
+
+\paragraph{Doublement des résistances}
+Si toutes les résistances sont multipliées par $2$ et si le montage reste identique, la résistance
+équivalente est multipliée par $2$. En revanche, la relation $U_3(E)$ dépend aussi de la source de
+courant constante et du réseau précis : elle ne se déduit pas de la seule phrase « circuit linéaire ».
+Il faut le schéma et le sens de $I_0$.
+\fincorrige
+
+\end{document}
