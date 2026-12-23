@@ -1,0 +1,525 @@
+INTRODUCTION — LA DÉMARCHE GLOBALE DE L'INGÉNIERIE
+
+L'ingénierie n'est pas une simple accumulation de schémas : c'est une démarche structurée, itérative et pluridisciplinaire qui transforme un besoin abstrait en une solution physique, fonctionnelle, mesurable et optimisée. Un ingénieur ne commence jamais par fabriquer. Il suit une suite logique d'outils méthodologiques, chacun répondant à une question précise.
+
+La suite logique complète d'un projet d'ingénierie :
+
+Cadrage du besoin : approche design, bête à cornes, diagramme de contexte et cycle de vie.
+Exploration : cycle de veille technologique, carte heuristique et brainwriting.
+Spécification : diagramme des exigences SysML et scénario d'usage ou storyboard.
+Conception ergonomique : conception universelle, wireframe, loi de Fitts et contraste WCAG.
+Modélisation géométrique : CAO, passage de l'esquisse en deux dimensions à la pièce en trois dimensions et calcul de masse.
+Modélisation mathématique et physique : repères, vecteurs, torseurs, cinématique et dynamique.
+Logique de commande : fonctions binaires, portes logiques, fonctions linéaires et proportionnalité.
+Planification : méthode Agile, tableau Kanban, diagramme de Gantt et chemin critique.
+Réalisation : prototypage rapide, chaînes d'information et de puissance, commande et hystérésis.
+Évaluation et décision : mesures, incertitudes, roue de Deming, matrice de décision et tests.
+Autonomie et signal : électricité de base, autonomie de la batterie, capteurs et marges de projet.
+
+Chaque outil répond à une demande précise et s'insère dans une démarche identifiable. Ce document présente les méthodes, les schémas associés, leur construction et leurs explications textuelles.
+
+PARTIE 1 — CADRAGE ET ANALYSE DU BESOIN
+
+Méthode 1 — L'approche design centrée utilisateur
+
+Quand l'utiliser ? Dès le tout début du projet, lorsque le besoin est encore flou ou mal défini.
+Pour quelle demande ? Comment s'assurer que le produit répondra aux attentes réelles de l'utilisateur, sans réinventer l'existant ?
+Démarche utilisée : démarche itérative, centrée sur l'humain. On observe, on définit, on imagine, on prototype, on teste, et on recommence jusqu'à satisfaction.
+
+Schéma 1 — La roue de l'approche design en cinq étapes
+Nom du schéma : cycle de l'approche design centrée utilisateur.
+Comment le faire / Où placer les infos :
+Dessinez un cycle de cinq cercles reliés par des flèches dans le sens horaire.
+Au centre du cycle, écrivez « Utilisateur au centre ».
+Étape un, en haut : comprendre, observer les usages.
+Étape deux, à droite : définir le besoin et les exigences.
+Étape trois, en bas à droite : imaginer les idées et les croquis.
+Étape quatre, en bas à gauche : prototyper rapidement.
+Étape cinq, à gauche : tester avec les utilisateurs.
+Ajoutez une flèche de retour depuis « Tester » vers n'importe quelle étape précédente, avec la mention « Itérer ».
+Types d'innovation distingués :
+Rupture : changement profond de principe ou d'usage, par exemple le smartphone tactile.
+Amélioration : amélioration progressive, par exemple une batterie plus légère ou un moteur plus efficace.
+À quoi sert ce schéma ? Il montre que la conception n'est pas linéaire. La flèche « Itérer » est cruciale : elle prouve que l'on revient en arrière pour corriger le tir jusqu'à ce que la solution convienne à l'utilisateur. Chaque test peut renvoyer à n'importe quelle étape précédente.
+
+Méthode 2 — La veille technologique
+
+Quand l'utiliser ? En parallèle de l'approche design, pour ne pas réinventer la roue.
+Pour quelle demande ? Quelles solutions existent déjà sur le marché ou dans la recherche pour résoudre ce problème ?
+Démarche utilisée : cycle continu en cinq étapes.
+
+Schéma 2 — Le cycle de la veille technologique
+Nom du schéma : cycle de la veille technologique.
+Comment le faire / Où placer les infos :
+Dessinez un cycle en cinq étapes reliées par des flèches.
+Cibler : formuler deux ou trois questions précises, par exemple quels moteurs silencieux pour un ventilateur de cinq volts.
+Collecter : utiliser des sources fiables, documentations constructeurs, bases de brevets, revues techniques, normes, salons et sites académiques. Sources variées et datées.
+Analyser : trier et comparer, vérifier la fiabilité avec l'auteur, la date et le recoupement, puis comparer dans un tableau de critères.
+Diffuser : partager une synthèse courte avec l'équipe.
+Exploiter : décider et concevoir, anticiper les évolutions et les brevets.
+La flèche de retour depuis « Exploiter » vers « Cibler » montre que chaque exploitation fait naître de nouveaux besoins d'information.
+À quoi sert ce schéma ? Il formalise la recherche d'information comme un processus continu, jamais terminé. Il éclaire le fait que la veille est cyclique et permanente.
+
+Méthode 3 — L'analyse fonctionnelle et le système SysML
+
+Quand l'utiliser ? Une fois le besoin compris, pour traduire le besoin en contraintes techniques.
+Pour quelle demande ? Quel est le système, à qui rend-il service, sur quoi agit-il et dans quel but ?
+Démarche utilisée : analyse fonctionnelle externe puis interne.
+
+Schéma 3 — La bête à cornes, diagramme de contexte
+Nom du schéma : bête à cornes.
+Comment le faire / Où placer les infos :
+Dessinez un cercle central représentant le système, par exemple un ventilateur connecté.
+À gauche, une bulle « À qui ? » indique l'utilisateur, par exemple une personne assise à son bureau.
+À droite, une bulle « Sur quoi ? » indique l'environnement ou l'objet de l'action, par exemple l'air ambiant.
+En haut, une bulle « Dans quel but ? » indique la fonction principale, par exemple rafraîchir l'utilisateur.
+Trois questions à retenir : à quoi, sur quoi et dans quel but ?
+À quoi sert ce schéma ? Il délimite strictement les frontières du système et sa raison d'être. Il empêche le hors-sujet en cadrant le périmètre fonctionnel.
+
+Schéma 4 — Le diagramme de contexte SysML
+Nom du schéma : diagramme de contexte SysML.
+Comment le faire / Où placer les infos :
+Placez le système au centre dans un rectangle.
+Autour, dessinez les acteurs externes, utilisateur, environnement et autres systèmes, dans des rectangles.
+Reliez par des flèches les interactions : flux d'énergie, d'information ou de matière.
+À côté, ajoutez le cycle de vie du système : conception, fabrication, utilisation et fin de vie.
+À quoi sert ce schéma ? Il montre les interactions du système avec son environnement et les acteurs externes. Il éclaire les interfaces et les flux entrants et sortants.
+
+Schéma 5 — Le diagramme des exigences SysML
+Nom du schéma : diagramme des exigences SysML.
+Comment le faire / Où placer les infos :
+Créez une arborescence hiérarchique.
+En haut, placez l'exigence parente, par exemple « Rafraîchir l'utilisateur », avec son identifiant et son texte.
+En dessous, placez les exigences enfants avec des identifiants uniques et des critères mesurables : démarrage au-dessus de vingt-huit degrés, vitesse d'air suffisante à un mètre, niveau sonore maîtrisé à un mètre et autonomie de six heures sur batterie.
+La croix cerclée indique qu'une exigence est contenue dans une exigence plus générale.
+À quoi sert ce schéma ? Il traduit des mots, par exemple « souffler assez », en données techniques vérifiables. C'est le contrat technique du projet, le cahier des charges formalisé.
+
+Méthode 4 — Le scénario d'usage et le storyboard
+
+Quand l'utiliser ? Après la spécification, pour visualiser l'utilisation réelle du produit.
+Pour quelle demande ? Comment l'utilisateur va-t-il concrètement utiliser le produit dans son environnement ?
+Démarche utilisée : narration visuelle en six étapes.
+
+Schéma 6 — Le storyboard en six vignettes
+Nom du schéma : scénario d'usage ou storyboard.
+Comment le faire / Où placer les infos :
+Dessinez six vignettes numérotées dans l'ordre chronologique.
+Contexte : l'environnement d'utilisation, par exemple un bureau et la chaleur.
+Déclencheur : l'événement qui lance l'action, par exemple une température supérieure à vingt-huit degrés.
+Action : l'utilisateur interagit avec le produit.
+Écran : ce que voit l'utilisateur de l'interface.
+Imprévu : un aléa possible, par exemple une batterie faible.
+Résultat : le bénéfice final, par exemple l'utilisateur rafraîchi.
+À quoi sert ce schéma ? Il anticipe les situations réelles d'usage et les aléas, et permet de détecter des besoins non exprimés. Il éclaire l'expérience utilisateur complète.
+
+Méthode 5 — La carte heuristique
+
+Quand l'utiliser ? En phase d'exploration, pour organiser les idées autour d'un système.
+Pour quelle demande ? Quels sont tous les aspects à considérer autour de ce système ?
+Démarche utilisée : arborescence rayonnante.
+
+Schéma 7 — Carte heuristique ou carte mentale
+Nom du schéma : carte heuristique.
+Comment le faire / Où placer les infos :
+Au centre, placez le sujet principal dans un ovale, par exemple « Système connecté ».
+Autour, dessinez les branches principales : besoin, énergie, interface, matériaux et tests.
+De chaque branche, ajoutez des sous-branches avec des détails.
+À quoi sert ce schéma ? Il offre une vision globale et non linéaire du projet. Il éclaire les liens entre les différents aspects du système et évite les oublis.
+
+Méthode 6 — Le brainwriting
+
+Quand l'utiliser ? En phase d'idéation collective, pour générer un maximum d'idées rapidement.
+Pour quelle demande ? Comment produire un grand nombre d'idées créatives en peu de temps, en équipe ?
+Démarche utilisée : six participants, trois idées chacun, six tours, soit cent huit idées en trente minutes.
+
+Schéma 8 — Tableau de brainwriting
+Nom du schéma : méthode de brainwriting.
+Comment le faire / Où placer les infos :
+Préparez un tableau à six colonnes, une pour chaque participant, et plusieurs lignes.
+Chaque participant écrit trois idées sur une feuille en cinq minutes.
+La feuille circule : chaque participant enrichit les idées des autres.
+Faites six tours au total.
+Résultat : cent huit idées en trente minutes.
+À quoi sert ce schéma ? Il démocratise la créativité, évite la domination des personnalités fortes et produit une grande quantité d'idées en peu de temps.
+
+PARTIE 2 — CONCEPTION ERGONOMIQUE ET MODÉLISATION GÉOMÉTRIQUE
+
+Méthode 7 — La conception universelle et le wireframe
+
+Quand l'utiliser ? Lors de la conception de l'interface utilisateur.
+Pour quelle demande ? Comment concevoir une interface utilisable par tous, intuitive et claire ?
+Démarche utilisée : conception inclusive et maquette fonctionnelle.
+
+Schéma 9 — Wireframe ou maquette fonctionnelle
+Nom du schéma : wireframe et conception universelle.
+Comment le faire / Où placer les infos :
+Dessinez un rectangle représentant l'écran.
+Placez les éléments dans cet ordre : en-tête avec titre et logo en haut, carte d'information au centre, action principale bien visible et navigation en bas ou sur le côté.
+Prévoyez un bouton principal d'au moins quarante-quatre pixels de côté.
+Respectez la conception universelle : accessible à tous, quels que soient les handicaps, les âges et les cultures.
+À quoi sert ce schéma ? Il valide l'ergonomie avant le développement. Il éclaire la hiérarchie de l'information et l'accessibilité.
+
+Méthode 8 — La loi de Fitts et le contraste WCAG
+
+Quand l'utiliser ? Pour dimensionner les éléments interactifs et assurer la lisibilité.
+Pour quelle demande ? Quelle taille doit avoir un bouton pour être facilement cliquable et quel contraste pour être lisible ?
+Démarche utilisée : calcul mathématique de l'ergonomie, sans afficher les relations mathématiques dans cette version texte.
+
+Schéma 10 — Loi de Fitts et contraste WCAG
+Nom du schéma : loi de Fitts et contraste WCAG.
+Comment le faire / Où placer les infos :
+Loi de Fitts : dessinez un bouton de largeur donnée à une distance donnée du point de départ. Plus le bouton est large et plus la distance est courte, plus le temps d'accès est court.
+Contraste WCAG : dessinez deux rectangles représentant le texte et le fond avec leurs luminances. Vérifiez que le contraste est suffisant pour une lecture confortable, avec les niveaux de conformité AA et AAA.
+À quoi sert ce schéma ? Il quantifie l'ergonomie : taille optimale des boutons et lisibilité du texte. Il éclaire les choix de design de l'interface.
+
+Méthode 9 — La représentation CAO
+
+Quand l'utiliser ? Pour modéliser visuellement la solution, tester les efforts et les écoulements, et estimer la masse.
+Pour quelle demande ? Comment visualiser, dimensionner et estimer la masse de la pièce avant de fabriquer ?
+Démarche utilisée : modélisation paramétrique en deux dimensions puis en trois dimensions.
+
+Schéma 11 — De l'esquisse en deux dimensions à la pièce volumique en trois dimensions
+Nom du schéma : chaîne numérique CAO.
+Comment le faire / Où placer les infos :
+Étape un, esquisse en deux dimensions : dessin vectoriel avec contraintes géométriques et cotes. Découpe laser possible.
+Étape deux, opération : flèche indiquant l'extrusion et le perçage.
+Étape trois, pièce volumique en trois dimensions : volume final, par exemple un pied de ventilateur.
+Étape quatre, export STL : maillage pour l'impression.
+Étape cinq, trancheuse : génération du code machine avec les couches et le contrôle.
+Étape six, imprimante : fabrication couche par couche.
+Étape sept, pièce volumique : mesures et corrections, puis retour à la CAO dans une boucle d'amélioration.
+À quoi sert ce schéma ? Il explique la logique paramétrique de la CAO et la chaîne numérique complète. Si on modifie une cote dans l'esquisse, la pièce en trois dimensions se met à jour automatiquement.
+
+Schéma 12 — Calcul de la masse
+Nom du schéma : calcul de la masse volumique.
+Comment le faire / Où placer les infos :
+Estimez le volume de la pièce à partir de sa géométrie CAO.
+Reliez ce volume à la masse volumique du matériau choisi pour obtenir la masse.
+Vérifiez les unités : masse en kilogrammes, masse volumique en kilogrammes par mètre cube et volume en mètres cubes.
+Exemple : un volume de cinquante mille neuf cent onze millimètres cubes en PLA donne une masse d'environ soixante-trois grammes.
+Apports de la CAO : arbre paramétré, simulations et jumeau numérique.
+À quoi sert ce schéma ? Il permet d'estimer la masse avant fabrication, de vérifier les contraintes de poids et de choisir le matériau adapté.
+
+PARTIE 3 — MODÉLISATION MATHÉMATIQUE ET PHYSIQUE
+
+Méthode 10 — Les repères et la cinématique du point
+
+Quand l'utiliser ? Pour décrire le mouvement d'un point dans l'espace.
+Pour quelle demande ? Comment décrire mathématiquement la position, la vitesse et l'accélération d'un objet ?
+Démarche utilisée : choix du repère adapté au mouvement.
+
+Schéma 13 — Repère cartésien
+Nom du schéma : repère cartésien.
+Comment le faire / Où placer les infos :
+Dessinez deux axes perpendiculaires avec les vecteurs unitaires associés.
+Placez un point M et représentez son vecteur position.
+Décrivez ensuite la position, la vitesse et l'accélération dans ce repère, sans écrire les relations mathématiques dans cette version texte.
+À quoi sert ce schéma ? Il décrit les mouvements rectilignes ou quelconques dans un plan. Il éclaire la décomposition vectorielle du mouvement.
+
+Schéma 14 — Repère polaire
+Nom du schéma : repère polaire.
+Comment le faire / Où placer les infos :
+Dessinez un axe horizontal, un point O origine et un point M défini par une distance et un angle.
+Représentez les vecteurs unitaires radial et orthoradial.
+Décrivez la position, la vitesse et l'accélération avec ces deux directions, sans écrire les relations mathématiques.
+À quoi sert ce schéma ? Il est adapté aux mouvements circulaires ou de rotation. Il éclaire les composantes radiales et orthoradiales.
+
+Schéma 15 — Repère de Frenet
+Nom du schéma : repère de Frenet.
+Comment le faire / Où placer les infos :
+Dessinez une trajectoire courbe avec un point M.
+Placez le vecteur tangent dans la direction du mouvement et le vecteur normal vers le centre de courbure.
+Décrivez la décomposition de l'accélération en composante tangentielle et composante normale, sans écrire les relations mathématiques.
+À quoi sert ce schéma ? Il décompose l'accélération en tangentielle, variation de vitesse, et normale, changement de direction. Il éclaire les mouvements sur trajectoire courbe.
+
+Méthode 11 — Les mouvements rectilignes
+
+Quand l'utiliser ? Pour modéliser les mouvements à accélération constante ou nulle.
+Pour quelle demande ? Comment prédire la position et la vitesse d'un objet à tout instant ?
+Démarche utilisée : intégration des équations horaires, présentée ici uniquement sous forme de consignes textuelles.
+
+Schéma 16 — Mouvement rectiligne uniforme
+Nom du schéma : graphiques de position, vitesse et accélération.
+Comment le faire / Où placer les infos :
+Alignez trois graphiques.
+Position : droite croissante, position linéaire.
+Vitesse : droite horizontale, vitesse constante.
+Accélération : droite sur l'axe zéro, accélération nulle.
+À quoi sert ce schéma ? Il modélise les mouvements à vitesse constante, par exemple un convoyeur ou un objet en translation uniforme.
+
+Schéma 17 — Mouvement rectiligne uniformément varié
+Nom du schéma : graphiques de position, vitesse et accélération.
+Comment le faire / Où placer les infos :
+Alignez trois graphiques.
+Position : parabole, position quadratique.
+Vitesse : droite inclinée, vitesse linéaire.
+Accélération : droite horizontale non nulle, accélération constante.
+Utilisez la relation sans temps lorsque le temps est inconnu, sans afficher cette relation dans le document.
+À quoi sert ce schéma ? Il modélise les mouvements à accélération constante, par exemple une chute libre ou un freinage.
+
+Schéma 18 — Méthode du demi-tour
+Nom du schéma : méthode du demi-tour, changement de signe de la vitesse.
+Comment le faire / Où placer les infos :
+Dessinez un graphique de la vitesse montrant une droite qui traverse l'axe des temps.
+Trois étapes : repérez l'arrêt instantané, observez le changement de signe de la vitesse autour de cet instant et calculez la position de demi-tour.
+À quoi sert ce schéma ? Il identifie le point de rebroussement d'un mouvement, par exemple un objet lancé vers le haut qui redescend. Il éclaire le moment où l'objet change de direction.
+
+Méthode 12 — Les vecteurs, le produit vectoriel et les torseurs
+
+Quand l'utiliser ? Pour les calculs de moments, de forces et d'équilibre.
+Pour quelle demande ? Comment calculer le moment d'une force ou l'équilibre d'un système ?
+Démarche utilisée : calcul vectoriel et torseur statique, sans affichage des formules dans cette version.
+
+Schéma 19 — Repères, vecteurs et angles
+Nom du schéma : vecteurs et angles dans l'espace.
+Comment le faire / Où placer les infos :
+Dessinez un repère orthonormé avec trois axes et leurs vecteurs unitaires.
+Représentez un vecteur reliant deux points et sa norme.
+Utilisez le produit scalaire pour tester l'orthogonalité et déterminez l'angle entre deux vecteurs, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il pose les bases du calcul vectoriel indispensable en mécanique.
+
+Schéma 20 — Produit vectoriel, moments et poids
+Nom du schéma : produit vectoriel et moment d'une force.
+Comment le faire / Où placer les infos :
+Représentez deux vecteurs et le vecteur perpendiculaire à leur plan.
+Placez le poids au centre de gravité du solide.
+Utilisez le produit vectoriel pour représenter le moment d'une force, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il permet de calculer les moments de forces et les équilibres. Le produit vectoriel donne un vecteur perpendiculaire au plan des deux vecteurs.
+
+Schéma 21 — Torseurs et principe fondamental de la statique
+Nom du schéma : torseur d'action mécanique et principe fondamental de la statique.
+Comment le faire / Où placer les infos :
+Dessinez une poutre avec ses points, ses forces, son poids et les réactions d'appui.
+Représentez le torseur au point de réduction choisi.
+Exprimez l'équilibre en texte : la somme des forces est nulle et la somme des moments est nulle.
+À quoi sert ce schéma ? Il formalise les conditions d'équilibre d'un solide immobile. C'est la base de toute analyse statique.
+
+Méthode 13 — Les lois de Newton et la dynamique du solide
+
+Quand l'utiliser ? Pour analyser les mouvements et les forces en dynamique.
+Pour quelle demande ? Quelle est l'accélération d'un objet soumis à des forces ?
+Démarche utilisée : application du principe fondamental de la dynamique dans un repère adapté.
+
+Schéma 22 — Principe fondamental de la dynamique et lois de Newton
+Nom du schéma : principe fondamental de la dynamique.
+Comment le faire / Où placer les infos :
+Dessinez un bloc avec son poids, la normale, le frottement, la force appliquée et son accélération.
+Décrivez le cas sans frottement comme une chute libre et le cas avec frottement comme une accélération obtenue après prise en compte du frottement.
+À quoi sert ce schéma ? Il relie les forces appliquées à l'accélération résultante. C'est l'équation fondamentale de la dynamique, présentée ici sans relation mathématique.
+
+Schéma 23 — Plan incliné
+Nom du schéma : dynamique sur plan incliné.
+Comment le faire / Où placer les infos :
+Dessinez un plan incliné avec un angle et un bloc.
+Décomposez le poids en une composante le long du plan et une composante perpendiculaire au plan.
+Placez la réaction normale et, si nécessaire, le frottement.
+Décrivez le mouvement avec ou sans frottement, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il modélise les mouvements sur pente, rampes, glissières ou routes. Il éclaire l'influence de l'angle et du frottement.
+
+Schéma 24 — Machine d'Atwood
+Nom du schéma : machine d'Atwood, deux masses suspendues.
+Comment le faire / Où placer les infos :
+Dessinez une poulie avec deux masses suspendues par un fil.
+Identifiez le poids de chaque masse, la tension du fil et l'accélération du système.
+Décrivez les équations du mouvement en texte, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il modélise les systèmes de poulies et permet de mesurer l'accélération de la pesanteur expérimentalement. Il éclaire la répartition des forces dans un système à deux corps.
+
+Schéma 25 — Statique, immobile ou mouvement uniforme
+Nom du schéma : équilibre statique.
+Comment le faire / Où placer les infos :
+Dessinez un bloc au repos sur un plan horizontal.
+Placez la réaction normale vers le haut et le poids vers le bas.
+Exprimez l'équilibre en texte : les forces se compensent et l'accélération est nulle.
+À quoi sert ce schéma ? Il vérifie l'équilibre d'un système. C'est une condition nécessaire pour la stabilité.
+
+Méthode 14 — Les forces usuelles et la logique binaire
+
+Quand l'utiliser ? Pour les calculs de base en mécanique et en logique de commande.
+Pour quelle demande ? Quelles sont les forces en jeu et comment traduire une condition logique en circuit ?
+
+Schéma 26 — Forces usuelles
+Nom du schéma : forces usuelles, poids, réaction, frottement et tension.
+Comment le faire / Où placer les infos :
+Poids : force verticale dirigée vers le bas.
+Réaction normale : force perpendiculaire au support, dirigée vers le haut.
+Frottement : force opposée au mouvement.
+Tension : force dirigée le long du fil.
+À quoi sert ce schéma ? Il recense les forces classiques à identifier dans tout problème mécanique.
+
+Schéma 27 — Fonctions binaires et portes logiques
+Nom du schéma : tables de vérité et portes logiques.
+Comment le faire / Où placer les infos :
+Préparez une table de vérité pour chaque nombre d'entrées.
+Représentez les portes ET, OU et NON avec leurs symboles normalisés.
+Indiquez les niveaux de tension et la zone indéterminée dans une version technique séparée si nécessaire.
+À quoi sert ce schéma ? Il traduit les conditions logiques en circuits électroniques. Il éclaire la commande numérique des systèmes.
+
+Schéma 28 — Fonctions linéaires et proportionnalité
+Nom du schéma : fonction linéaire et proportionnalité.
+Comment le faire / Où placer les infos :
+Dessinez une droite passant par l'origine dans un repère.
+Identifiez le coefficient directeur et l'image d'un point.
+Décrivez également la recherche d'un antécédent à partir d'une image, sans écrire les relations mathématiques.
+À quoi sert ce schéma ? Il modélise les relations proportionnelles, capteurs, lois d'Ohm et conversions. Il éclaire la linéarité d'un système.
+
+PARTIE 4 — PROTOTYPAGE ET RÉALISATION
+
+Méthode 15 — Le prototypage rapide par impression trois dimensions
+
+Quand l'utiliser ? Pour fabriquer rapidement une pièce complexe et valider forme et assemblage.
+Pour quelle demande ? Comment fabriquer un prototype fonctionnel en peu de temps ?
+Démarche utilisée : dépôt de fil fondu couche par couche.
+
+Schéma 29 — Impression trois dimensions par dépôt de fil
+Nom du schéma : coupe d'impression.
+Comment le faire / Où placer les infos :
+Dessinez une coupe montrant la buse au sommet, le fil fondu entrant dans la buse, le plateau chauffant en bas, la vitesse d'avance, la hauteur de couche et la largeur du cordon.
+Décrivez le débit de matière, le volume déposé cumulé, la durée d'impression et la longueur de filament en texte, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il explique le principe physique de l'impression et permet de calculer le temps, le volume et la longueur de filament.
+
+Schéma 30 — Types de prototypes
+Nom du schéma : typologie des prototypes.
+Comment le faire / Où placer les infos :
+Maquette d'aspect : valide la forme et l'esthétique.
+Prototype fonctionnel : valide le fonctionnement, même avec un aspect brut.
+Preuve de concept : valide le principe physique.
+À quoi sert ce schéma ? Il aide à choisir le type de prototype adapté à la phase du projet.
+
+Méthode 16 — Les chaînes d'information et de puissance
+
+Quand l'utiliser ? Pour modéliser les flux d'énergie et d'information dans un système.
+Pour quelle demande ? Comment l'énergie et l'information circulent-elles dans le système ?
+Démarche utilisée : modélisation fonctionnelle en deux chaînes parallèles.
+
+Schéma 31 — Chaînes d'information et de puissance
+Nom du schéma : chaînes d'information et de puissance pour un ventilateur connecté.
+Comment le faire / Où placer les infos :
+Chaîne d'information, flux pointillés : acquérir avec le capteur de température et le niveau de batterie, traiter avec la carte microcontrôleur et le rapport cyclique, communiquer par Bluetooth, voyant ou état vers le smartphone.
+Chaîne de puissance, flux pleins épais : alimenter avec la batterie, distribuer avec le transistor et la modulation, convertir avec le moteur à courant continu et transmettre avec l'hélice et le flux d'air.
+Les ordres de la chaîne d'information pilotent la chaîne de puissance.
+À quoi sert ce schéma ? Il est fondamental en sciences de l'ingénieur. Il montre comment l'énergie est guidée par les ordres. Il éclaire le rôle de chaque composant.
+
+Méthode 17 — La commande et la modulation de largeur d'impulsion
+
+Quand l'utiliser ? Pour commander un moteur à vitesse variable.
+Pour quelle demande ? Comment faire varier la vitesse d'un moteur à partir d'un signal numérique ?
+Démarche utilisée : modulation de largeur d'impulsion.
+
+Schéma 32 — Commande et hystérésis
+Nom du schéma : commande par modulation de largeur d'impulsion et hystérésis.
+Comment le faire / Où placer les infos :
+Décrivez la conversion numérique-analogique et la commande tout-ou-rien.
+Placez un seuil de démarrage à vingt-huit degrés et un seuil d'arrêt à vingt-deux degrés.
+L'hystérésis évite les cycles rapides et l'instabilité.
+À quoi sert ce schéma ? Il explique la conversion numérique-analogique et la commande avec hystérésis pour éviter l'instabilité, sans afficher les relations mathématiques.
+
+PARTIE 5 — GESTION DE PROJET ET COLLABORATION
+
+Méthode 18 — La méthode Agile et le tableau Kanban
+
+Quand l'utiliser ? Pour organiser le travail en équipe de manière flexible.
+Pour quelle demande ? Comment gérer les tâches d'un projet de manière adaptable et visuelle ?
+Démarche utilisée : sprints itératifs avec tableau de suivi.
+
+Schéma 33 — Tableau Kanban et méthode Agile
+Nom du schéma : tableau Kanban.
+Comment le faire / Où placer les infos :
+Colonnes : produit backlog, backlog, à faire, en révision, en test et terminé.
+Ajoutez une ligne « Sprint » avec sa durée.
+Les tâches, représentées par des cartes, avancent de gauche à droite.
+À quoi sert ce schéma ? Il visualise l'avancement du projet, identifie les goulots d'étranglement et permet une adaptation continue.
+
+Méthode 19 — Le diagramme de Gantt et le chemin critique
+
+Quand l'utiliser ? Pour planifier l'enchaînement des tâches dans le temps.
+Pour quelle demande ? Quelles sont les tâches critiques qui déterminent la durée totale du projet ?
+Démarche utilisée : planification temporelle avec identification du chemin critique.
+
+Schéma 34 — Diagramme de Gantt sur quarante-huit heures
+Nom du schéma : diagramme de Gantt.
+Comment le faire / Où placer les infos :
+En abscisse, placez le temps en heures de zéro à quarante-huit.
+En ordonnée, placez les tâches : besoin et exigences, veille et solutions, CAO du boîtier et de l'hélice, programme de commande, impression et montage, intégration, tests et améliorations, dossier, note et oral.
+Dessinez des barres horizontales pour la durée de chaque tâche.
+Mettez le chemin critique en ambre et le programme en bleu, mené en parallèle.
+Prévoyez les revues et l'oral final.
+À quoi sert ce schéma ? Il visualise l'enchaînement des tâches, les parallélismes et identifie le chemin critique, tâches sans marge dont le retard retarde tout le projet.
+
+Schéma 35 — Durée minimale et marge d'une tâche
+Nom du schéma : calcul de durée minimale et marge.
+Comment le faire / Où placer les infos :
+Repérez les tâches du chemin critique pour déterminer la durée incompressible du projet.
+Calculez la marge de chaque tâche à partir de ses dates de début et de fin, sans afficher les relations mathématiques.
+Une marge nulle signale une tâche critique et dangereuse pour le planning.
+Pour la soutenance orale, structurez la présentation en problématique, démarche et preuve chiffrée avec les valeurs attendues, simulées et mesurées.
+À quoi sert ce schéma ? Il quantifie la durée incompressible du projet et identifie les tâches à surveiller en priorité.
+
+PARTIE 6 — ÉVALUATION, TESTS ET AMÉLIORATION
+
+Méthode 20 — Les mesures et les incertitudes
+
+Quand l'utiliser ? Pour valider expérimentalement les résultats.
+Pour quelle demande ? Quelle est la précision de ma mesure et mon résultat est-il fiable ?
+Démarche utilisée : calcul statistique des incertitudes, présenté sans relations mathématiques.
+
+Schéma 36 — Mesures et incertitudes
+Nom du schéma : calcul d'incertitude de mesure.
+Comment le faire / Où placer les infos :
+Effectuez plusieurs mesures et calculez leur moyenne.
+Estimez l'écart-type expérimental pour décrire la dispersion.
+Déterminez l'incertitude type sur la moyenne et l'incertitude élargie avec un facteur d'élargissement.
+Vérifiez la validité du résultat par comparaison à une référence et présentez le résultat avec son incertitude.
+À quoi sert ce schéma ? Il quantifie la fiabilité d'une mesure. Il éclaire la confiance à accorder aux résultats expérimentaux.
+
+Méthode 21 — La roue de Deming
+
+Quand l'utiliser ? Pour améliorer continuellement la qualité du produit.
+Pour quelle demande ? Comment améliorer le produit de manière structurée et capitaliser sur les acquis ?
+Démarche utilisée : cycle Plan, Do, Check, Act en spirale ascendante.
+
+Schéma 37 — Roue de Deming
+Nom du schéma : roue de Deming gravissant la pente de la qualité.
+Comment le faire / Où placer les infos :
+Dessinez un cercle divisé en quatre quartiers : Plan en haut à gauche, Do en haut à droite, Check en bas à droite et Act en bas à gauche.
+Représentez la roue gravissant une pente de qualité croissante.
+Ajoutez une cale sous la roue avec la mention « standardiser » : elle représente ce qui est acquis et empêche la roue de redescendre.
+À quoi sert ce schéma ? Il modélise l'amélioration continue. La cale représente les acquis standardisés qui empêchent de perdre la qualité acquise lors du cycle suivant.
+
+Méthode 22 — La matrice de décision
+
+Quand l'utiliser ? Pour choisir rationnellement entre plusieurs solutions.
+Pour quelle demande ? Quelle solution choisir parmi plusieurs options selon des critères pondérés ?
+Démarche utilisée : évaluation multicritères pondérée.
+
+Schéma 38 — Matrice de décision
+Nom du schéma : matrice de décision multicritères.
+Comment le faire / Où placer les infos :
+Préparez un tableau avec les solutions en lignes et les critères pondérés en colonnes.
+Attribuez une note à chaque solution pour chaque critère, puis calculez la note pondérée totale.
+Comparez les résultats et l'écart à la moyenne.
+Exemple : PLA obtient trente-deux points, PETG trente et ABS vingt-quatre ; PLA est choisi.
+À quoi sert ce schéma ? Il objectivise le choix technique en pondérant les critères. Il éclaire la décision rationnelle.
+
+Méthode 23 — L'évaluation par les tests
+
+Quand l'utiliser ? Pour valider expérimentalement les performances.
+Pour quelle demande ? Le prototype respecte-t-il les exigences du cahier des charges ?
+Démarche utilisée : mesure, comparaison et décision.
+
+Schéma 39 — Graphique de la vitesse de l'air et du rapport cyclique
+Nom du schéma : courbe de performance.
+Comment le faire / Où placer les infos :
+En abscisse, placez le rapport cyclique entre zéro et un.
+En ordonnée, placez la vitesse de l'air à un mètre.
+Dessinez deux courbes pour deux hélices avec leurs mesures.
+Tracez une droite horizontale rouge pour le niveau exigé à un mètre et demi par seconde.
+Comparez les écarts absolus et relatifs entre les mesures et la référence, sans afficher les relations mathématiques.
+À quoi sert ce schéma ? Il compare les performances mesurées aux exigences. Il éclaire le choix de l'hélice et le réglage du rapport cyclique optimal.
+
+CONCLUSION — LA SYNTHÈSE DE LA DÉMARCHE D'INGÉNIERIE
+
+La démarche globale de l'ingénierie système repose sur une alternance constante entre abstraction, modélisation, spécification et planification, et concret, prototypage, test et mesure. Ce cours démontre qu'un projet réussi n'est pas le fruit du hasard, mais celui d'une rigueur méthodologique complète.
+
+On part de l'humain avec l'approche design, la bête à cornes, le diagramme de contexte et le cycle de vie. On explore avec la veille technologique, la carte heuristique et le brainwriting. On spécifie avec le diagramme des exigences SysML et le scénario d'usage. On conçoit l'ergonomie avec le wireframe, la loi de Fitts et le contraste WCAG. On modélise géométriquement avec la CAO et le calcul de masse. On modélise mathématiquement et physiquement avec les repères, les vecteurs, les torseurs, la cinématique, la dynamique, la logique binaire et les fonctions linéaires. On planifie avec la méthode Agile, le Kanban, le Gantt et le chemin critique. On réalise avec l'impression trois dimensions, les chaînes d'information et de puissance, la commande et l'hystérésis. On évalue avec les mesures, les incertitudes, la roue de Deming, la matrice de décision et les tests de performance.
+
+C'est cette capacité à maîtriser l'ensemble de la chaîne, de l'idée jusqu'à l'objet fini et optimisé, qui distingue un simple technicien d'un véritable ingénieur. C'est cette rigueur globale et cette maîtrise de tous les outils méthodologiques qui fera votre force en classe préparatoire et dans votre carrière d'ingénieur.
