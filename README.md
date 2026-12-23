@@ -174,3 +174,21 @@ Notes de relecture : la force de Laplace du rail est écrite dans la configurati
 `overrightarrow(MN) = L e_y` (cohérente avec le PFD suivant x), et deux erreurs de calcul du
 corrigé source de l'exercice sur le champ central (rayon minimal et accessibilité de r = 2 m) sont
 recalculées et signalées dans le document.
+
+## Recueil texte de la démarche d'ingénierie
+
+`pdfgen/Recueil_texte_ingenierie.pdf` — recueil de 27 pages au format A4, en version texte sans
+formules. Il reprend l'introduction, les six parties, les vingt-trois méthodes et les trente-neuf
+schémas avec leurs consignes et leurs utilités. La charte utilise les polices Inter et la palette
+teal du recueil vectoriel. Le sommaire contient les numéros de pages, chaque méthode commence sur
+une nouvelle page et les cartes de schémas sont maintenues ensemble lorsqu'elles tiennent sur une
+page. Les expressions mathématiques, les notations de code et l'annexe de formules sont exclues.
+
+Source éditable : `pdfgen/texte_ingenierie.txt`.
+Générateur : `pdfgen/build_texte_ingenierie.py`.
+
+```bash
+python3 pdfgen/build_texte_ingenierie.py
+```
+
+Sortie personnalisable avec `TEXTES_OUT=/chemin/Recueil_texte_ingenierie.pdf`.
