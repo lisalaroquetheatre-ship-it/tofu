@@ -95,9 +95,13 @@ def arrow(ax, p0, p1, color=M_GRAY, lw=1.2, ls="-", ms=10, rad=0.0):
                                  connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0, zorder=4))
 
 
-def cote(ax, p0, p1, label, color=M_GRAY, lo=(0, 0.14), fs=BODY):
-    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="<->", mutation_scale=8,
-                                 lw=0.9, color=color, shrinkA=0, shrinkB=0, zorder=5))
+def dim(ax, p0, p1, label, color=M_GRAY, lo=(0, 0.14), fs=BODY):
+    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=color, lw=0.9, zorder=5)
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    norm = (dx ** 2 + dy ** 2) ** 0.5 or 1
+    tx, ty = -dy / norm * 0.08, dx / norm * 0.08
+    for pt in (p0, p1):
+        ax.plot([pt[0] - tx, pt[0] + tx], [pt[1] - ty, pt[1] + ty], color=color, lw=0.9, zorder=5)
     ax.text((p0[0] + p1[0]) / 2 + lo[0], (p0[1] + p1[1]) / 2 + lo[1], label,
             fontsize=fs, color=color, ha="center", va="center", zorder=6)
 
@@ -128,11 +132,11 @@ def profil_l(ax, dx=0.0, dy=0.0, scale=1.0, cotes=False):
     ax.add_patch(Circle((dx - 1.0 * scale, dy + 0.6 * scale), 0.36 * scale,
                         facecolor="white", edgecolor=M_TEAL_DARK, lw=1.2, zorder=5))
     if cotes:
-        cote(ax, (dx - 1.6 * scale, dy - 2.15 * scale), (dx + 1.6 * scale, dy - 2.15 * scale),
+        dim(ax, (dx - 1.6 * scale, dy - 2.15 * scale), (dx + 1.6 * scale, dy - 2.15 * scale),
              "80 mm", lo=(0, -0.26))
-        cote(ax, (dx + 1.95 * scale, dy - 1.8 * scale), (dx + 1.95 * scale, dy - 0.8 * scale),
+        dim(ax, (dx + 1.95 * scale, dy - 1.8 * scale), (dx + 1.95 * scale, dy - 0.8 * scale),
              "25", lo=(0.32, 0))
-        cote(ax, (dx - 2.0 * scale, dy - 1.8 * scale), (dx - 2.0 * scale, dy + 1.4 * scale),
+        dim(ax, (dx - 2.0 * scale, dy - 1.8 * scale), (dx - 2.0 * scale, dy + 1.4 * scale),
              "80", lo=(-0.32, 0))
         ax.text(dx - 1.0 * scale, dy + 1.35 * scale, "Ø18 mm", fontsize=BODY,
                 color=M_TEAL_DARK, ha="center")
@@ -167,7 +171,7 @@ def fig_2d_vers_3d():
     ax.text(-3.9, -2.15, "80 · 25 · Ø18", fontsize=BODY, color=M_GRAY, ha="center")
     arrow(ax, (-2.35, 0), (-1.75, 0), color=M_TEAL, lw=1.4, ms=11)
     iso_box(ax, -1.35, -0.75)
-    cote(ax, (-1.35, 0.95), (-0.85, 1.45), "20 mm", lo=(0.35, 0.05))
+    dim(ax, (-1.35, 0.95), (-0.85, 1.45), "20 mm", lo=(0.35, 0.05))
     ax.text(-0.35, 1.75, "2 · Extrusion", fontsize=BODY, color=M_TEAL_DARK,
             ha="center", fontweight="bold")
     ax.text(-0.35, -2.15, "ajout de matière : épaisseur 20 mm", fontsize=BODY,
@@ -193,7 +197,10 @@ def fig_chaine():
         box(ax, x, 0.35, 1.55, 0.95, label, fs=BODY)
         if i < 5:
             arrow(ax, (x + 1.57, 0.82), (x + 1.78, 0.82), color=M_TEAL, lw=1.3, ms=10)
-    arrow(ax, (xs[5] + 0.77, 0.25), (xs[0] + 0.77, 0.25), color=M_GOLD, lw=1.3, ls="--", ms=11, rad=0.25)
+    x_left = xs[0] + 0.77
+    x_right = xs[5] + 0.77
+    ax.plot([x_right, x_right, x_left], [0.25, -0.75, -0.75], color=M_GOLD, lw=1.2, ls="--", zorder=4)
+    arrow(ax, (x_left, -0.75), (x_left, 0.28), color=M_GOLD, lw=1.2, ls="--", ms=10)
     ax.text(0, -1.45, "boucle d'amélioration : mesures de la pièce réelle et corrections de la géométrie CAO",
             fontsize=BODY, color=M_GOLD, ha="center", style="italic")
     ax.text(0, 1.75, "Chaîne numérique : du modeleur 3D à la pièce physique",
@@ -215,10 +222,10 @@ def fig_impression():
     ax.plot([-2.3, -2.3], [2.35, 1.1], color=M_GOLD, lw=2.6, zorder=4)
     ax.text(-2.05, 2.15, "fil fondu", fontsize=BODY, color=M_GOLD, ha="left")
     ax.text(-2.3, 0.55, "buse", fontsize=BODY, color="white", ha="center", zorder=6)
-    cote(ax, (-4.6, -0.55), (-0.9, -0.55), "v : vitesse d'avance", color=M_TEAL, lo=(0, 0.24))
-    cote(ax, (-0.35, -1.32), (-0.35, -1.06), "h", color=M_GRAY, lo=(0.26, 0))
+    dim(ax, (-4.6, -0.55), (-0.9, -0.55), "v : vitesse d'avance", color=M_TEAL, lo=(0, 0.24))
+    dim(ax, (-0.35, -1.32), (-0.35, -1.06), "h", color=M_GRAY, lo=(0.26, 0))
     ax.text(0.05, -1.19, "hauteur de couche", fontsize=BODY, color=M_GRAY, ha="left", va="center")
-    cote(ax, (-3.9, -0.85), (-0.5, -0.85), "largeur du cordon", color=M_GRAY, lo=(0, 0.24))
+    dim(ax, (-3.9, -0.85), (-0.5, -0.85), "largeur du cordon", color=M_GRAY, lo=(0, 0.24))
     bullets(ax, 1.3, 1.7, [
         "Coupe d'impression par dépôt de fil.",
         "Débit de matière : section du cordon",
@@ -421,18 +428,18 @@ def etape(r, num, titre, lignes):
     r.y -= 4
 
 
-def image_bloc(r, path, caption=None):
+def image_bloc(r, path, caption=None, width_pt=None):
     max_width = CW - 24
     img = ImageReader(str(path))
     w_px, h_px = img.getSize()
-    width = max_width
+    width = width_pt or max_width
     height = width * h_px / w_px
     cap_lines = wrap_text(caption, "Inter-Italic", BODY, max_width) if caption else []
     total = height + 6 + len(cap_lines) * LEAD
     if r.y - total < BOTTOM:
         r.start_page()
     c = r.c
-    c.drawImage(img, ML + 12, r.y - height, width=width, height=height)
+    c.drawImage(img, ML + (CW - width) / 2, r.y - height, width=width, height=height)
     r.y -= height + 6
     if caption:
         c.setFont("Inter-Italic", BODY)
@@ -538,12 +545,14 @@ def build():
     etape(r, None, "Étape 2 · Les opérations 3D (construction volumique)", [])
     for numero, (titre, texte) in enumerate(ETAPE_2, 1):
         etape(r, f"2.{numero}", titre, [texte])
+    image_bloc(r, FIG_DIR / "de_2d_vers_3d.png",
+               caption="Extrusion de 20 mm puis perçage Ø18 : du profil 2D au corps 3D.")
 
     r.band("3 · MÉTHODE 2 — LA CHAÎNE NUMÉRIQUE (VERS LA FABRICATION)")
     etape(r, 3, "Étape 3 · Export et maillage", ETAPE_3)
     etape(r, 4, "Étape 4 · Tranchage (slicing) et impression", ETAPE_4)
-    image_bloc(r, FIG_DIR / "impression_3d.png",
-               caption="Impression 3D FDM : coupe montrant la buse, le fil fondu, le plateau chauffant et les couches.")
+    image_bloc(r, FIG_DIR / "canva_impression_3d.png",
+               caption="Impression 3D FDM (dépôt de fil) — schéma de ta fiche Canva.", width_pt=220)
 
     r.band("4 · MÉTHODE 3 — CALCUL DE MASSE ET VALIDATION (SUR PAPIER)")
     etape(r, None, "Étape 5 · Extraction et calcul", [])
@@ -568,7 +577,8 @@ def build():
            "opérations des étapes 1 et 2 : une esquisse cotée (80, 25, 20, 18) qui subit une extrusion "
            "(épaisseur de 20 mm) et un perçage (trou de Ø18). Il prouve que la 3D n'est que l'empilement "
            "logique de contraintes 2D."])
-    image_bloc(r, FIG_DIR / "de_2d_vers_3d.png")
+    image_bloc(r, FIG_DIR / "canva_2d_vers_3d.png",
+               caption="De l'esquisse 2D au volume 3D — schéma de ta fiche Canva.", width_pt=360)
     etape(r, None, "Figure 4 · La chaîne numérique",
           ["À quoi ça sert : ce schéma modélise le flux de données complet. Flux descendant : modeleur 3D "
            "→ export STL (maillage) → trancheur (G-code) → imprimante → pièce volumique. Flux ascendant "
