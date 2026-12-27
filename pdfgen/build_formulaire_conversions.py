@@ -140,7 +140,7 @@ def cover(r):
     c.drawString(ML, PAGE_H - 130, "Dynamique du solide")
     c.setFillColor(style.LIGHT_RL)
     c.drawString(ML, PAGE_H - 155, "Translation · rotation · arbre moteur · checklist")
-    c.drawString(ML, PAGE_H - 175, "Formules, mechanisms et indications de résolution")
+    c.drawString(ML, PAGE_H - 175, "Formules, mécanismes et indications de résolution")
     c.showPage()
     r.page_no = 2
     style.draw_header(c)
@@ -168,7 +168,7 @@ EQUIVALENT_ROWS = [
     ["Inertie de rotation (charge)", ("formula", r"$J_{\mathrm{eq,charge}}=k^2J_{\mathrm{charge}}$"), "Inertie de la charge ramenée au moteur"],
     ["Masse en translation", ("formula", r"$J_{\mathrm{eq,masse}}=m(Rk)^2$"), "Conversion en mR² puis réduction au carré"],
     ["Couple résistant de charge", ("formula", r"$C_{r,\mathrm{eq}}=\frac{k}{\eta}C_{r,\mathrm{charge}}$"), "Réduction du couple et pertes η"],
-    ["Force résistante en translation", ("formula", r"$C_{r,\mathrm{eq}}=\frac{k}{R\eta}F_r$"), "Conversion force → couple puis réducteur"],
+    ["Force résistante en translation", ("formula", r"$C_{r,\mathrm{eq}}=\frac{kR}{\eta}F_r$"), "Conversion force → couple puis réducteur"],
 ]
 
 APPROACH_ROWS = [
@@ -184,7 +184,7 @@ def build():
     r.c.setTitle("Tableau maître des conversions — Dynamique du solide")
     r.c.setAuthor("Recueil technique")
     cover(r)
-    r.paragraph("Tableau de révision consolidé : conversions translation/rotation, mécanismes, équivalence à l'arbre moteur et checklist. Les formules sont reprises telles que fournies ; vérifier les conventions de k, η et les unités dans l'énoncé.", color=style.GRAY, space_after=10)
+    r.paragraph("Tableau de révision consolidé : conversions translation/rotation, mécanismes, équivalence à l'arbre moteur et checklist. Formules vérifiées avec la convention k = ω_sortie/ω_moteur < 1 ; contrôler les unités dans l'énoncé.", color=style.GRAY, space_after=10)
 
     style.partie(r, "1 · TABLEAU MAÎTRE DES CONVERSIONS ET FORMULES")
     mixte_table(r, ["Domaine", "Translation", "Rotation", "Conversion", "Unités SI"], MASTER_ROWS,
@@ -202,12 +202,13 @@ def build():
     mixte_table(r, ["Grandeur à ramener", "Formule équivalente", "Explication"], EQUIVALENT_ROWS,
                 [CW * 0.25, CW * 0.43, CW * 0.32])
     carte(r, "Inertie équivalente totale", r"$J_{\mathrm{eq}}=J_{\mathrm{moteur}}+k^2J_{\mathrm{charge}}+m(Rk)^2$", "Additionner toutes les inerties ramenées à la vitesse du moteur.")
-    r.note("Convention à vérifier", "Les relations avec k² et k/(Rη) sont reprises telles que fournies ; vérifier la convention de k, le rendement et les unités avant utilisation.", "astuce")
+    r.note("Convention de réduction", "Avec k = ω_sortie/ω_moteur < 1, les relations avec k² et kR/η sont cohérentes ; contrôler les unités avant utilisation.", "astuce")
 
     style.partie(r, "4 · DEUX DÉMARCHES DE RÉSOLUTION")
     mixte_table(r, ["Étape", "Mouvement imposé — dimensionnement", "Effort imposé — vérification"], APPROACH_ROWS,
                 [CW * 0.12, CW * 0.44, CW * 0.44])
     r.note("Choix de la démarche", "Si le mouvement est donné, utiliser la colonne de dimensionnement ; si le moteur et les efforts sont donnés, utiliser l'équation différentielle.", "astuce")
+    r.note("Modèle exponentiel", "La forme ω(t) = ω_f(1 − e^(−t/τ)) correspond à une réponse du premier ordre avec ω(0) = 0.", "astuce")
 
     style.partie(r, "5 · CHECKLIST ET INDICATIONS")
     style.sous_section(r, "5.1 · Pièges classiques")
