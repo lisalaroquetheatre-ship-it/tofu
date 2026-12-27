@@ -29,8 +29,9 @@ BASES = [
     ("Couple pur", r"$C=F\cdot d$", "Rotation pure sans translation, comme un moteur ou deux forces opposées ; invariant en tout point."),
     ("Transport du moment — plan", r"$M_B=M_A+x_{BA}Y-y_{BA}X$", "Changer de point dans le plan pour faire disparaître une inconnue."),
     ("Transport du moment — vectoriel", r"$\vec{M}_B=\vec{M}_A+\overrightarrow{BA}\wedge\vec{R}$", "Transport d'un torseur en 3D ; l'orientation de BA est indispensable."),
+    ("Torseur d'action mécanique (plan)", r"$\{T_{1\to2}\}_A=\left\{\substack{X_A \quad Y_A\\ M_A}\right\}_A$", "Regrouper les inconnues d'une liaison au point A avant d'appliquer le PFS."),
     ("Poids", r"$P=m\cdot g$", "Convertir une masse en force verticale vers le bas en G ; g ≈ 9,81 N/kg."),
-    ("Centre de gravité d'un ensemble", r"$x_G=\frac{\sum m_i x_i}{\sum m_i}$", "Regrouper plusieurs pièces avant de calculer le moment de leur poids."),
+    ("Centre de gravité d'un ensemble", r"$x_G=\frac{m_1x_1+m_2x_2+\ldots}{m_1+m_2+\ldots}=\frac{\sum m_i x_i}{\sum m_i}$", "Regrouper plusieurs pièces avant de calculer le moment de leur poids."),
     ("Effort d'un fluide sous pression", r"$F=p\cdot S$", "Vérin ou surface soumise à une pression p en Pa sur une aire S en m² ; 1 bar = 10⁵ Pa."),
     ("Adhérence sans glissement", r"$T\leq f_0\cdot N$", "Vérifier qu'un contact reste immobile ou trouver l'effort limite avant glissement."),
     ("Glissement et frottement sec", r"$T=f\cdot N$", "Contact déjà glissant ; on note aussi F_c=fN dans les bilans de translation."),
@@ -62,7 +63,7 @@ TRANSLATION = [
     ("Torseur dynamique transporté en A", r"$\{D\}_A=\left\{\substack{m\vec{a}\\ \overrightarrow{AG}\wedge(m\vec{a})}\right\}_A$", "Le moment dynamique en A n'est pas nul lorsque A ≠ G."),
     ("Frottement visqueux", r"$F_v=c\cdot v$", "Amortissement proportionnel à la vitesse."),
     ("Traînée aérodynamique", r"$F_a=\frac{1}{2}\rho S C_x v^2$", "Résistance d'un fluide pour une vitesse notable, avec ρ, S et C_x."),
-    ("PFS — équilibre", r"$\sum\vec{F}_{\mathrm{ext}}=\vec{0},\ \sum\vec{M}_{A,\mathrm{ext}}=\vec{0}\ \Rightarrow\ \sum X_i=\sum Y_i=\sum M_{A,i}=0$", "Solide immobile ou à vitesse constante ; vérifier les efforts dans les liaisons."),
+    ("Les 3 équations du PFS (plan)", r"$\sum\vec{F}_{\mathrm{ext}}=\vec{0},\ \sum\vec{M}_{A,\mathrm{ext}}=\vec{0}\quad\Longleftrightarrow\quad \sum X_i=0,\ \sum Y_i=0,\ \sum M_{A,i}=0$", "Solide immobile ou à vitesse constante ; écrire les trois équations du plan et vérifier les efforts dans les liaisons."),
     ("PFD — résultante", r"$\sum\vec{F}_{\mathrm{ext}}=m\vec{a}\ \Rightarrow\ \sum F_x=m\,a$", "Démarrage, freinage ou régime transitoire avec a ≠ 0."),
     ("PFD — moment en G", r"$\sum\vec{M}_{G,\mathrm{ext}}=\vec{0}$", "Écrire le moment dynamique au centre de gravité."),
     ("PFD — moment en A", r"$\sum\vec{M}_{A,\mathrm{ext}}=\overrightarrow{AG}\wedge(m\vec{a})$", "Écrire le moment dynamique en un point A différent de G."),
@@ -172,6 +173,14 @@ INDEX_ROWS = [
     ("Énergétique", "Énergie, puissance et travail", "1.5 et 2.5"),
 ]
 
+CATEGORY_INDEX_ROWS = [
+    ("Catégorie 1 · Moments, couples et torseurs", "Formules 1 à 5", "0 · Bases communes"),
+    ("Catégorie 2 · Pesanteur et actions réparties", "Formules 6 à 8", "0 · Bases communes"),
+    ("Catégorie 3 · Principe Fondamental de la Statique", "Formules 9 à 10", "1.4 · PFS, PFD et d'Alembert"),
+    ("Catégorie 4 · Frottement et loi de Coulomb", "Formules 11 à 17", "0 · Bases communes"),
+    ("Catégorie 5 · Charges sur les structures", "Formules 18 à 22", "0 · Bases communes"),
+]
+
 
 def cover(r):
     c = r.c
@@ -267,6 +276,7 @@ def build():
     r.paragraph("Cours consolidé dans l'ordre, sans expressions dupliquées. Chaque carte donne la formule, son titre et le cas où l'utiliser. Le tableau final est un index de révision : les expressions ne sont pas répétées.", color=GRAY, space_after=10)
 
     section(r, "0 · BASES COMMUNES — ACTIONS, PESANTEUR, FROTTEMENT ET STRUCTURES", BASES)
+    texte_regle(r, "Conseil méthodologique", "Identifier la grandeur demandée, vérifier les unités (m, N, kg, Pa) et utiliser le moment par composantes pour un bras de levier oblique.")
     partie(r, "1 · TRANSLATION RECTILIGNE")
     sous_section(r, "1.1 · Cinématique et MRUV")
     for item in TRANSLATION[:6]:
@@ -280,7 +290,7 @@ def build():
     sous_section(r, "1.4 · PFS, PFD et d'Alembert")
     for item in TRANSLATION[15:22]:
         carte(r, *item)
-    texte_regle(r, "Règle des deux forces", "Deux forces opposées, de même norme et portées par la droite reliant leurs points d'application.")
+    texte_regle(r, "Règle du « solide à 2 forces »", "Si le poids est négligeable et que seulement deux forces agissent, elles sont opposées, de même norme et portées par la droite reliant leurs deux points d'application.")
     texte_regle(r, "Règle des trois forces", "Trois forces coplanaires en équilibre sont concourantes ou parallèles.")
     texte_regle(r, "Méthode d'isolement", "Tracer la frontière, lister les actions extérieures, orienter l'axe, projeter puis résoudre.")
     sous_section(r, "1.5 · Énergétique de translation")
@@ -340,6 +350,9 @@ def build():
     r.table(INDEX_ROWS, ["Famille de formules", "À retenir", "Section"])
     texte_regle(r, "Priorité au centre de gravité G", "Calculer d'abord m a_G et le moment dynamique en G, puis transporter si nécessaire.")
     texte_regle(r, "Invariance de la résultante", "La résultante d'un torseur ne change jamais lorsque le point d'expression change.")
+    partie(r, "8 · INDEX DES CATÉGORIES 1 À 5")
+    r.paragraph("Les 22 formules de la liste demandée sont toutes représentées dans le formulaire, sans expression dupliquée.", color=GRAY)
+    r.table(CATEGORY_INDEX_ROWS, ["Catégorie", "Formules", "Emplacement"])
     r.finish()
     return r.page_no, len(FORMULA_SEEN)
 
