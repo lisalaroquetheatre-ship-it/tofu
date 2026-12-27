@@ -3,24 +3,51 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 from reportlab.lib import colors
 
 import build_chapitre_cao as BC
 import build_sources_veille as _bv
 from build_sources_veille import (
-    wrap_text, ML, CW, PAGE_W, PAGE_H, BOTTOM, TEAL_DARK, TEAL, GOLD,
+    wrap_text, ML, MR, CW, PAGE_W, PAGE_H, BOTTOM, TEAL_DARK, TEAL, GOLD,
     GOLD_BG, INK, GRAY, WHITE, HERE,
 )
 
-_bv.HEADER = "Formulaire de mécanique — translation, rotation et torseurs"
+plt.rcParams["mathtext.fontset"] = "cm"
+BC.FORMULA_DPI = 300
+BC.FORMULA_PT = 8
+BC.BODY = 8
+BC.LEAD = 10.5
 
 BODY = 8
 LEAD = 10.5
 OUT = Path(os.environ.get("FORM_MEC_OUT", HERE / "Formulaire_mecanique.pdf"))
-CARD_BG = colors.HexColor("#F4F8FC")
-CARD_BORDER = colors.HexColor("#9DC3E6")
-LIGHT_RL = colors.HexColor("#D7E7E5")
+TEAL_DARK = colors.HexColor("#12383D")
+TEAL_MID = colors.HexColor("#2E6261")
+TEAL = colors.HexColor("#1F6B67")
+GOLD = colors.HexColor("#D9A33A")
+INK = colors.HexColor("#24221D")
+GRAY = colors.HexColor("#6D6A61")
+GRAY_LIGHT = colors.HexColor("#A8A59D")
+MINT = colors.HexColor("#A5C4C2")
+CARD_BG = WHITE
+CARD_BORDER = colors.HexColor("#E5E0D5")
+NOTE_BG = colors.HexColor("#EAF1F1")
+CREAM = colors.HexColor("#FBF9F3")
+LIGHT_RL = colors.HexColor("#CFE1DB")
+HEADER = "Recueil technique — formulaire de mécanique"
+_bv.HEADER = HEADER
+BC.TEAL_DARK = TEAL_DARK
+BC.TEAL = TEAL
+BC.GOLD = GOLD
+BC.INK = INK
+BC.GRAY = GRAY
+BC.CARD_BG = CREAM
+BC.CARD_BORDER = CARD_BORDER
+BC.GOLD_BG = NOTE_BG
+BC.RED = TEAL
+BC.RED_BG = NOTE_BG
 FORMULA_SEEN = {}
 
 BASES = [
@@ -182,24 +209,93 @@ CATEGORY_INDEX_ROWS = [
 ]
 
 
+def draw_header(c):
+    c.setFont("Inter", BODY)
+    c.setFillColor(GRAY)
+    c.drawString(ML, PAGE_H - 22, HEADER)
+    c.setStrokeColor(CARD_BORDER)
+    c.setLineWidth(0.55)
+    c.line(ML, PAGE_H - 35, PAGE_W - MR, PAGE_H - 35)
+
+
+class RecueilRenderer(BC.CaoRenderer):
+    def start_page(self, first=False):
+        if self.page_no:
+            self.footer()
+            self.c.showPage()
+        self.page_no += 1
+        draw_header(self.c)
+        self.y = PAGE_H - 56
+
+    def footer(self):
+        self.c.setFont("Inter", BODY)
+        self.c.setFillColor(GRAY_LIGHT)
+        self.c.drawCentredString(PAGE_W / 2, 28, str(self.page_no))
+
+    def band(self, title):
+        lines = wrap_text(title, "Inter-Bold", BODY, CW - 28)
+        height = len(lines) * LEAD + 14
+        if self.y - (height + 50) < BOTTOM:
+            self.start_page()
+        c = self.c
+        c.setFillColor(TEAL)
+        c.rect(ML, self.y - height, CW, height, fill=1, stroke=0)
+        c.setFillColor(GOLD)
+        c.rect(ML, self.y - height, 5, height, fill=1, stroke=0)
+        c.setFillColor(WHITE)
+        c.setFont("Inter-Bold", BODY)
+        y = self.y - 12
+        for line in lines:
+            c.drawString(ML + 14, y, line)
+            y -= LEAD
+        self.y -= height + 8
+
+    def note(self, label, text, kind):
+        lines = wrap_text(text, "Inter", BODY, CW - 24)
+        height = len(lines) * LEAD + 20
+        if self.y - height < BOTTOM:
+            self.start_page()
+        top = self.y
+        c = self.c
+        c.setFillColor(NOTE_BG)
+        c.setStrokeColor(colors.HexColor("#D5E4E0"))
+        c.setLineWidth(0.55)
+        c.roundRect(ML, top - height, CW, height, 4, fill=1, stroke=1)
+        c.setFillColor(TEAL)
+        c.setFont("Inter-Bold", BODY)
+        c.drawString(ML + 9, top - 12, label)
+        c.setFillColor(INK)
+        c.setFont("Inter", BODY)
+        y = top - 12
+        for line in lines:
+            y -= LEAD
+            c.drawString(ML + 9, y, line)
+        self.y = top - height - 8
+
+
 def cover(r):
     c = r.c
     r.page_no = 1
     c.setFillColor(TEAL_DARK)
-    c.rect(0, PAGE_H - 150, PAGE_W, 150, fill=1, stroke=0)
+    c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
     c.setFillColor(GOLD)
-    c.rect(ML, PAGE_H - 52, 74, 4, fill=1, stroke=0)
-    c.setFont("Inter-SemiBold", 12)
+    c.rect(0, 0, 12, PAGE_H, fill=1, stroke=0)
+    c.setFillColor(TEAL_MID)
+    c.rect(519, 0, PAGE_W - 519, PAGE_H, fill=1, stroke=0)
+    c.setFont("Inter-Bold", BODY)
     c.setFillColor(GOLD)
-    c.drawString(ML, PAGE_H - 74, "SCIENCES DE L'INGÉNIEUR · FORMULAIRE DE RÉVISION")
-    c.setFont("Inter-Bold", 21)
+    c.drawString(ML, PAGE_H - 80, "DOCUMENT TECHNIQUE")
     c.setFillColor(WHITE)
-    c.drawString(ML, PAGE_H - 104, "FORMULAIRE DE MÉCANIQUE")
-    c.setFont("Inter-SemiBold", 12)
+    c.drawString(ML, PAGE_H - 110, "FORMULAIRE DE MÉCANIQUE")
+    c.setFillColor(GOLD)
+    c.drawString(ML, PAGE_H - 130, "Formulaire d'ingénierie")
     c.setFillColor(LIGHT_RL)
-    c.drawString(ML, PAGE_H - 130, "Translation · rotation · torseurs · liaisons")
-    r.y = PAGE_H - 172
-
+    c.drawString(ML, PAGE_H - 155, "Translation · rotation · torseurs · liaisons")
+    c.drawString(ML, PAGE_H - 175, "Codes, formules, définitions, tableaux et cas d'usage")
+    c.showPage()
+    r.page_no = 2
+    draw_header(c)
+    r.y = PAGE_H - 56
 
 def carte(r, titre, tex, quand):
     key = "".join(tex.split())
@@ -209,7 +305,7 @@ def carte(r, titre, tex, quand):
     FORMULA_SEEN[key] = titre
     image = BC.formula_image(tex, name)
     width, height = BC.formula_size(image, CW - 48)
-    title_lines = wrap_text(titre, "Inter-Bold", BODY, CW - 24)
+    title_lines = wrap_text(titre, "Inter-SemiBold", BODY, CW - 24)
     use_lines = wrap_text("Quand l'utiliser : " + quand, "Inter", BODY, CW - 24)
     title_height = len(title_lines) * (LEAD + 2)
     use_height = len(use_lines) * LEAD
@@ -221,12 +317,10 @@ def carte(r, titre, tex, quand):
     c.setFillColor(CARD_BG)
     c.setStrokeColor(CARD_BORDER)
     c.setLineWidth(0.55)
-    c.roundRect(ML, top - card_height, CW, card_height, 4, fill=1, stroke=1)
-    c.setFillColor(GOLD)
-    c.rect(ML, top - card_height, 3.5, card_height, fill=1, stroke=0)
+    c.rect(ML, top - card_height, CW, card_height, fill=1, stroke=1)
     y = top - 8
-    c.setFillColor(TEAL_DARK)
-    c.setFont("Inter-Bold", BODY)
+    c.setFillColor(INK)
+    c.setFont("Inter-SemiBold", BODY)
     for line in title_lines:
         y -= LEAD + 2
         c.drawString(ML + 10, y, line)
@@ -234,7 +328,7 @@ def carte(r, titre, tex, quand):
     formula_bottom = y - height
     c.drawImage(image, ML + (CW - width) / 2, formula_bottom, width=width, height=height)
     y = formula_bottom - 6
-    c.setFillColor(GRAY)
+    c.setFillColor(INK)
     c.setFont("Inter", BODY)
     for line in use_lines:
         y -= LEAD
@@ -269,7 +363,7 @@ def partie(r, titre):
 
 
 def build():
-    r = BC.CaoRenderer(OUT)
+    r = RecueilRenderer(OUT)
     r.c.setTitle("Formulaire de mécanique")
     r.c.setAuthor("Recueil technique")
     cover(r)
