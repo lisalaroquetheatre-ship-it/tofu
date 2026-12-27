@@ -3,6 +3,7 @@ from pathlib import Path
 
 import build_formulaire_mecanique as style
 import build_formulaire_conversions as base
+import build_chapitre_cao as BC
 
 BODY = 9
 LEAD = 11.5
@@ -18,11 +19,20 @@ style.HEADER = "Recueil technique — dynamique du solide et torseurs"
 style._bv.HEADER = style.HEADER
 base.FORMULA_SEEN = set()
 base.FORMULA_COUNTER = 0
-_original_image_pour = base.image_pour
+FORMULA_KEYS = set()
+IMAGE_COUNTER = 0
 
 
 def image_pour(tex, prefix, max_width):
-    return _original_image_pour(tex, "dx" if prefix == "cv" else "dt", max_width)
+    global IMAGE_COUNTER
+    IMAGE_COUNTER += 1
+    name = f"{'dx' if prefix == 'cv' else 'dt'}_{IMAGE_COUNTER:03d}"
+    image = BC.formula_image(tex, name)
+    natural_width = image.getSize()[0] * 72 / BC.FORMULA_DPI
+    if natural_width > max_width:
+        raise ValueError(f"Formule trop large pour 9 pt : {natural_width:.1f} > {max_width:.1f} : {tex}")
+    FORMULA_KEYS.add("".join(tex.split()))
+    return image
 
 
 base.image_pour = image_pour
@@ -114,8 +124,8 @@ CINEMATIQUE = [
     ("Accélérations tangentielle et normale", r"$a_t=R\alpha\qquad a_n=R\omega^2$", "Séparer les effets tangentiels et centripètes en rotation."),
     ("Rapport de réduction k", r"$k=\frac{\omega_{\mathrm{sortie}}}{\omega_{\mathrm{moteur}}}=\frac{N_{\mathrm{sortie}}}{N_{\mathrm{moteur}}}\qquad \omega_{\mathrm{sortie}}=k\omega_m$", "Relier entrée et sortie d'un réducteur. k est cinématique, contrairement à η qui est énergétique."),
     ("Rendement η", r"$\eta=\frac{P_{\mathrm{utile}}}{P_{\mathrm{absorb\'ee}}}=\frac{P_{\mathrm{ch}}}{P_m}$", "Corriger les couples ou puissances avec les pertes."),
-    ("Vitesse de coupling", r"$v=R\omega\qquad v=p\frac{N}{60}$", "Convertir une rotation en translation pour une roue, un tambour ou une vis-écrou."),
-    ("Force et couple de coupling", r"$C=F R\qquad F=\frac{C}{R}$", "Convertir une force tangentielle en couple et inversement."),
+    ("Vitesse de couplage", r"$v=R\omega\qquad v=p\frac{N}{60}$", "Convertir une rotation en translation pour une roue, un tambour ou une vis-écrou."),
+    ("Force et couple de couplage", r"$C=F R\qquad F=\frac{C}{R}$", "Convertir une force tangentielle en couple et inversement."),
 ]
 
 PFD = [
@@ -152,19 +162,30 @@ def build():
     r.c.setTitle("Formulaire dynamique complet")
     r.c.setAuthor("Recueil technique")
     cover(r)
-    r.paragraph("Fiche complète et rangée : grandeurs des quatre torseurs, cinématique, conversions, PFD/PFS, inertie, moteur, énergie et récapitulatif. Tous les textes et toutes les formules sont en 9 pt.", size=BODY, color=style.GRAY, space_after=10)
+    r.paragraph("Fiche complète rangée dans l’ordre du message, avec les explications et le tableau des torseurs. Tous les textes et toutes les formules sont en 9 pt.", size=BODY, color=style.GRAY, space_after=10)
 
     style.partie(r, "1 · GRANDEURS DES QUATRE TORSEURS")
-    style.sous_section(r, "1.1 · Torseur cinématique {V}")
+    style.sous_section(r, "1.1 · Ω et V — torseur cinématique {V}")
     cartes(r, TORSEUR_V)
-    style.sous_section(r, "1.2 · Torseur d'action mécanique {T}")
+    style.sous_section(r, "1.2 · R et M_A — torseur d'action mécanique {T}")
     cartes(r, TORSEUR_T)
-    style.sous_section(r, "1.3 · Torseur cinétique {K}")
+    style.sous_section(r, "1.3 · p et σ — torseur cinétique {K}")
     cartes(r, TORSEUR_K)
-    style.sous_section(r, "1.4 · Torseur dynamique {D}")
+    style.sous_section(r, "1.4 · m a_G et δ — torseur dynamique {D}")
     cartes(r, TORSEUR_D)
     style.sous_section(r, "1.5 · Grandeurs inertielles et angulaires")
     cartes(r, ASSOCIEES)
+
+    style.partie(r, "2 · GRANDEURS, FORMES DE FORMULES, DIFFÉRENCES ET USAGES")
+    cartes(r, CINEMATIQUE)
+    cartes(r, [PFD[1], PFD[7]])
+    notes(r, [
+        ("Couples et moments", "C_m, C_r et C_r,eq sont détaillés dans les parties 7 et 8. Un couple pur est invariant en tout point ; un moment dépend du point choisi."),
+        ("Différence entre les grandeurs", "m concerne la translation, J la rotation d'une pièce et J_eq la somme ramenée à l'arbre moteur."),
+    ])
+    cartes(r, ENERGIE)
+
+    style.partie(r, "3 · LIEN DIRECT AVEC LES QUATRE TORSEURS")
     base.mixte_table(r, ["Torseur", "Rôle", "Translation", "Rotation axe fixe", "Cartésien / polaire"], [
         ["{V} — cinématique", "Mouvement du solide", "Ω = 0 ; V_A identique en tout point", "Ω = ωk ; vitesse en A", "Ω projeté et V_M cartésien ou polaire"],
         ["{T} — action", "Efforts et liaisons", "R et moment de transport", "R et Ck + M_perp", "Composantes X,Y,Z et L,M,N ou r,θ,z"],
@@ -172,42 +193,79 @@ def build():
         ["{D} — dynamique", "Inertie accélérée", "ma et moment AG ∧ ma", "ma_G et J_Gα", "Accélérations cartésiennes ou polaires"],
     ], [style.CW * 0.16, style.CW * 0.20, style.CW * 0.22, style.CW * 0.22, style.CW * 0.20])
 
-    style.partie(r, "2 · CINÉMATIQUE ET CONVERSIONS")
-    cartes(r, CINEMATIQUE)
+    style.partie(r, "4 · RAPPELS DE BASE : TRANSLATION ET ROTATION 1D")
+    style.sous_section(r, "4.1 à 4.3 · Translation rectiligne")
+    cartes(r, [CINEMATIQUE[i] for i in [0, 3, 6]])
+    style.sous_section(r, "4.4 à 4.6 · Rotation autour d'un axe fixe")
+    cartes(r, [CINEMATIQUE[i] for i in [1, 4, 5]])
+    base.carte(r, "Accélération angulaire α — forme scalaire", r"$\alpha=\dot{\omega}=\ddot{\theta}=\frac{d\omega}{dt}$", "Mesurer la variation de ω en rad/s² et l'utiliser dans le PFD de rotation.")
 
-    style.partie(r, "3 · PFD, PFS ET RÉSISTANCES")
-    cartes(r, PFD)
+    style.partie(r, "5 · CONVERSIONS TRANSLATION ↔ ROTATION")
+    style.sous_section(r, "5.1 · Cinématique de couplage")
+    cartes(r, [CINEMATIQUE[i] for i in [10, 7, 2, 8]])
+    style.sous_section(r, "5.2 · Efforts et couples de couplage")
+    cartes(r, [CINEMATIQUE[11]])
+
+    style.partie(r, "6 · PFD EN TRANSLATION RECTILIGNE")
+    style.sous_section(r, "6.1 · Équations fondamentales")
+    cartes(r, [PFD[0]])
+    style.sous_section(r, "6.2 · Modèles de résistance")
+    cartes(r, [PFD[1]])
+    style.sous_section(r, "6.3 · Ascenseur et énergie")
+    cartes(r, [PFD[2], PFD[3], ENERGIE[0]])
+    style.sous_section(r, "6.4 · Méthode de modélisation")
     notes(r, [
-        ("Méthode d'isolement", "1. Frontière du solide ; 2. actions extérieures ; 3. axe orienté ; 4. projection du PFD ; 5. résolution de l'inconnue."),
-        ("Passage PFD ↔ PFS", "Poser a = 0 et α = 0 pour retrouver les équations d'équilibre."),
+        ("1. Frontière", "Tracer une ligne fermée autour du solide isolé."),
+        ("2. Actions extérieures", "Lister le poids, les tensions, les frottements et les actions de liaison."),
+        ("3. Axe", "Orienter l'axe dans le sens de l'accélération supposée."),
+        ("4. Projection", "Écrire la somme des forces projetées égale à m a."),
+        ("5. Résolution", "Isoler l'inconnue recherchée et vérifier les unités."),
     ])
 
-    style.partie(r, "4 · INERTIE, COUPLES ET ARBRE MOTEUR")
-    cartes(r, MOTEUR)
+    style.partie(r, "7 · PFD DE ROTATION ET INERTIE")
+    style.sous_section(r, "7.1 · Équations et énergie de rotation")
+    cartes(r, [PFD[4], ENERGIE[0], ENERGIE[3]])
+    style.sous_section(r, "7.2 · Moments d'inertie et arbre équivalent")
+    cartes(r, [ASSOCIEES[1], MOTEUR[0]])
     r.note("Convention de réduction", "Avec k = ω_sortie/ω_moteur < 1, l'inertie de charge ramenée est k²J_charge. Cette convention est utilisée pour J_eq et pour les couples équivalents.", "astuce")
+
+    style.partie(r, "8 · COUPLE, MOTEUR ET ARBRE MOTEUR")
+    style.sous_section(r, "8.1 · Formules couple et moteur")
+    cartes(r, [PFD[4], MOTEUR[2], MOTEUR[1]])
+    style.sous_section(r, "8.2 · Équation unifiée à l'arbre moteur")
+    cartes(r, [MOTEUR[3]])
     r.note("Méthode arbre moteur", "1. Écrire les PFD de translation et de rotation ; 2. ramener J_eq et C_r,eq au moteur ; 3. utiliser l'équation unifiée.", "astuce")
+    style.sous_section(r, "8.3 · Mouvement imposé et effort imposé")
+    cartes(r, [MOTEUR[4]])
 
-    style.partie(r, "5 · ÉNERGIE, PUISSANCE ET TRAVAIL")
-    cartes(r, ENERGIE)
+    style.partie(r, "9 · EFFORT, FLUX, PUISSANCE ET TRAVAIL")
+    style.sous_section(r, "9.1 · Relations effort / flux / puissance")
+    cartes(r, [ENERGIE[1], ENERGIE[2], CINEMATIQUE[9]])
+    style.sous_section(r, "9.2 · Travail et pertes")
+    cartes(r, [ENERGIE[3], ENERGIE[4], ENERGIE[5]])
 
-    style.partie(r, "6 · RÉCAPITULATIF DES GRANDES")
+    style.partie(r, "10 · PFD ET PFS : DIFFÉRENCES ET FORMULES")
+    cartes(r, [PFD[5], PFD[6], PFD[0], PFD[4]])
+    r.note("Passage PFD ↔ PFS", "Poser a = 0 et α = 0 pour revenir aux équations d'équilibre du PFS.", "astuce")
+
+    style.partie(r, "11 · RÉCAPITULATIF DES GRANDEURS ET DE LEURS FORMULES")
     base.mixte_table(r, ["Grandeur", "Rôle principal", "Section"], [
         ["Ω et V", "Vitesse de rotation et vitesse en un point", "1.1"],
         ["R et M_A", "Résultante et moment des actions", "1.2"],
         ["p et σ", "Quantité de mouvement et moment cinétique", "1.3"],
         ["m a_G et δ", "Résultante et moment dynamiques", "1.4"],
         ["m, J et α", "Grandeurs inertielles et angulaires", "1.5"],
-        ["x, θ, v, ω, a, α", "Cinématique de base", "2"],
-        ["k et η", "Reduction et rendement", "2"],
-        ["P, T, Fc, Fv et Fa", "Forces et résistances à l'avancement", "3"],
-        ["C_m, C_r et C_r,eq", "Couples moteur, résistant et équivalent", "4"],
-        ["PFD et PFS", "Dynamique et équilibre", "3"],
-        ["J_eq et C_r,eq", "Chaîne cinématique ramenée au moteur", "4"],
-        ["E_c, P et W", "Énergie, puissance et travail", "5"],
-        ["P_m, P_ch, W_ch et W_f", "Puissances et travaux côté moteur, charge et frottement", "5"],
+        ["x, θ, v, ω, a, α", "Cinématique de base", "2 et 4"],
+        ["k et η", "Réduction et rendement", "2 et 5"],
+        ["P, T, Fc, Fv et Fa", "Forces et résistances à l'avancement", "2 et 6"],
+        ["C_m, C_r et C_r,eq", "Couples moteur, résistant et équivalent", "2 et 8"],
+        ["PFD et PFS", "Dynamique et équilibre", "6, 7 et 10"],
+        ["J_eq et C_r,eq", "Chaîne cinématique ramenée au moteur", "7 et 8"],
+        ["E_c, P et W", "Énergie, puissance et travail", "2, 7 et 9"],
+        ["P_m, P_ch, W_ch et W_f", "Puissances et travaux côté moteur, charge et frottement", "9"],
     ], [style.CW * 0.28, style.CW * 0.48, style.CW * 0.24])
     r.finish()
-    return r.page_no, len(base.FORMULA_SEEN)
+    return r.page_no, len(FORMULA_KEYS)
 
 
 def main():
